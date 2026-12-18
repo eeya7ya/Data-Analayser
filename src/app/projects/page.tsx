@@ -110,12 +110,12 @@ export default async function ProjectsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-6xl mx-auto px-6 py-6 lg:px-10">
         <div className="flex items-end justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-bold text-magic-ink">Projects</h1>
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Projects</h1>
             <p className="text-sm text-magic-ink/60 mt-0.5">
               {rows.length} {rows.length === 1 ? "project" : "projects"} visible
               to you
@@ -133,7 +133,7 @@ export default async function ProjectsPage() {
         )}
 
         {rows.length === 0 ? (
-          <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
             <p className="text-magic-ink/70 mb-2">No projects visible yet.</p>
             <p className="text-sm text-magic-ink/50">
               {hasProjectsModule
@@ -146,7 +146,7 @@ export default async function ProjectsPage() {
             {rows.map((p) => (
               <li
                 key={p.id}
-                className="rounded-xl border border-magic-border bg-white p-4 hover:shadow-md transition-shadow"
+                className="rounded-2xl border border-black/[0.06] bg-white/90 p-4 hover:shadow-md transition-shadow"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0">
@@ -169,7 +169,7 @@ export default async function ProjectsPage() {
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                       <StatusPill status={p.status} />
                       {p.my_assignment_role && (
-                        <span className="inline-flex items-center rounded-full border border-indigo-300 bg-indigo-50 px-2 py-0.5 font-medium text-indigo-700">
+                        <span className="inline-flex items-center rounded-full border border-tone-300 bg-tone-50 px-2 py-0.5 font-medium text-tone-700">
                           You: {p.my_assignment_role}
                         </span>
                       )}
@@ -201,9 +201,9 @@ export default async function ProjectsPage() {
 function StatusPill({ status }: { status: string }) {
   const tone =
     status === "done" || status === "closed"
-      ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+      ? "border-tone-300 bg-tone-50 text-tone-700"
       : status === "blocked" || status === "hold"
-        ? "border-amber-300 bg-amber-50 text-amber-700"
+        ? "border-warm-300 bg-warm-50 text-warm-700"
         : "border-magic-border bg-magic-soft/50 text-magic-ink/70";
   return (
     <span className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${tone}`}>

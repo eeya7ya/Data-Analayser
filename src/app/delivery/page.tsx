@@ -23,10 +23,10 @@ export default async function DeliveryPage() {
 
   if (!isDelivery) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="mx-auto max-w-2xl px-6 py-10 text-center">
-          <h1 className="mb-2 text-xl font-bold text-magic-ink">Delivery</h1>
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Delivery</h1>
           <p className="text-sm text-magic-ink/60">
             You need a delivery role to open the delivery queue.
           </p>
@@ -36,7 +36,7 @@ export default async function DeliveryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-screen-2xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
         <div>
@@ -46,7 +46,7 @@ export default async function DeliveryPage() {
             </Link>{" "}
             <span>→</span> Delivery
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Delivery queue
           </h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">

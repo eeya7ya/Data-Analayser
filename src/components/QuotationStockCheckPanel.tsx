@@ -123,7 +123,7 @@ export default function QuotationStockCheckPanel({
   const canRequestNew = !latest || latest.status !== "pending";
 
   return (
-    <section className="no-print mt-6 rounded-2xl border border-magic-border bg-white p-4">
+    <section className="no-print mt-6 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4">
       <header className="flex items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-magic-ink">
@@ -186,7 +186,7 @@ function PendingBanner({
   busy: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+    <div className="rounded-lg border border-warm-300 bg-warm-50 px-3 py-2 text-sm text-warm-900">
       <div className="flex items-center justify-between gap-3">
         <div>
           <strong>Waiting for storage</strong> — sent{" "}
@@ -197,7 +197,7 @@ function PendingBanner({
         <button
           onClick={onCancel}
           disabled={busy}
-          className="rounded-md border border-amber-400 px-2 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-60"
+          className="rounded-md border border-warm-400 px-2 py-1 text-xs font-semibold text-warm-900 hover:bg-warm-100 disabled:opacity-60"
         >
           Cancel
         </button>
@@ -213,13 +213,13 @@ function statusBadge(status: ReplyItem["status"]): {
   if (status === "available") {
     return {
       label: "Available",
-      className: "bg-emerald-100 text-emerald-800 border-emerald-300",
+      className: "bg-tone-100 text-tone-800 border-tone-300",
     };
   }
   if (status === "partial") {
     return {
       label: "Partial",
-      className: "bg-amber-100 text-amber-800 border-amber-300",
+      className: "bg-warm-100 text-warm-800 border-warm-300",
     };
   }
   return {
@@ -249,11 +249,11 @@ function AnsweredView({ check }: { check: StockCheck }) {
             <> on {new Date(check.answered_at).toLocaleString()}</>
           )}
         </span>
-        <span className="inline-flex items-center rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 font-semibold">
+        <span className="inline-flex items-center rounded-full bg-tone-100 text-tone-800 border border-tone-300 px-2 py-0.5 font-semibold">
           {summary.available} available
         </span>
         {summary.partial > 0 && (
-          <span className="inline-flex items-center rounded-full bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 font-semibold">
+          <span className="inline-flex items-center rounded-full bg-warm-100 text-warm-800 border border-warm-300 px-2 py-0.5 font-semibold">
             {summary.partial} partial
           </span>
         )}

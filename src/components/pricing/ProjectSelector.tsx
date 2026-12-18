@@ -73,38 +73,38 @@ export function ProjectSelector({
       <button
         onClick={() => setOpen(!open)}
         className={cn(
-          "flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium",
-          "transition-colors hover:border-gray-300 hover:bg-gray-50",
-          "focus:outline-none focus:ring-2 focus:ring-cyan-500/30",
-          open && "border-gray-300 bg-gray-50"
+          "flex w-full items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2.5 text-left text-sm font-semibold",
+          "transition-colors hover:border-black/[0.14] hover:bg-white",
+          "focus:outline-none focus:ring-4 focus:ring-black/[0.04]",
+          open && "border-black/20 bg-white"
         )}
       >
-        <Folder className="h-3.5 w-3.5 text-cyan-500" />
-        <span className="text-gray-700">
+        <Folder className="h-4 w-4 shrink-0 text-magic-red" />
+        <span className="min-w-0 flex-1 truncate text-magic-charcoal">
           {selected
             ? <>
                 {selected.name}
                 {showRevision(selected) && (
-                  <span className="ml-1.5 rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-700">
+                  <span className="ml-1.5 rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-magic-charcoal">
                     v{selected.revisionNumber ?? 1}
                   </span>
                 )}
                 {selected.responsiblePerson && (
-                  <span className="ml-1.5 text-xs text-gray-400">— {selected.responsiblePerson}</span>
+                  <span className="ml-1.5 text-xs font-normal text-magic-graphite">— {selected.responsiblePerson}</span>
                 )}
               </>
             : "Select Project…"}
         </span>
         <ChevronDown
           className={cn(
-            "h-3.5 w-3.5 text-gray-400 transition-transform",
+            "h-4 w-4 shrink-0 text-magic-graphite transition-transform",
             open && "rotate-180"
           )}
         />
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-1.5 min-w-[260px] rounded-xl border border-gray-200 bg-white shadow-lg shadow-gray-200">
+        <div className="absolute left-0 top-full z-50 mt-2 min-w-[280px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-mt-lift">
           {/* Create new project option */}
           <div className="border-b border-gray-100 p-1">
             {creating ? (
@@ -122,12 +122,12 @@ export function ProjectSelector({
                       setNewName("");
                     }
                   }}
-                  className="flex-1 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none"
+                  className="flex-1 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-sm text-gray-800 placeholder-gray-400 focus:border-tone-400 focus:outline-none"
                 />
                 <button
                   onClick={handleCreate}
                   disabled={!newName.trim() || loading}
-                  className="rounded-md bg-cyan-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-cyan-400 disabled:opacity-50"
+                  className="rounded-md bg-tone-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-tone-400 disabled:opacity-50"
                 >
                   {loading ? "…" : "Add"}
                 </button>
@@ -135,7 +135,7 @@ export function ProjectSelector({
             ) : (
               <button
                 onClick={() => setCreating(true)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-cyan-600 transition-colors hover:bg-cyan-50"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-tone-600 transition-colors hover:bg-tone-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New Project…
@@ -153,7 +153,7 @@ export function ProjectSelector({
                   placeholder="Search projects…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-7 pr-7 text-xs text-gray-700 placeholder-gray-400 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-7 pr-7 text-xs text-gray-700 placeholder-gray-400 focus:border-tone-400 focus:outline-none"
                 />
                 {search && (
                   <button
@@ -189,20 +189,20 @@ export function ProjectSelector({
                   className={cn(
                     "flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors",
                     p.id === selectedId
-                      ? "bg-cyan-50 text-cyan-700"
+                      ? "bg-tone-50 text-tone-700"
                       : "text-gray-700 hover:bg-gray-100"
                   )}
                 >
                   <Folder
                     className={cn(
                       "h-3.5 w-3.5 flex-shrink-0",
-                      p.id === selectedId ? "text-cyan-500" : "text-gray-400"
+                      p.id === selectedId ? "text-tone-500" : "text-gray-400"
                     )}
                   />
                   <span className="truncate">
                     {p.name}
                     {showRevision(p) && (
-                      <span className="ml-1.5 rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-700">
+                      <span className="ml-1.5 rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-magic-charcoal">
                         v{p.revisionNumber ?? 1}
                       </span>
                     )}

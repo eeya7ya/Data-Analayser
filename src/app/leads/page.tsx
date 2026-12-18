@@ -31,11 +31,11 @@ export default async function LeadsPage() {
   const canCreate = await canCreateLead(user); // any CRM role / admin
 
   return (
-    <div className="min-h-screen bg-magic-soft/30">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6">
         <header className="mb-5">
-          <h1 className="text-2xl font-bold text-magic-ink">
+          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             {isPresales ? "Lead queue" : "My leads"}
           </h1>
           <p className="mt-1 text-sm text-magic-ink/60">

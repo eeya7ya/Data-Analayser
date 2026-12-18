@@ -19,14 +19,14 @@ export default async function ProjectHandoffsPage() {
   await ensureSchema();
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-5">
           <Link href="/crm" className="text-xs text-magic-ink/50 hover:text-magic-red">
             ← CRM
           </Link>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">Project handoffs</h1>
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Project handoffs</h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">
             Approved quotations converted by sales. Managers assign a project
             member to begin execution.

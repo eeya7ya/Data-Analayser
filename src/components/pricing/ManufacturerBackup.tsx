@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { Download, Upload, Check, AlertTriangle } from "@/lib/icons";
 import { cn } from "@/lib/pricing/utils";
 import Spinner from "@/components/Spinner";
+import TabGlide from "@/components/TabGlide";
+import { BTN_GHOST } from "@/components/pricing/sheetUi";
 
 type Format = "json" | "csv";
 
@@ -125,26 +127,27 @@ export function PricingBackupToolbar({
       />
 
       {/* Format toggle */}
-      <div className="inline-flex overflow-hidden rounded-lg border border-gray-200 text-xs">
+      <TabGlide className="inline-flex items-center gap-0.5 rounded-xl border border-black/[0.08] bg-white/85 p-0.5 text-[11px]">
         {(["json", "csv"] as Format[]).map((f) => (
           <button
             key={f}
+            data-glide-active={format === f}
             onClick={() => setFormat(f)}
             className={cn(
-              "px-2.5 py-1.5 font-semibold uppercase transition-colors",
-              format === f ? "bg-cyan-500 text-white" : "bg-white text-gray-500 hover:bg-gray-50",
+              "rounded-[9px] px-2.5 py-1.5 font-bold uppercase tracking-wide transition-colors",
+              format === f ? "bg-magic-charcoal text-white" : "text-magic-graphite hover:text-magic-charcoal",
             )}
           >
             {f}
           </button>
         ))}
-      </div>
+      </TabGlide>
 
       <button
         onClick={handleExport}
         disabled={exporting}
         title={`Download a ${format.toUpperCase()} backup of every parameter`}
-        className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700 disabled:opacity-60"
+        className={BTN_GHOST}
       >
         {exporting ? <Spinner size={12} /> : <Download className="h-3.5 w-3.5" />}
         Backup
@@ -154,7 +157,7 @@ export function PricingBackupToolbar({
         onClick={() => fileInputRef.current?.click()}
         disabled={importing}
         title="Restore from a JSON or CSV backup — existing sheets are untouched"
-        className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-amber-300 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-60"
+        className={BTN_GHOST}
       >
         {importing ? <Spinner size={12} /> : <Upload className="h-3.5 w-3.5" />}
         Restore
@@ -163,8 +166,8 @@ export function PricingBackupToolbar({
       {status && (
         <span
           className={cn(
-            "flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium",
-            status.kind === "success" ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700",
+            "flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold",
+            status.kind === "success" ? "bg-black/[0.05] text-magic-charcoal" : "bg-magic-red/10 text-magic-red",
           )}
         >
           {status.kind === "success" ? <Check className="h-3 w-3" /> : <AlertTriangle className="h-3 w-3" />}

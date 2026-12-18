@@ -44,7 +44,7 @@ export default async function PresalesPricingAccessPage() {
   `) as PresalesMember[];
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-3xl space-y-5 px-6 py-8 lg:px-10">
         <div>
@@ -58,7 +58,7 @@ export default async function PresalesPricingAccessPage() {
             </Link>{" "}
             <span>→</span> Presales
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Pricing access
           </h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">

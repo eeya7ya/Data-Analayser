@@ -86,10 +86,10 @@ export default async function CompanyDetailPage({
   const assignedCo = isAdmin ? [] : await assignedCompanyIds(user.id);
   if (!ownsCompany && !assignedCo.includes(companyId)) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto p-6 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             You don&apos;t have access to this company
           </h1>
           <p className="text-sm text-magic-ink/60">
@@ -137,7 +137,7 @@ export default async function CompanyDetailPage({
   `) as ContactRow[];
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-5xl mx-auto px-6 py-8 lg:px-10 space-y-5">
         <div>
@@ -169,10 +169,10 @@ export default async function CompanyDetailPage({
             </Link>
           </div>
           <div className="mt-1 flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               {company.name}
               {company.deleted_at && (
-                <span className="ml-2 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 align-middle">
+                <span className="ml-2 inline-flex items-center rounded-full border border-warm-300 bg-warm-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-800 align-middle">
                   Archived
                 </span>
               )}

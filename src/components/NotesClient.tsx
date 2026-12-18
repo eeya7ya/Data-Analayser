@@ -168,7 +168,7 @@ export default function NotesClient({ authorName }: { authorName: string }) {
           <NotebookPen className="h-5 w-5" />
         </span>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-magic-ink">
+          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             My Notes
           </h1>
           <p className="text-sm text-magic-ink/55">
@@ -179,7 +179,7 @@ export default function NotesClient({ authorName }: { authorName: string }) {
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[18rem_1fr]">
         {/* Sidebar */}
-        <aside className="flex flex-col rounded-2xl border border-magic-border bg-white/80 shadow-mt-soft">
+        <aside className="flex flex-col rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-magic-border/60 px-3 py-2.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-magic-ink/50">
               {notes.length} note{notes.length === 1 ? "" : "s"}
@@ -237,7 +237,7 @@ export default function NotesClient({ authorName }: { authorName: string }) {
         </aside>
 
         {/* Editor */}
-        <section className="flex flex-1 flex-col rounded-2xl border border-magic-border bg-white/80 shadow-mt-soft">
+        <section className="flex flex-1 flex-col rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
           {selected ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-magic-border/60 px-4 py-3">
@@ -248,7 +248,7 @@ export default function NotesClient({ authorName }: { authorName: string }) {
                     </>
                   ) : saveState === "saved" ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" /> Saved
+                      <Check className="h-3.5 w-3.5 text-tone-500" /> Saved
                     </>
                   ) : (
                     <>

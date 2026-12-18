@@ -161,7 +161,7 @@ export default function ClientProjectsList({
       )}
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
           <p className="text-sm text-magic-ink/60">
             {query
               ? `No projects match "${query}".`
@@ -173,7 +173,7 @@ export default function ClientProjectsList({
           {visible.map((p) => (
             <li
               key={p.id}
-              className="rounded-xl border border-magic-border bg-white p-3 hover:shadow-md transition-shadow"
+              className="rounded-2xl border border-black/[0.06] bg-white/90 p-3 hover:shadow-md transition-shadow"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">

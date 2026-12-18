@@ -129,7 +129,7 @@ export default function BrandingAdmin({
             key={v.id}
             className={`rounded-2xl border bg-white p-4 ${
               incompleteIds.has(v.id)
-                ? "border-amber-400"
+                ? "border-warm-400"
                 : "border-magic-border"
             }`}
           >
@@ -208,7 +208,7 @@ export default function BrandingAdmin({
           >
             {saving ? "Saving…" : "Save brands"}
           </button>
-          {status && <span className="text-xs text-green-700">{status}</span>}
+          {status && <span className="text-xs text-tone-700">{status}</span>}
           {err && <span className="text-xs text-red-600">{err}</span>}
         </div>
       )}

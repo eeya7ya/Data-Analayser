@@ -487,7 +487,7 @@ export default function PurchaseOrdersClient({
       {showCreate && (
         <form
           onSubmit={createPo}
-          className="rounded-2xl border border-magic-border bg-white p-4 grid grid-cols-1 md:grid-cols-3 gap-3"
+          className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 grid grid-cols-1 md:grid-cols-3 gap-3"
         >
           <label className="flex flex-col gap-1 text-xs text-magic-ink/60 md:col-span-1">
             PO number *
@@ -635,20 +635,20 @@ export default function PurchaseOrdersClient({
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-14 rounded-xl border border-magic-border bg-white animate-pulse"
+              className="h-14 rounded-2xl border border-black/[0.06] bg-white/90 animate-pulse"
             />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-magic-border bg-white p-6 text-center text-magic-ink/50">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-6 text-center text-magic-ink/50">
           {orders.length === 0
             ? "No purchase orders yet. Click + New PO above to create one, or convert a quotation into a PO."
             : "No POs match your filters."}
         </div>
       ) : (
-        <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-magic-header text-magic-red text-xs uppercase">
+            <thead className="bg-[#EEF1FA] text-magic-red text-xs uppercase">
               <tr>
                 <th className="p-3 text-left">PO #</th>
                 <th className="p-3 text-left">Linked quote</th>
@@ -669,7 +669,7 @@ export default function PurchaseOrdersClient({
                   <tr
                     key={po.id}
                     className={`border-t border-magic-border ${
-                      isEditing ? "bg-amber-50/50" : ""
+                      isEditing ? "bg-warm-50/50" : ""
                     }`}
                   >
                     <td className="p-3 font-mono text-magic-ink">
@@ -747,11 +747,11 @@ export default function PurchaseOrdersClient({
                         <span
                           className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
                             po.status === "fulfilled"
-                              ? "bg-green-100 text-green-700"
+                              ? "bg-tone-100 text-tone-700"
                               : po.status === "cancelled"
                                 ? "bg-gray-100 text-gray-500"
                                 : po.status === "in_progress"
-                                  ? "bg-amber-100 text-amber-700"
+                                  ? "bg-warm-100 text-warm-700"
                                   : "bg-magic-red/10 text-magic-red"
                           }`}
                         >
@@ -784,7 +784,7 @@ export default function PurchaseOrdersClient({
                           <button
                             onClick={() => saveEdit(po.id)}
                             disabled={savingEdit}
-                            className="rounded-md bg-green-600 text-white px-3 py-1 text-xs font-semibold hover:bg-green-700 disabled:opacity-60"
+                            className="rounded-md bg-tone-600 text-white px-3 py-1 text-xs font-semibold hover:bg-tone-700 disabled:opacity-60"
                           >
                             {savingEdit ? "Saving…" : "Save"}
                           </button>
@@ -804,7 +804,7 @@ export default function PurchaseOrdersClient({
                         <div className="flex items-center justify-end gap-3">
                           <button
                             onClick={() => startEdit(po)}
-                            className="text-blue-600 text-xs hover:underline"
+                            className="text-tone-600 text-xs hover:underline"
                           >
                             Edit
                           </button>

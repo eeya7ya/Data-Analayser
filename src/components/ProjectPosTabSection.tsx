@@ -21,7 +21,7 @@ export default async function ProjectPosTabSection({
   `) as ProjectPoRow[];
 
   return (
-    <section className="rounded-2xl border border-magic-border bg-white p-5">
+    <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div>
           <h2 className="text-lg font-semibold text-magic-ink">

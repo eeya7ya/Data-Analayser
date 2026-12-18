@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X, Paperclip, FileText, Trash2 } from "@/lib/icons";
 import Select from "@/components/Select";
+import { IconTile } from "@/components/dashboard/kit";
 
 /**
  * Sales quick-create lead (V1.8).
@@ -32,9 +33,26 @@ interface ExistingFile {
 
 const PRIORITIES = ["low", "normal", "high", "urgent"] as const;
 
-export default function QuickLeadCreate() {
+export default function QuickLeadCreate({
+  open: openProp,
+  onOpenChange,
+}: {
+  /** Controlled mode: the dashboard header's "New lead" button opens the form,
+   *  so no collapsed strip is drawn — only a short "created" note after save. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+} = {}) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const controlled = openProp !== undefined;
+  const [openState, setOpenState] = useState(false);
+  const open = controlled ? openProp : openState;
+  const setOpen = useCallback(
+    (v: boolean) => {
+      if (controlled) onOpenChange?.(v);
+      else setOpenState(v);
+    },
+    [controlled, onOpenChange],
+  );
 
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<(typeof PRIORITIES)[number]>("normal");
@@ -61,6 +79,10 @@ export default function QuickLeadCreate() {
   const [busyNote, setBusyNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ ref: string; id: number } | null>(null);
+  // A fresh form clears the last "created" note.
+  useEffect(() => {
+    if (open) setDone(null);
+  }, [open]);
 
   // Lazy-load the client list only once the user picks "existing".
   useEffect(() => {
@@ -297,6 +319,7 @@ export default function QuickLeadCreate() {
       setBusyNote(null);
       setDone({ ref: String(lead.ref ?? ""), id: Number(lead.id) });
       reset();
+      if (controlled) setOpen(false);
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -313,41 +336,77 @@ export default function QuickLeadCreate() {
   const removeFile = (idx: number) =>
     setFiles((prev) => prev.filter((_, i) => i !== idx));
 
+  if (!open && controlled) {
+    if (!done) return null;
+    return (
+      <div className="flex flex-wrap items-center gap-3 rounded-[20px] border border-white/70 bg-white/70 px-5 py-3 shadow-mt-card backdrop-blur-xl">
+        <IconTile icon={Plus} tone="red" size="sm" />
+        <p className="min-w-0 flex-1 text-sm text-magic-charcoal">
+          Created{" "}
+          <button
+            type="button"
+            className="font-semibold text-magic-red underline"
+            onClick={() => router.push(`/leads/${done.id}`)}
+          >
+            {done.ref || "lead"}
+          </button>{" "}
+          — it&apos;s in the presales queue.
+        </p>
+        <button
+          type="button"
+          onClick={() => setDone(null)}
+          className="rounded-full p-1.5 text-magic-graphite hover:bg-black/5 hover:text-magic-charcoal"
+          aria-label="Dismiss"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+    );
+  }
+
   if (!open) {
     return (
-      <div className="rounded-2xl border border-dashed border-magic-border bg-white/60 p-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[20px] border border-magic-line bg-white px-5 py-4 shadow-mt-card">
+        <IconTile icon={Plus} tone="red" />
+        <div className="min-w-0 flex-1">
+          <p className="text-[15px] font-semibold text-magic-charcoal">Capture a new lead</p>
+          {done ? (
+            <p className="text-xs text-magic-graphite">
+              Created{" "}
+              <button
+                type="button"
+                className="font-semibold text-magic-red underline"
+                onClick={() => router.push(`/leads/${done.id}`)}
+              >
+                {done.ref || "lead"}
+              </button>{" "}
+              — it&apos;s in the presales queue.
+            </p>
+          ) : (
+            <p className="text-xs text-magic-graphite">
+              One screen, straight into the presales queue.
+            </p>
+          )}
+        </div>
         <button
           type="button"
           onClick={() => {
             setOpen(true);
             setDone(null);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-magic-red px-4 py-2 text-sm font-semibold text-white hover:bg-magic-red/90"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-magic-red to-magic-crimson px-4 py-2.5 text-sm font-semibold text-white shadow-mt-red transition-transform hover:-translate-y-0.5"
         >
           <Plus className="h-4 w-4" />
           New lead
         </button>
-        {done && (
-          <span className="ml-3 text-sm text-emerald-700">
-            Created{" "}
-            <button
-              type="button"
-              className="font-semibold underline"
-              onClick={() => router.push(`/leads/${done.id}`)}
-            >
-              {done.ref || "lead"}
-            </button>{" "}
-            — it&apos;s in the presales queue.
-          </span>
-        )}
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+    <div className="rounded-[20px] border border-magic-line bg-white p-5 shadow-mt-card">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-magic-ink/70">
+        <h2 className="text-sm font-bold uppercase tracking-wide text-magic-charcoal/80">
           New lead
         </h2>
         <button

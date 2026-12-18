@@ -124,7 +124,7 @@ export default function WhatsNewPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="whats-new-title"
-        className={`wn-pop relative max-h-[85vh] w-full overflow-y-auto rounded-2xl border border-magic-border bg-white p-5 shadow-xl ${
+        className={`wn-pop relative max-h-[85vh] w-full overflow-y-auto rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-xl ${
           showcase ? "max-w-md" : "max-w-lg"
         }`}
       >

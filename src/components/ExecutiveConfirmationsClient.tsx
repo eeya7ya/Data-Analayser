@@ -167,7 +167,7 @@ function Section({
         <span className="h-px flex-1 bg-magic-border/70" />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-magic-border bg-white shadow-mt-soft">
+      <div className="overflow-hidden rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
         {items.length === 0 ? (
           <p className="p-5 text-center text-sm text-magic-ink/50">None yet.</p>
         ) : (
@@ -190,7 +190,7 @@ function Section({
                       {i.submitted_by && ` · from @${i.submitted_by}`}
                     </p>
                     {i.exec_status === "rejected" && i.exec_reject_reason && (
-                      <p className="mt-0.5 text-xs text-amber-700">
+                      <p className="mt-0.5 text-xs text-warm-700">
                         Rejected: {i.exec_reject_reason}
                       </p>
                     )}
@@ -202,7 +202,7 @@ function Section({
                         type="button"
                         disabled={isBusy}
                         onClick={() => onDecide(i, "confirm")}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-tone-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-tone-700 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Confirm
@@ -211,7 +211,7 @@ function Section({
                         type="button"
                         disabled={isBusy}
                         onClick={() => onDecide(i, "reject")}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-magic-border px-3 py-1.5 text-xs font-semibold text-magic-ink/70 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-magic-border px-3 py-1.5 text-xs font-semibold text-magic-ink/70 hover:border-warm-300 hover:bg-warm-50 hover:text-warm-800 disabled:opacity-50"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Reject
@@ -233,14 +233,14 @@ function Section({
 function StatusPill({ status }: { status: ExecItem["exec_status"] }) {
   if (status === "confirmed") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-tone-50 px-2.5 py-1 text-xs font-semibold text-tone-700">
         <CheckCircle2 className="h-3.5 w-3.5" /> Confirmed
       </span>
     );
   }
   if (status === "rejected") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warm-50 px-2.5 py-1 text-xs font-semibold text-warm-700">
         <XCircle className="h-3.5 w-3.5" /> Rejected
       </span>
     );

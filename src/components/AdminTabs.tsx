@@ -18,16 +18,19 @@ import {
   type LucideIcon,
 } from "@/lib/icons";
 import UsersAndRolesPanel from "./UsersAndRolesPanel";
+import TabGlide from "./TabGlide";
 import AdminSettings from "./AdminSettings";
 import BrandingAdmin from "./BrandingAdmin";
 import TechProposalAssetsAdmin from "./TechProposalAssetsAdmin";
 import NewsAdminPanel from "./NewsAdminPanel";
 import EmailAdminPanel from "./EmailAdminPanel";
 import SyslogPanel from "./SyslogPanel";
+import AchievementsPanel from "./AchievementsPanel";
 import type { AppSettings } from "@/lib/settings";
 
 type Tab =
   | "users"
+  | "achievements"
   | "news"
   | "email"
   | "settings"
@@ -38,6 +41,7 @@ type Tab =
 
 const TABS: Tab[] = [
   "users",
+  "achievements",
   "news",
   "email",
   "settings",
@@ -69,9 +73,19 @@ export default function AdminTabs({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2 border-b border-magic-border overflow-x-auto">
+      <TabGlide
+        role="tablist"
+        className="flex items-center gap-1 overflow-x-auto rounded-2xl border border-white/70 bg-white/60 p-1.5 shadow-mt-card backdrop-blur-xl"
+        hoverClassName="bg-white ring-1 ring-black/[0.06] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.35)]"
+      >
         <TabButton active={tab === "users"} onClick={() => setTab("users")}>
           Users &amp; Roles
+        </TabButton>
+        <TabButton
+          active={tab === "achievements"}
+          onClick={() => setTab("achievements")}
+        >
+          Team report
         </TabButton>
         <TabButton active={tab === "news"} onClick={() => setTab("news")}>
           News
@@ -103,7 +117,7 @@ export default function AdminTabs({
         <TabButton active={tab === "syslog"} onClick={() => setTab("syslog")}>
           Syslog
         </TabButton>
-      </div>
+      </TabGlide>
 
       {tab === "users" && (
         <section>
@@ -113,6 +127,8 @@ export default function AdminTabs({
           <UsersAndRolesPanel readOnly={readOnly} />
         </section>
       )}
+
+      {tab === "achievements" && <AchievementsPanel />}
 
       {tab === "news" && (
         <section>
@@ -206,7 +222,7 @@ function BackupsSection() {
 
       {view === "backup" ? (
         <>
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+          <div className="flex items-center gap-2 rounded-xl border border-tone-200 bg-tone-50 px-3.5 py-2.5 text-xs text-tone-800">
             <ShieldCheck className="h-4 w-4 shrink-0" />
             <span>
               Read-only &amp; safe — nothing here modifies your data. Backups are
@@ -222,7 +238,7 @@ function BackupsSection() {
         </>
       ) : (
         <>
-          <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+          <div className="flex items-center gap-2 rounded-xl border border-warm-200 bg-warm-50 px-3.5 py-2.5 text-xs text-warm-800">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
               Restoring <strong>writes data</strong>. Every restore is additive
@@ -923,7 +939,7 @@ function DbRestoreReport({ report }: { report: RestoreReport | null }) {
     <div
       className={`mt-2 rounded-lg border px-3 py-2 text-sm ${
         ok
-          ? "border-green-200 bg-green-50 text-green-700"
+          ? "border-tone-200 bg-tone-50 text-tone-700"
           : "border-red-200 bg-red-50 text-red-700"
       }`}
     >
@@ -1273,22 +1289,23 @@ const ACCENTS: Record<
   Accent,
   { bar: string; icon: string; check: string; badge: string; button: string }
 > = {
+  // Logo colours only: charcoal, graphite and red (the keys are historical).
   indigo: {
-    bar: "from-indigo-500 to-indigo-600",
-    icon: "bg-indigo-50 text-indigo-600 ring-indigo-100",
-    check: "text-indigo-500",
-    badge: "bg-indigo-100 text-indigo-700",
-    button: "bg-indigo-600 hover:bg-indigo-700",
+    bar: "from-[#3C3C3C] to-[#181818]",
+    icon: "bg-magic-charcoal/[0.06] text-magic-charcoal ring-black/10",
+    check: "text-magic-charcoal",
+    badge: "bg-black/[0.06] text-magic-charcoal",
+    button: "bg-magic-charcoal hover:bg-black",
   },
   cyan: {
-    bar: "from-cyan-500 to-sky-600",
-    icon: "bg-cyan-50 text-cyan-600 ring-cyan-100",
-    check: "text-cyan-500",
-    badge: "bg-cyan-100 text-cyan-700",
-    button: "bg-cyan-600 hover:bg-cyan-700",
+    bar: "from-magic-graphite to-[#9A9A9E]",
+    icon: "bg-black/[0.04] text-magic-graphite ring-black/10",
+    check: "text-magic-graphite",
+    badge: "bg-black/[0.05] text-magic-graphite",
+    button: "bg-magic-graphite hover:bg-magic-charcoal",
   },
   red: {
-    bar: "from-magic-red to-rose-600",
+    bar: "from-magic-red to-magic-crimson",
     icon: "bg-magic-red/10 text-magic-red ring-magic-red/15",
     check: "text-magic-red",
     badge: "bg-magic-red/10 text-magic-red",
@@ -1316,7 +1333,7 @@ function BackupCard({
 }) {
   const a = ACCENTS[accent];
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-magic-border bg-white shadow-mt-soft">
+    <div className="relative overflow-hidden rounded-[24px] border border-white/70 bg-white/70 shadow-mt-card backdrop-blur-xl">
       <div className={`h-1.5 w-full bg-gradient-to-r ${a.bar}`} />
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-4">
@@ -1453,7 +1470,7 @@ function ResultMessage({ msg }: { msg: Msg | null }) {
     <div
       className={`mt-2 flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
         ok
-          ? "border-green-200 bg-green-50 text-green-700"
+          ? "border-tone-200 bg-tone-50 text-tone-700"
           : "border-red-200 bg-red-50 text-red-700"
       }`}
     >
@@ -1694,11 +1711,13 @@ function TabButton({
 }) {
   return (
     <button
+      role="tab"
+      aria-selected={active}
       onClick={onClick}
-      className={`-mb-px flex-shrink-0 whitespace-nowrap px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${
+      className={`flex-shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
         active
-          ? "border-magic-red text-magic-red"
-          : "border-transparent text-magic-ink/60 hover:text-magic-ink"
+          ? "bg-magic-charcoal text-white shadow-[0_8px_18px_-10px_rgba(0,0,0,0.6)]"
+          : "text-magic-graphite hover:bg-white/80 hover:text-magic-charcoal"
       }`}
     >
       {children}

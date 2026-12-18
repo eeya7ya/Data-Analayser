@@ -81,10 +81,10 @@ export default async function IndividualClientPage({
     !(await userHasAssignedProjectInFolder(user.id, folderId))
   ) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto p-6 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             You don&apos;t have access to this client
           </h1>
           <Link
@@ -109,7 +109,7 @@ export default async function IndividualClientPage({
     : null;
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10">
         <div className="mb-4">
@@ -141,10 +141,10 @@ export default async function IndividualClientPage({
             </Link>
           </div>
           <div className="mt-1 flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               {folder.name}
               {folder.kind === null && (
-                <span className="ml-2 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800 align-middle">
+                <span className="ml-2 inline-flex items-center rounded-full border border-warm-300 bg-warm-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-800 align-middle">
                   Unclassified
                 </span>
               )}

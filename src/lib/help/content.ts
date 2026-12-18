@@ -191,7 +191,12 @@ export const HELP_DOCS: HelpDoc[] = [
       },
       {
         heading: "Your dashboard",
-        body: "The home screen is tailored to your role — sales see deals, presales see quotations, project teams see execution work, storage sees stock checks, and admins see people and departments. The numbers are live, so they update as you and your team work.",
+        body: "The home screen is built for your role. Presales see quotations created and their acceptance rate; sales see deals won, their win rate and their pipeline; project teams see reports filed and project progress; storage sees stock checks waiting; admins see people, departments and the team's leaders. The numbers are live.",
+        steps: [
+          "Hold more than one role? Use the tabs under the welcome line to switch between them — the app remembers the last one you opened.",
+          "On a chart, switch Daily / Weekly / Monthly to change the period. The dashed red line is your average.",
+          "The strip at the top holds your headline numbers; tap the buttons on the right for the main action of your role.",
+        ],
       },
     ],
   },
@@ -430,6 +435,15 @@ export const HELP_DOCS: HelpDoc[] = [
           "Open the Admin console from the navigation drawer.",
           "Assign module roles per person (a user can hold several).",
           "Revoke a role to remove access — grants are never deleted, only revoked, so the history stays intact.",
+        ],
+      },
+      {
+        heading: "Team report",
+        body: "See how many quotations each person created this year and since the app started, with a month-by-month bar for each person. Each quotation number counts once — revisions and deleted quotations are not counted as new.",
+        steps: [
+          "Open the Admin console and pick the Team report tab (or tap Full report on the admin dashboard).",
+          "Switch the year at the top to look back at earlier years.",
+          "Use Export CSV for a spreadsheet, or Print / PDF for a clean printed copy.",
         ],
       },
       {

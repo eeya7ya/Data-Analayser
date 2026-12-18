@@ -141,7 +141,7 @@ export default function ProjectAssignmentsPanel({
   }
 
   return (
-    <section className="rounded-2xl border border-magic-border bg-white p-5">
+    <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
       <div className="flex items-end justify-between mb-3">
         <div>
           <h2 className="text-lg font-semibold text-magic-ink">Team roster</h2>
@@ -169,7 +169,7 @@ export default function ProjectAssignmentsPanel({
                   <span className="font-semibold text-magic-ink">
                     @{a.username}
                   </span>
-                  <span className="ml-2 inline-flex items-center rounded-full border border-indigo-300 bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
+                  <span className="ml-2 inline-flex items-center rounded-full border border-tone-300 bg-tone-50 px-2 py-0.5 text-xs font-medium text-tone-700">
                     {a.role}
                   </span>
                 </div>
@@ -186,7 +186,7 @@ export default function ProjectAssignmentsPanel({
                 <button
                   onClick={() => void unassign(a.id)}
                   disabled={busy}
-                  className="px-2 py-1 text-xs font-medium rounded border border-magic-border text-magic-ink/70 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-300 disabled:opacity-50 transition-colors"
+                  className="px-2 py-1 text-xs font-medium rounded border border-magic-border text-magic-ink/70 hover:bg-warm-50 hover:text-warm-800 hover:border-warm-300 disabled:opacity-50 transition-colors"
                 >
                   Unassign
                 </button>

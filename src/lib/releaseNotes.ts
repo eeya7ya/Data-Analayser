@@ -35,6 +35,25 @@ export interface ReleaseNote {
 /** Newest first. The first entry's `version` is the current app version. */
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: "1.83",
+    date: "2026-12-18",
+    title: "v1.83 — A new look that matches the logo",
+    audience_modules: ["all"],
+    audience_roles: ["all"],
+    pinned: true,
+    body: [
+      "The app has a calmer, modern look in the MagicTech colours: red, charcoal and graphite.",
+      "- Dashboards — each role has its own dashboard with its key numbers and a real activity chart. People with more than one role get one tab per role.",
+      "- Team report — in the admin panel, how many quotations each person created, this year and since the app started.",
+      "- Inner pages — a quiet background and soft glass cards, so the content stands out.",
+      "- Tabs — a smooth highlight follows the mouse and slides to the tab you pick.",
+      "- Pricing sheet — rebuilt with clear labels, one row of buttons, large constant tiles and a cleaner product table.",
+      "- Charts — Cost Buildup joins each step with a line and shows exact numbers; Revenue by Product lines the running share up with the bars.",
+      "- Quotation Designer — a new settings card and buttons. On a phone the whole quotation page now fits the screen.",
+      "- Help center — updated to the new look.",
+    ].join("\n"),
+  },
+  {
     version: "1.82",
     date: "2026-10-25",
     title: "v1.82 — Sync folder mirrors the CRM",

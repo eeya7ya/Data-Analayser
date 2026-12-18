@@ -57,29 +57,29 @@ export default function MyAssignmentCard({ projectId }: { projectId: number }) {
   if (mine.length === 0) return null;
 
   return (
-    <section className="rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5">
+    <section className="rounded-2xl border border-tone-200 bg-tone-50/60 p-5">
       <div className="mb-3 flex items-center gap-2">
-        <UserCheck className="h-4 w-4 text-cyan-700" />
+        <UserCheck className="h-4 w-4 text-tone-700" />
         <h2 className="text-lg font-semibold text-magic-ink">Your assignment</h2>
       </div>
       <div className="space-y-3">
         {mine.map((a) => (
           <div
             key={a.id}
-            className="rounded-xl border border-cyan-200 bg-white p-4"
+            className="rounded-xl border border-tone-200 bg-white p-4"
           >
-            <span className="inline-flex items-center rounded-full border border-cyan-300 bg-cyan-50 px-2 py-0.5 text-xs font-semibold text-cyan-800">
+            <span className="inline-flex items-center rounded-full border border-tone-300 bg-tone-50 px-2 py-0.5 text-xs font-semibold text-tone-800">
               {ROLE_LABEL[a.role] ?? a.role}
             </span>
             <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <Field
-                icon={<MapPin className="h-4 w-4 text-cyan-600" />}
+                icon={<MapPin className="h-4 w-4 text-tone-600" />}
                 label="Location"
                 value={a.location}
                 map
               />
               <Field
-                icon={<CalendarDays className="h-4 w-4 text-cyan-600" />}
+                icon={<CalendarDays className="h-4 w-4 text-tone-600" />}
                 label="Schedule"
                 value={
                   a.start_date || a.end_date
@@ -89,7 +89,7 @@ export default function MyAssignmentCard({ projectId }: { projectId: number }) {
               />
               <div className="sm:col-span-2">
                 <Field
-                  icon={<StickyNote className="h-4 w-4 text-cyan-600" />}
+                  icon={<StickyNote className="h-4 w-4 text-tone-600" />}
                   label="Notes from the project manager"
                   value={a.notes}
                 />
@@ -135,7 +135,7 @@ function Field({
               href={mapsHref}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-cyan-700 hover:underline"
+              className="font-medium text-tone-700 hover:underline"
             >
               {value}
             </a>

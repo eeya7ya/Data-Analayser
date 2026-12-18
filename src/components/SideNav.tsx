@@ -18,6 +18,7 @@ import {
   X,
   type LucideIcon,
 } from "@/lib/icons";
+import { BrandTick } from "@/components/dashboard/kit";
 import type { SessionUser } from "@/lib/auth";
 import { canReadAll } from "@/lib/authShared";
 
@@ -150,18 +151,19 @@ export default function SideNav({
         role="dialog"
         aria-label="Navigation"
         aria-hidden={!open}
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-magic-border/60 bg-white shadow-2xl transition-transform duration-200 ease-out will-change-transform ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-3 left-3 z-50 flex w-72 max-w-[calc(85vw-12px)] flex-col overflow-hidden rounded-[24px] border border-white/80 bg-[#F7F7F8] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.45)] transition-transform duration-200 ease-out will-change-transform ${
+          open ? "translate-x-0" : "-translate-x-[calc(100%+16px)]"
         }`}
       >
-        <div className="flex items-center justify-between px-4 py-4">
-          <span className="text-sm font-bold tracking-tight text-magic-ink">
-            Navigate
+        <div className="flex items-center justify-between px-5 pb-3 pt-5">
+          <span className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-magic-graphite">
+            <BrandTick />
+            Menu
           </span>
           <button
             onClick={onClose}
             aria-label="Close navigation"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-magic-ink/60 hover:bg-magic-soft hover:text-magic-ink transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.06] bg-white text-magic-charcoal/70 transition-colors hover:border-magic-red/30 hover:text-magic-red"
           >
             <X className="h-4 w-4" />
           </button>
@@ -177,13 +179,16 @@ export default function SideNav({
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+                    className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium transition-all ${
                       active
-                        ? "bg-gradient-to-r from-magic-red/12 to-magic-accent/10 text-magic-red shadow-sm"
-                        : "text-magic-ink/75 hover:bg-magic-soft hover:text-magic-ink"
+                        ? "bg-magic-charcoal text-white shadow-[0_8px_18px_-10px_rgba(0,0,0,0.6)]"
+                        : "text-magic-charcoal/75 hover:bg-white hover:text-magic-charcoal hover:shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
                     }`}
                   >
-                    <Icon className="h-[18px] w-[18px] shrink-0" />
+                    <Icon
+                      weight={active ? "fill" : "regular"}
+                      className={`h-[18px] w-[18px] shrink-0 ${active ? "text-magic-red" : "text-magic-graphite"}`}
+                    />
                     {item.label}
                   </Link>
                 </li>
@@ -194,14 +199,14 @@ export default function SideNav({
 
         {/* Admin — the LHS toggle entry, gated to admins. */}
         {isAdmin && (
-          <div className="border-t border-magic-border/60 p-3">
+          <div className="border-t border-black/[0.06] p-3">
             <Link
               href="/admin"
               onClick={onClose}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all ${
+              className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition-all ${
                 isActive("/admin")
-                  ? "bg-magic-ink text-white shadow-sm"
-                  : "bg-magic-ink/5 text-magic-ink hover:bg-magic-ink hover:text-white"
+                  ? "bg-gradient-to-br from-magic-red to-magic-crimson text-white shadow-mt-red"
+                  : "bg-white text-magic-charcoal ring-1 ring-black/[0.06] hover:text-magic-red"
               }`}
             >
               <ShieldCheck className="h-[18px] w-[18px] shrink-0" />

@@ -424,7 +424,7 @@ export default function Select({
                 ? { bottom: position.bottom }
                 : {}),
             }}
-            className="no-print fixed z-[100] overflow-y-auto overscroll-contain rounded-xl border border-magic-border bg-white py-1 text-sm shadow-mt-lift ring-1 ring-magic-ink/5"
+            className="no-print fixed z-[100] overflow-y-auto overscroll-contain rounded-2xl border border-black/[0.06] bg-white/90 py-1 text-sm shadow-mt-lift ring-1 ring-magic-ink/5"
           >
             {options.length === 0 && (
               <p className="px-3 py-2 text-xs text-magic-ink/45">

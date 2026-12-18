@@ -40,14 +40,14 @@ interface CalcColumn {
 
 function buildCalcColumns(currencyCode = "JOD"): CalcColumn[] {
   return [
-  { label: `${currencyCode} Price`, unitKey: "jodPrice", totalKey: "jodPriceTotal", color: "text-amber-600" },
-  { label: "Shipping", unitKey: "shipping", totalKey: "shippingTotal", color: "text-blue-600" },
-  { label: "Customs", unitKey: "customs", totalKey: "customsTotal", color: "text-purple-600" },
-  { label: "Landed Cost", unitKey: "landedCost", totalKey: "landedCostTotal", color: "text-orange-600", highlight: true },
-  { label: "Profit", unitKey: "profit", totalKey: "profitTotal", color: "text-emerald-600" },
-  { label: "Pre-Tax Price", unitKey: "preTaxPrice", totalKey: "preTaxPriceTotal", color: "text-teal-600" },
-  { label: "Tax", unitKey: "tax", totalKey: "taxTotal", color: "text-rose-600" },
-  { label: "Final Price", unitKey: "finalPrice", totalKey: "finalPriceTotal", color: "text-cyan-600", highlight: true },
+  { label: `${currencyCode} Price`, unitKey: "jodPrice", totalKey: "jodPriceTotal", color: "text-magic-charcoal" },
+  { label: "Shipping", unitKey: "shipping", totalKey: "shippingTotal", color: "text-magic-charcoal" },
+  { label: "Customs", unitKey: "customs", totalKey: "customsTotal", color: "text-magic-charcoal" },
+  { label: "Landed Cost", unitKey: "landedCost", totalKey: "landedCostTotal", color: "text-magic-charcoal", highlight: true },
+  { label: "Profit", unitKey: "profit", totalKey: "profitTotal", color: "text-magic-red" },
+  { label: "Pre-Tax Price", unitKey: "preTaxPrice", totalKey: "preTaxPriceTotal", color: "text-magic-charcoal" },
+  { label: "Tax", unitKey: "tax", totalKey: "taxTotal", color: "text-warm-600" },
+  { label: "Final Price", unitKey: "finalPrice", totalKey: "finalPriceTotal", color: "text-magic-charcoal", highlight: true },
   ];
 }
 
@@ -500,7 +500,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
         className={cn(
           "rounded p-0.5 transition-colors",
           copiedCol === field
-            ? "text-emerald-600"
+            ? "text-tone-600"
             : "text-gray-400 hover:text-gray-600 hover:bg-gray-200"
         )}
       >
@@ -557,7 +557,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                   if (e.key === "Escape") setPastePrompt(null);
                 }}
                 placeholder="Paste here…"
-                className="mt-3 h-28 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+                className="mt-3 h-28 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-tone-400 focus:outline-none focus:ring-2 focus:ring-tone-500/20"
               />
               <div className="mt-3 flex justify-end">
                 <button
@@ -576,8 +576,8 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
           className={cn(
             "pointer-events-auto absolute right-3 top-3 z-40 w-80 rounded-lg border p-3 shadow-lg",
             notice.kind === "warn"
-              ? "border-amber-200 bg-amber-50"
-              : "border-cyan-200 bg-cyan-50"
+              ? "border-warm-200 bg-warm-50"
+              : "border-tone-200 bg-tone-50"
           )}
           role="status"
         >
@@ -586,14 +586,14 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
               size={14}
               className={cn(
                 "mt-0.5 flex-shrink-0",
-                notice.kind === "warn" ? "text-amber-600" : "text-cyan-600"
+                notice.kind === "warn" ? "text-warm-600" : "text-tone-600"
               )}
             />
             <div className="flex-1 min-w-0">
               <p
                 className={cn(
                   "text-xs font-semibold",
-                  notice.kind === "warn" ? "text-amber-800" : "text-cyan-800"
+                  notice.kind === "warn" ? "text-warm-800" : "text-tone-800"
                 )}
               >
                 {notice.title}
@@ -602,7 +602,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 <ul
                   className={cn(
                     "mt-1 list-disc pl-4 text-[11px] leading-tight max-h-32 overflow-y-auto",
-                    notice.kind === "warn" ? "text-amber-700" : "text-cyan-700"
+                    notice.kind === "warn" ? "text-warm-700" : "text-tone-700"
                   )}
                 >
                   {notice.details.map((d, idx) => (
@@ -619,8 +619,8 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
               className={cn(
                 "flex-shrink-0 rounded p-0.5 transition-colors",
                 notice.kind === "warn"
-                  ? "text-amber-500 hover:bg-amber-100 hover:text-amber-700"
-                  : "text-cyan-500 hover:bg-cyan-100 hover:text-cyan-700"
+                  ? "text-warm-500 hover:bg-warm-100 hover:text-warm-700"
+                  : "text-tone-500 hover:bg-tone-100 hover:text-tone-700"
               )}
               title="Dismiss"
             >
@@ -629,58 +629,58 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
           </div>
         </div>
       )}
-      <div className="mb-2 flex items-center justify-end">
+      <div className="mb-3 flex items-center justify-end">
         <button
           type="button"
           onClick={() => setShowDescriptions((v) => !v)}
           className={cn(
-            "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
+            "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
             showDescriptions
-              ? "border-sky-300 bg-sky-50 text-sky-700"
-              : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50",
+              ? "border-magic-charcoal bg-magic-charcoal text-white"
+              : "border-black/[0.08] bg-white/85 text-magic-charcoal hover:bg-white",
           )}
           title="Show a per-line internal description. It never prints, but fills the item description when you convert this sheet to a quotation."
         >
           {showDescriptions ? "Hide descriptions" : "Show descriptions"}
         </button>
       </div>
-      <div className="table-container max-w-full overflow-x-auto rounded-xl border border-gray-200 bg-white">
-      <table className="w-full border-collapse text-xs">
+      <div className="table-container max-w-full overflow-x-auto rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(20,20,20,0.04)]">
+      <table className="w-full border-collapse text-[13px]">
         <thead>
-          <tr className="border-b border-gray-200">
+          <tr className="border-b border-black/[0.06] text-[11px] uppercase tracking-[0.08em]">
             {/* Fixed input columns */}
-            <th className="sticky left-0 z-10 bg-gray-50 px-3 py-3 text-center font-semibold text-gray-500 whitespace-nowrap min-w-[40px]" rowSpan={2}>
+            <th className="sticky left-0 z-10 bg-[#F6F6F7] px-3 py-3 text-center font-semibold text-magic-graphite whitespace-nowrap min-w-[40px]" rowSpan={2}>
               #
             </th>
-            <th className="group sticky left-10 z-10 bg-gray-50 px-3 py-3 text-center font-semibold text-gray-500 whitespace-nowrap min-w-[140px]" rowSpan={2}>
+            <th className="group sticky left-10 z-10 bg-[#F6F6F7] px-3 py-3 text-center font-semibold text-magic-graphite whitespace-nowrap min-w-[180px]" rowSpan={2}>
               Item Model
               <ColActions field="itemModel" />
             </th>
             {showDescriptions && (
               <th
-                className="px-3 py-3 text-center font-semibold text-sky-600 whitespace-nowrap min-w-[180px] border-l border-gray-100"
+                className="bg-[#F6F6F7] px-3 py-3 text-center font-semibold text-magic-charcoal whitespace-nowrap min-w-[180px] border-l border-black/[0.05]"
                 rowSpan={2}
                 title="Internal description — never prints; fills the item description on convert to quotation"
               >
                 Description
               </th>
             )}
-            <th className="px-3 py-3 text-center font-semibold text-gray-500 whitespace-nowrap min-w-[180px] border-l border-gray-100" colSpan={2}>
+            <th className="bg-[#F6F6F7] px-3 py-3 text-center font-semibold text-magic-graphite whitespace-nowrap min-w-[180px] border-l border-black/[0.05]" colSpan={2}>
               USD Price
             </th>
-            <th className="group px-3 py-3 text-center font-semibold text-gray-500 whitespace-nowrap min-w-[70px]" rowSpan={2}>
+            <th className="group bg-[#F6F6F7] px-3 py-3 text-center font-semibold text-magic-graphite whitespace-nowrap min-w-[70px]" rowSpan={2}>
               Qty
               <ColActions field="quantity" />
             </th>
-            <th className="w-16" rowSpan={2} />
+            <th className="w-16 bg-[#F6F6F7]" rowSpan={2} />
             {/* Calculated columns (each has /Unit and Total) */}
             {CALC_COLUMNS.map((col) => (
               <th
                 key={col.label}
                 colSpan={2}
                 className={cn(
-                  "border-l border-gray-100 px-3 py-3 text-center font-semibold whitespace-nowrap",
-                  col.highlight ? "bg-gray-100 text-gray-800" : "text-gray-500"
+                  "border-l border-black/[0.05] px-3 py-3 text-center font-semibold whitespace-nowrap",
+                  col.highlight ? "bg-magic-charcoal text-white" : "bg-[#F6F6F7] text-magic-graphite"
                 )}
               >
                 {col.label}
@@ -688,9 +688,9 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
             ))}
           </tr>
           {/* Sub-header for /Unit and Total */}
-          <tr className="border-b border-gray-200 bg-gray-50">
+          <tr className="border-b border-black/[0.06] bg-[#F6F6F7]">
             {/* USD Price /unit + total sub-headers */}
-            <th className="group border-l border-gray-100 px-3 pb-2 text-center text-[10px] text-gray-400">
+            <th className="group border-l border-black/[0.05] px-3 pb-2 text-center text-[10px] font-medium text-magic-graphite/70">
               <span className="inline-flex items-center justify-center gap-0.5">
                 /unit
                 <button
@@ -699,7 +699,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                   className={cn(
                     "rounded p-0.5 transition-colors opacity-0 group-hover:opacity-100",
                     copiedCol === "priceUsd"
-                      ? "text-emerald-600"
+                      ? "text-tone-600"
                       : "text-gray-400 hover:text-gray-600 hover:bg-gray-200"
                   )}
                 >
@@ -714,7 +714,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 </button>
               </span>
             </th>
-            <th className="group px-3 pb-2 text-center text-[10px] text-gray-400">
+            <th className="group px-3 pb-2 text-center text-[10px] font-medium text-magic-graphite/70">
               <span className="inline-flex items-center justify-center gap-0.5">
                 total
                 <button
@@ -723,7 +723,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                   className={cn(
                     "rounded p-0.5 transition-colors opacity-0 group-hover:opacity-100",
                     copiedCol === "usdTotal"
-                      ? "text-emerald-600"
+                      ? "text-tone-600"
                       : "text-gray-400 hover:text-gray-600 hover:bg-gray-200"
                   )}
                 >
@@ -736,8 +736,8 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 <th
                   key={`${col.label}-unit`}
                   className={cn(
-                    "group border-l border-gray-100 px-3 pb-2 text-center text-[10px] text-gray-400",
-                    col.highlight && "bg-gray-100"
+                    "group border-l border-black/[0.05] px-3 pb-2 text-center text-[10px] font-medium text-magic-graphite/70",
+                    col.highlight && "bg-magic-charcoal text-white/60"
                   )}
                 >
                   <span className="inline-flex items-center justify-center gap-0.5">
@@ -748,7 +748,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                       className={cn(
                         "rounded p-0.5 transition-colors opacity-0 group-hover:opacity-100",
                         copiedCalcCol === col.unitKey
-                          ? "text-emerald-600"
+                          ? "text-tone-600"
                           : "text-gray-400 hover:text-gray-600 hover:bg-gray-200"
                       )}
                     >
@@ -759,8 +759,8 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 <th
                   key={`${col.label}-total`}
                   className={cn(
-                    "group px-3 pb-2 text-center text-[10px] text-gray-400",
-                    col.highlight && "bg-gray-100"
+                    "group px-3 pb-2 text-center text-[10px] font-medium text-magic-graphite/70",
+                    col.highlight && "bg-magic-charcoal text-white/60"
                   )}
                 >
                   <span className="inline-flex items-center justify-center gap-0.5">
@@ -771,7 +771,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                       className={cn(
                         "rounded p-0.5 transition-colors opacity-0 group-hover:opacity-100",
                         copiedCalcCol === col.totalKey
-                          ? "text-emerald-600"
+                          ? "text-tone-600"
                           : "text-gray-400 hover:text-gray-600 hover:bg-gray-200"
                       )}
                     >
@@ -788,13 +788,13 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
             <tr
               key={row.id}
               className={cn(
-                "group border-b border-gray-100 transition-colors",
-                "hover:bg-gray-50",
+                "group border-b border-black/[0.05] transition-colors",
+                "hover:bg-[#FAFAFB]",
                 !row.itemModel && !row.priceUsd && "opacity-60"
               )}
             >
               {/* Row number */}
-              <td className="sticky left-0 z-10 bg-white px-3 py-2.5 text-center font-medium text-gray-400">
+              <td className="sticky left-0 z-10 bg-white px-3 py-3 text-center text-xs font-semibold text-magic-graphite/70">
                 {row.position}
               </td>
               {/* Item Model */}
@@ -812,13 +812,13 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                       pasteIntoCell(i, "itemModel", raw);
                     }
                   }}
-                  className="w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-center text-gray-800 placeholder-gray-300 transition-colors focus:border-gray-300 focus:bg-gray-50 focus:outline-none"
+                  className="w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 text-center font-semibold text-magic-charcoal placeholder-gray-300 transition-colors focus:border-black/15 focus:bg-[#F6F6F7] focus:outline-none"
                 />
               </td>
               {/* Description — its own column, shown only when toggled on.
                   Never prints; carried into the quotation item on convert. */}
               {showDescriptions && (
-                <td className="border-l border-gray-100 px-2 py-1.5 align-top">
+                <td className="border-l border-black/[0.05] px-2 py-1.5 align-top">
                   <textarea
                     value={row.description ?? ""}
                     placeholder="Internal description…"
@@ -832,12 +832,12 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                       }
                     }}
                     rows={2}
-                    className="no-print w-full min-w-[180px] resize-y rounded border border-dashed border-sky-300 bg-sky-50/40 px-1.5 py-1 text-left text-[11px] text-gray-700 placeholder-gray-400 focus:border-sky-400 focus:bg-white focus:outline-none"
+                    className="no-print w-full min-w-[180px] resize-y rounded border border-dashed border-tone-300 bg-tone-50/40 px-1.5 py-1 text-left text-[11px] text-gray-700 placeholder-gray-400 focus:border-tone-400 focus:bg-white focus:outline-none"
                   />
                 </td>
               )}
               {/* USD Price (input) */}
-              <td className="border-l border-gray-100 px-2 py-1.5">
+              <td className="border-l border-black/[0.05] px-2 py-1.5">
                 <input
                   type="number"
                   min="0"
@@ -851,11 +851,11 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     e.preventDefault();
                     pasteIntoCell(i, "priceUsd", e.clipboardData.getData("text"));
                   }}
-                  className="w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-center font-mono text-gray-800 placeholder-gray-300 transition-colors focus:border-gray-300 focus:bg-gray-50 focus:outline-none"
+                  className="w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-center tabular-nums text-magic-charcoal placeholder-gray-300 transition-colors focus:border-black/15 focus:bg-[#F6F6F7] focus:outline-none"
                 />
               </td>
               {/* USD Total (computed) */}
-              <td className="px-3 py-2.5 text-center font-mono whitespace-nowrap text-gray-500">
+              <td className="px-3 py-2.5 text-center tabular-nums whitespace-nowrap text-magic-graphite">
                 {row.priceUsd ? N(row.usdTotal) : "—"}
               </td>
               {/* Quantity */}
@@ -872,7 +872,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     e.preventDefault();
                     pasteIntoCell(i, "quantity", e.clipboardData.getData("text"));
                   }}
-                  className="w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-center font-mono text-gray-800 transition-colors focus:border-gray-300 focus:bg-gray-50 focus:outline-none"
+                  className="w-full rounded border border-transparent bg-transparent px-1.5 py-1 text-center tabular-nums text-magic-charcoal transition-colors focus:border-black/15 focus:bg-[#F6F6F7] focus:outline-none"
                 />
               </td>
               {/* Row actions: rate overrides + delete */}
@@ -927,11 +927,11 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     <td
                       key={`${col.label}-unit`}
                       className={cn(
-                        "border-l border-gray-100 px-2 py-1.5 text-center font-mono whitespace-nowrap",
+                        "border-l border-black/[0.05] px-2 py-1.5 text-center tabular-nums whitespace-nowrap",
                         col.color,
-                        col.highlight && "bg-gray-50",
+                        col.highlight && "bg-black/[0.035] font-semibold",
                         overrideField && "group/cell",
-                        isRateOverridden && "bg-amber-50/50"
+                        isRateOverridden && "bg-warm-50/50"
                       )}
                     >
                       {overrideField ? (
@@ -946,10 +946,10 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                                 updateRow(i, overrideField, parseFloat(e.target.value) || 0)
                               }
                               className={cn(
-                                "w-24 rounded border bg-white px-1.5 py-0.5 text-center font-mono text-xs focus:outline-none",
+                                "w-24 rounded-lg border bg-white px-1.5 py-0.5 text-center tabular-nums text-xs focus:outline-none",
                                 isShipping
-                                  ? "border-blue-300 text-blue-700 focus:border-blue-400"
-                                  : "border-purple-300 text-purple-700 focus:border-purple-400"
+                                  ? "border-tone-300 text-tone-700 focus:border-tone-400"
+                                  : "border-tone-300 text-tone-700 focus:border-tone-400"
                               )}
                             />
                           ) : (
@@ -966,8 +966,8 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                               "rounded p-0.5 transition-colors flex-shrink-0",
                               isValueOverridden
                                 ? isShipping
-                                  ? "text-blue-500 hover:text-blue-700 hover:bg-blue-50"
-                                  : "text-purple-500 hover:text-purple-700 hover:bg-purple-50"
+                                  ? "text-tone-500 hover:text-tone-700 hover:bg-tone-50"
+                                  : "text-tone-500 hover:text-tone-700 hover:bg-tone-50"
                                 : "text-gray-300 hover:text-gray-500 hover:bg-gray-100 opacity-0 group-hover/cell:opacity-100"
                             )}
                           >
@@ -981,9 +981,9 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     <td
                       key={`${col.label}-total`}
                       className={cn(
-                        "px-3 py-2.5 text-center font-mono whitespace-nowrap text-gray-500",
-                        col.highlight && "bg-gray-50 !text-gray-800 font-medium",
-                        isRateOverridden && "bg-amber-50/50"
+                        "px-3 py-2.5 text-center tabular-nums whitespace-nowrap text-magic-graphite",
+                        col.highlight && "bg-black/[0.035] !text-magic-charcoal font-semibold",
+                        isRateOverridden && "bg-warm-50/50"
                       )}
                     >
                       {row.priceUsd ? N((row as any)[col.totalKey]) : "—"}
@@ -996,34 +996,34 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
         </tbody>
         {/* Totals row */}
         <tfoot>
-          <tr className="border-t-2 border-gray-200 bg-gray-50">
-            <td className="sticky left-0 z-10 bg-gray-100 px-3 py-3 text-center" />
-            <td className="sticky left-10 z-10 bg-gray-100 px-3 py-3 text-center text-sm font-bold text-gray-700">
-              TOTALS
+          <tr className="bg-magic-charcoal text-white">
+            <td className="sticky left-0 z-10 bg-magic-charcoal px-3 py-3.5 text-center" />
+            <td className="sticky left-10 z-10 bg-magic-charcoal px-3 py-3.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+              Totals
             </td>
-            {showDescriptions && <td className="border-l border-gray-100 px-3 py-3" />}
+            {showDescriptions && <td className="border-l border-white/[0.08] px-3 py-3.5" />}
             {/* USD /unit */}
-            <td className="border-l border-gray-100 px-3 py-3" />
+            <td className="border-l border-white/[0.08] px-3 py-3.5" />
             {/* USD total */}
-            <td className="px-3 py-3 text-center font-mono font-bold whitespace-nowrap text-gray-700">
+            <td className="px-3 py-3.5 text-center tabular-nums font-bold whitespace-nowrap text-white/85">
               {N(totals.usdTotal)}
             </td>
-            <td className="px-3 py-3" />
-            <td className="px-3 py-3" />
+            <td className="px-3 py-3.5" />
+            <td className="px-3 py-3.5" />
             {CALC_COLUMNS.map((col) => (
               <>
                 <td
                   key={`total-${col.label}-unit`}
                   className={cn(
-                    "border-l border-gray-100 px-3 py-3",
-                    col.highlight && "bg-gray-100"
+                    "border-l border-white/[0.08] px-3 py-3.5",
+                    col.highlight && "bg-white/[0.07]"
                   )}
                 />
                 <td
                   key={`total-${col.label}-total`}
                   className={cn(
-                    "px-3 py-3 text-center font-mono font-bold whitespace-nowrap",
-                    col.highlight ? "bg-gray-100 text-cyan-600 text-sm" : "text-gray-700"
+                    "px-3 py-3.5 text-center tabular-nums font-bold whitespace-nowrap",
+                    col.highlight ? "bg-white/[0.07] text-white text-sm" : "text-white/85"
                   )}
                 >
                   {N((totals as any)[col.totalKey])}
@@ -1135,22 +1135,22 @@ function RowRateOverrides({
     {
       key: "shippingRateOverride",
       label: "Shipping",
-      color: "text-blue-600",
-      ringColor: "focus:border-blue-400",
+      color: "text-tone-600",
+      ringColor: "focus:border-tone-400",
       global: constants.shippingRate,
     },
     {
       key: "customsRateOverride",
       label: "Customs",
-      color: "text-purple-600",
-      ringColor: "focus:border-purple-400",
+      color: "text-tone-600",
+      ringColor: "focus:border-tone-400",
       global: constants.customsRate,
     },
     {
       key: "profitRateOverride",
       label: "Profit",
-      color: "text-emerald-600",
-      ringColor: "focus:border-emerald-400",
+      color: "text-tone-600",
+      ringColor: "focus:border-tone-400",
       global: constants.profitMargin,
     },
   ];
@@ -1230,7 +1230,7 @@ function RowRateOverrides({
                         "w-24 rounded-md border bg-white py-1 pl-2 pr-5 text-right font-mono text-xs",
                         "focus:outline-none",
                         isOverridden
-                          ? cn("border-amber-300 text-amber-700", f.ringColor)
+                          ? cn("border-warm-300 text-warm-700", f.ringColor)
                           : "border-gray-200 text-gray-700 focus:border-gray-400"
                       )}
                       placeholder={(f.global * 100).toFixed(2)}
@@ -1272,7 +1272,7 @@ function RowRateOverrides({
         className={cn(
           "rounded p-1 transition-colors",
           hasOverride
-            ? "text-amber-600 hover:bg-amber-50"
+            ? "text-warm-600 hover:bg-warm-50"
             : "text-gray-300 opacity-0 hover:bg-gray-100 hover:text-gray-600 group-hover:opacity-100"
         )}
       >

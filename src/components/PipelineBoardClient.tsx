@@ -80,12 +80,12 @@ const COLUMNS: {
   accent: string;
 }[] = [
   { key: "quoting", label: "Quoting", icon: FileText, accent: "text-slate-500" },
-  { key: "approved", label: "With client", icon: Send, accent: "text-sky-600" },
-  { key: "won", label: "Won", icon: Trophy, accent: "text-emerald-600" },
+  { key: "approved", label: "With client", icon: Send, accent: "text-tone-600" },
+  { key: "won", label: "Won", icon: Trophy, accent: "text-tone-600" },
   { key: "held", label: "On hold", icon: PauseCircle, accent: "text-magic-red" },
-  { key: "execution", label: "In Execution", icon: HardHat, accent: "text-violet-600" },
-  { key: "delivered", label: "Completed", icon: CheckCircle2, accent: "text-emerald-700" },
-  { key: "lost", label: "Lost", icon: XCircle, accent: "text-amber-600" },
+  { key: "execution", label: "In Execution", icon: HardHat, accent: "text-tone-600" },
+  { key: "delivered", label: "Completed", icon: CheckCircle2, accent: "text-tone-700" },
+  { key: "lost", label: "Lost", icon: XCircle, accent: "text-warm-600" },
 ];
 
 // Dragging an Approved card onto one of these columns records the outcome.
@@ -118,7 +118,7 @@ function avgProbability(cards: DealCard[], stage: Stage): number {
 function markupTone(pct: number): string {
   if (pct < 0) return "bg-red-100 text-red-700";
   if (pct === 0) return "bg-slate-100 text-slate-600";
-  return "bg-emerald-100 text-emerald-700";
+  return "bg-tone-100 text-tone-700";
 }
 
 export default function PipelineBoardClient({
@@ -273,7 +273,7 @@ export default function PipelineBoardClient({
           </span>
         )}
         {m.attentionCount > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-semibold text-amber-700">
+          <span className="inline-flex items-center gap-1 rounded-full border border-warm-300 bg-warm-50 px-3 py-1 font-semibold text-warm-700">
             <AlertTriangle className="h-3.5 w-3.5" />
             {m.attentionCount} need attention
           </span>
@@ -402,8 +402,8 @@ export default function PipelineBoardClient({
                           setDragId(null);
                           setDragOver(null);
                         }}
-                        className={`rounded-xl border border-magic-border bg-white px-3 py-2 shadow-mt-soft transition-shadow hover:shadow-mt-lift ${
-                          card.attention ? "border-l-4 border-l-amber-400" : ""
+                        className={`rounded-2xl border border-black/[0.06] bg-white/90 px-3 py-2 shadow-mt-soft transition-shadow hover:shadow-mt-lift ${
+                          card.attention ? "border-l-4 border-l-warm-400" : ""
                         } ${
                           draggable ? "cursor-grab active:cursor-grabbing" : ""
                         } ${busyId === card.id ? "opacity-50" : ""}`}
@@ -474,7 +474,7 @@ export default function PipelineBoardClient({
                                   card.ageDays >= 7 &&
                                   (card.stage === "quoting" ||
                                     card.stage === "approved")
-                                    ? "font-semibold text-amber-600"
+                                    ? "font-semibold text-warm-600"
                                     : ""
                                 }
                               >
@@ -485,7 +485,7 @@ export default function PipelineBoardClient({
                         </div>
 
                         {card.attention && card.action && (
-                          <div className="mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-amber-600">
+                          <div className="mt-1.5 flex items-center gap-1 text-[10px] font-semibold text-warm-600">
                             <AlertTriangle className="h-3 w-3" />
                             {card.action}
                           </div>
@@ -497,7 +497,7 @@ export default function PipelineBoardClient({
                               disabled={busyId === card.id}
                               onClick={() => markOutcome(card.id, "accepted")}
                               title="The client accepted — mark this deal Won"
-                              className="flex-1 rounded-lg bg-emerald-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                              className="flex-1 rounded-lg bg-tone-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-tone-700 disabled:opacity-50"
                             >
                               Win ✓
                             </button>

@@ -180,16 +180,16 @@ export default function EmailAdminPanel() {
   return (
     <div className="space-y-6">
       {!encryptionReady && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+        <div className="rounded-lg border border-warm-300 bg-warm-50 px-3 py-2 text-sm text-warm-800">
           <b>EMAIL_ENCRYPTION_KEY is not set.</b> Generate one with{" "}
-          <code className="rounded bg-amber-100 px-1">openssl rand -base64 32</code>{" "}
+          <code className="rounded bg-warm-100 px-1">openssl rand -base64 32</code>{" "}
           and add it to the environment — mailbox passwords can&apos;t be saved
           securely until it is.
         </div>
       )}
 
       {/* ── Shared mail server ──────────────────────────────────────────── */}
-      <div className="rounded-xl border border-magic-border bg-white p-5">
+      <div className="rounded-2xl border border-black/[0.06] bg-white/90 p-5">
         <h3 className="font-semibold text-magic-ink mb-1">Mail server</h3>
         <p className="text-sm text-magic-ink/60 mb-4">
           One IMAP/SMTP server for all custom-domain mailboxes (e.g.{" "}
@@ -307,7 +307,7 @@ export default function EmailAdminPanel() {
           {cfgMsg && (
             <span
               className={`text-sm ${
-                cfgMsg.kind === "ok" ? "text-emerald-700" : "text-red-700"
+                cfgMsg.kind === "ok" ? "text-tone-700" : "text-red-700"
               }`}
             >
               {cfgMsg.text}
@@ -317,7 +317,7 @@ export default function EmailAdminPanel() {
       </div>
 
       {/* ── Per-user mailboxes ──────────────────────────────────────────── */}
-      <div className="rounded-xl border border-magic-border bg-white p-5">
+      <div className="rounded-2xl border border-black/[0.06] bg-white/90 p-5">
         <h3 className="font-semibold text-magic-ink mb-1">User mailboxes</h3>
         <p className="text-sm text-magic-ink/60 mb-4">
           Assign each user an address + password on the server above. Passwords
@@ -360,7 +360,7 @@ export default function EmailAdminPanel() {
                     ) : !a.email_address ? (
                       <span className="text-xs text-magic-ink/40">unassigned</span>
                     ) : a.last_test_ok === true ? (
-                      <span className="text-xs font-semibold text-emerald-700">
+                      <span className="text-xs font-semibold text-tone-700">
                         ✓ connection OK
                       </span>
                     ) : a.last_test_ok === false ? (
@@ -371,7 +371,7 @@ export default function EmailAdminPanel() {
                         ✗ {a.last_test_error || "failed"}
                       </span>
                     ) : a.enabled === false ? (
-                      <span className="text-xs text-amber-700">disabled</span>
+                      <span className="text-xs text-warm-700">disabled</span>
                     ) : (
                       <span className="text-xs text-magic-ink/40">not tested</span>
                     )}
@@ -584,7 +584,7 @@ function TestLine({
     <div
       className={`rounded px-3 py-1.5 ${
         outcome.ok
-          ? "bg-emerald-50 text-emerald-800"
+          ? "bg-tone-50 text-tone-800"
           : "bg-red-50 text-red-700"
       }`}
     >

@@ -77,26 +77,26 @@ export default function LeadCreateForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-4 rounded-xl border border-magic-border bg-white p-5 shadow-sm"
+      className="space-y-4 rounded-2xl border border-black/[0.06] bg-white/90 p-5 shadow-sm"
     >
       {isRfq && (
-        <div className="rounded-lg border border-indigo-200 bg-indigo-50/60 px-3 py-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
+        <div className="rounded-lg border border-tone-200 bg-tone-50/60 px-3 py-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-tone-700">
             Smart-assigned
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
             {context?.companyName && (
-              <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 font-semibold text-indigo-700 ring-1 ring-indigo-200">
+              <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 font-semibold text-tone-700 ring-1 ring-tone-200">
                 Company: {context.companyName}
               </span>
             )}
             {context?.clientName && (
-              <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 font-semibold text-indigo-700 ring-1 ring-indigo-200">
+              <span className="inline-flex items-center rounded-full bg-white px-2 py-0.5 font-semibold text-tone-700 ring-1 ring-tone-200">
                 Client: {context.clientName}
               </span>
             )}
           </div>
-          <p className="mt-1.5 text-[11px] text-indigo-700/70">
+          <p className="mt-1.5 text-[11px] text-tone-700/70">
             These are linked automatically. Presales will build the quotation
             against this client.
           </p>

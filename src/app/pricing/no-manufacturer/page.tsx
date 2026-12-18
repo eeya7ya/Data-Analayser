@@ -9,7 +9,7 @@ export default async function PricingNoManufacturerPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <NoManufacturerClient />
     </div>

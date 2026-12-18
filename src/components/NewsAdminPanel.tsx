@@ -167,7 +167,7 @@ export default function NewsAdminPanel() {
                     )}
                     {p.title}
                     {p.deleted_at && (
-                      <span className="text-xs text-amber-700 font-normal">
+                      <span className="text-xs text-warm-700 font-normal">
                         · archived
                       </span>
                     )}
@@ -197,7 +197,7 @@ export default function NewsAdminPanel() {
                   <button
                     onClick={() => void toggleArchive(p.id, !p.deleted_at)}
                     disabled={busy}
-                    className="px-2 py-1 text-xs font-medium rounded border border-magic-border text-magic-ink/70 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-300 disabled:opacity-50 transition-colors"
+                    className="px-2 py-1 text-xs font-medium rounded border border-magic-border text-magic-ink/70 hover:bg-warm-50 hover:text-warm-800 hover:border-warm-300 disabled:opacity-50 transition-colors"
                   >
                     {p.deleted_at ? "Unarchive" : "Archive"}
                   </button>

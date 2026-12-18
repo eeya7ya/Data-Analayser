@@ -32,10 +32,10 @@ interface DeliveryRequest {
 }
 
 const COLUMNS: Array<{ key: string; label: string; tone: string }> = [
-  { key: "requested", label: "Requested", tone: "border-amber-300" },
-  { key: "scheduled", label: "Scheduled", tone: "border-sky-300" },
-  { key: "out_for_delivery", label: "Out for delivery", tone: "border-indigo-300" },
-  { key: "delivered", label: "Delivered", tone: "border-emerald-300" },
+  { key: "requested", label: "Requested", tone: "border-warm-300" },
+  { key: "scheduled", label: "Scheduled", tone: "border-tone-300" },
+  { key: "out_for_delivery", label: "Out for delivery", tone: "border-tone-300" },
+  { key: "delivered", label: "Delivered", tone: "border-tone-300" },
 ];
 
 const NEXT_STATUS: Record<string, { to: string; label: string } | undefined> = {
@@ -46,8 +46,8 @@ const NEXT_STATUS: Record<string, { to: string; label: string } | undefined> = {
 
 const PRIORITY_TONE: Record<string, string> = {
   low: "text-slate-500",
-  normal: "text-sky-600",
-  high: "text-amber-600",
+  normal: "text-tone-600",
+  high: "text-warm-600",
   urgent: "text-red-600",
 };
 
@@ -228,7 +228,7 @@ export default function DeliveryClient() {
       </div>
 
       {cancelled.length > 0 && (
-        <details className="rounded-xl border border-magic-border bg-white p-3">
+        <details className="rounded-2xl border border-black/[0.06] bg-white/90 p-3">
           <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-magic-ink/50">
             Cancelled ({cancelled.length})
           </summary>

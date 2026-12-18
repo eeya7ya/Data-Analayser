@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Search } from "@/lib/icons";
 
 /**
  * Unified search on /crm. Hits /api/crm/search which scans companies,
@@ -188,19 +189,20 @@ export default function CrmSearch() {
   return (
     <div className="space-y-3">
       <div className="relative">
+        <Search className="pointer-events-none absolute left-4 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-magic-graphite" />
         <input
           type="search"
           placeholder="Search companies, clients, projects, quotation REF, PO number…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-full rounded-lg border border-magic-border bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-magic-red"
+          className="w-full rounded-2xl border border-white/80 bg-white/70 py-3 pl-11 pr-10 text-sm text-magic-charcoal shadow-mt-card backdrop-blur-xl placeholder:text-magic-graphite/80 focus:border-magic-red/50 focus:outline-none focus:ring-4 focus:ring-magic-red/10"
         />
         {hasQuery && (
           <button
             type="button"
             onClick={() => setQuery("")}
             aria-label="Clear search"
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-magic-ink/40 hover:text-magic-ink text-lg leading-none px-1"
+            className="absolute right-3 top-1/2 -translate-y-1/2 px-1 text-lg leading-none text-magic-graphite hover:text-magic-charcoal"
           >
             ×
           </button>
@@ -214,7 +216,7 @@ export default function CrmSearch() {
       )}
 
       {hasQuery && (
-        <div className="rounded-2xl border border-magic-border bg-white p-4 space-y-4">
+        <div className="space-y-4 rounded-[24px] border border-white/70 bg-white/70 p-5 shadow-mt-card backdrop-blur-xl">
           {loading ? (
             <p className="text-sm text-magic-ink/60">Searching…</p>
           ) : total === 0 ? (
@@ -250,7 +252,7 @@ function SectionHeader({ label, count }: { label: string; count: number }) {
 
 function Kind({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[10px] uppercase tracking-wide rounded-full bg-magic-soft px-2 py-0.5 text-magic-ink/60">
+    <span className="rounded-full bg-white px-2 py-0.5 text-[10px] uppercase tracking-wide text-magic-graphite ring-1 ring-black/[0.06]">
       {children}
     </span>
   );
@@ -266,7 +268,7 @@ function CompaniesSection({ items }: { items: CompanyHit[] }) {
           <li key={`co-${c.id}`}>
             <Link
               href={`/crm/company/${c.id}`}
-              className="block rounded-lg border border-magic-border px-3 py-2 hover:border-magic-red hover:bg-magic-soft/40 transition-colors"
+              className="block rounded-xl bg-white/75 px-3 py-2 ring-1 ring-black/[0.04] transition-colors hover:bg-white hover:ring-magic-red/40"
             >
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-semibold text-sm text-magic-ink">
@@ -301,7 +303,7 @@ function ClientsSection({ items }: { items: FolderHit[] }) {
             <li key={`cl-${f.id}`}>
               <Link
                 href={base}
-                className="block rounded-lg border border-magic-border px-3 py-2 hover:border-magic-red hover:bg-magic-soft/40 transition-colors"
+                className="block rounded-xl bg-white/75 px-3 py-2 ring-1 ring-black/[0.04] transition-colors hover:bg-white hover:ring-magic-red/40"
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm text-magic-ink">
@@ -342,7 +344,7 @@ function ProjectsSection({ items }: { items: ProjectHit[] }) {
             <li key={`pr-${p.id}`}>
               <Link
                 href={href}
-                className="block rounded-lg border border-magic-border px-3 py-2 hover:border-magic-red hover:bg-magic-soft/40 transition-colors"
+                className="block rounded-xl bg-white/75 px-3 py-2 ring-1 ring-black/[0.04] transition-colors hover:bg-white hover:ring-magic-red/40"
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-semibold text-sm text-magic-ink">
@@ -378,7 +380,7 @@ function QuotationsSection({ items }: { items: QuotationHit[] }) {
           <li key={`qq-${qq.id}`}>
             <Link
               href={quotationHref(qq)}
-              className="block rounded-lg border border-magic-border px-3 py-2 hover:border-magic-red hover:bg-magic-soft/40 transition-colors"
+              className="block rounded-xl bg-white/75 px-3 py-2 ring-1 ring-black/[0.04] transition-colors hover:bg-white hover:ring-magic-red/40"
             >
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-mono font-semibold text-sm text-magic-ink">
@@ -418,7 +420,7 @@ function PurchaseOrdersSection({ items }: { items: PoHit[] }) {
           <li key={`po-${po.id}`}>
             <Link
               href={poHref(po)}
-              className="block rounded-lg border border-magic-border px-3 py-2 hover:border-magic-red hover:bg-magic-soft/40 transition-colors"
+              className="block rounded-xl bg-white/75 px-3 py-2 ring-1 ring-black/[0.04] transition-colors hover:bg-white hover:ring-magic-red/40"
             >
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-mono font-semibold text-sm text-magic-ink">

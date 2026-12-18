@@ -14,7 +14,7 @@ export default function AppFooter() {
           MagicTech · Data &amp; Quotation Platform
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-magic-border/60 bg-white/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-magic-ink/55">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="h-1.5 w-1.5 rounded-full bg-tone-500" />
           {APP_VERSION_LABEL}
         </span>
       </div>

@@ -160,13 +160,13 @@ export default function RequestQuotationButton({
         <div className="flex flex-wrap items-center gap-2">
           <a
             href={`/quotation?id=${rfq.quote_id}&view=1`}
-            className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-100 transition-colors"
+            className="rounded-lg border border-tone-300 bg-tone-50 px-3 py-1.5 text-sm font-semibold text-tone-700 hover:bg-tone-100 transition-colors"
           >
             View quotation{rfq.quote_ref ? ` · ${rfq.quote_ref}` : ""}
           </a>
           <button
             onClick={() => setModifyOpen(true)}
-            className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors"
+            className="rounded-lg border border-tone-300 bg-tone-50 px-3 py-1.5 text-sm font-semibold text-tone-700 hover:bg-tone-100 transition-colors"
           >
             Request for Modification
           </button>
@@ -189,8 +189,8 @@ export default function RequestQuotationButton({
   if (rfq) {
     const tone =
       rfq.status === "new"
-        ? "border-amber-300 bg-amber-50 text-amber-800"
-        : "border-blue-300 bg-blue-50 text-blue-800";
+        ? "border-warm-300 bg-warm-50 text-warm-800"
+        : "border-tone-300 bg-tone-50 text-tone-800";
     const detail =
       rfq.status === "in_progress" && rfq.assigned_to_username
         ? `In progress — @${rfq.assigned_to_username}`
@@ -207,7 +207,7 @@ export default function RequestQuotationButton({
     <>
       <button
         onClick={() => setOpen(true)}
-        className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-semibold text-indigo-700 hover:bg-indigo-100 transition-colors"
+        className="rounded-lg border border-tone-300 bg-tone-50 px-3 py-1.5 text-sm font-semibold text-tone-700 hover:bg-tone-100 transition-colors"
       >
         Request for Quotation
       </button>

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { canReadAll, getSessionUser } from "@/lib/auth";
 import TopBar from "@/components/TopBar";
 import AdminTabs from "@/components/AdminTabs";
+import PageHeader from "@/components/PageHeader";
 import { getAppSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -25,12 +26,17 @@ export default async function AdminPage({
   const settings = await settingsPromise;
   const sp = await searchParams;
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
-      <main className="mx-auto w-full max-w-[1800px] px-4 py-6 sm:px-6 lg:px-10">
-        <h1 className="text-2xl font-bold text-magic-ink mb-4">Admin</h1>
+      <main className="mx-auto w-full max-w-[1800px] px-4 pb-14 pt-7 sm:px-6 lg:px-10">
+        <PageHeader
+          className="mb-5"
+          eyebrow="Administration"
+          title="Admin console"
+          subtitle="People, roles, the team report, settings and backups."
+        />
         {readOnly && (
-          <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <div className="mb-4 rounded-2xl border border-warm-200 bg-warm-50/90 px-4 py-2.5 text-sm text-warm-900">
             You&apos;re signed in as a <strong>viewer</strong>. Every tab is
             visible, but Save / Create / Delete actions are disabled.
           </div>

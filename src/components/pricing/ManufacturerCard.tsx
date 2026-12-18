@@ -46,7 +46,7 @@ export function ManufacturerCard({ id, name, color, tag, projectCount, ownerUser
         "border border-gray-200 border-l-4 bg-white",
         palette.border,
         "transition-all duration-300",
-        "hover:border-cyan-200 hover:shadow-lg hover:shadow-gray-200"
+        "hover:border-tone-200 hover:shadow-lg hover:shadow-gray-200"
       )}
     >
       {/* Delete button — always visible, muted until hover. */}
@@ -167,7 +167,7 @@ export function ManufacturerCard({ id, name, color, tag, projectCount, ownerUser
           "flex items-center justify-between rounded-xl px-3.5 py-2.5",
           "border border-gray-200 bg-gray-50",
           "text-sm font-medium text-gray-700",
-          "transition-all hover:bg-cyan-50 hover:text-cyan-700 hover:border-cyan-200"
+          "transition-all hover:bg-tone-50 hover:text-tone-700 hover:border-tone-200"
         )}
       >
         Open Sheet

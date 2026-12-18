@@ -49,12 +49,12 @@ interface ManufacturerData {
 }
 
 const MANUFACTURER_COLORS = [
-  "#0891b2",
-  "#7c3aed",
-  "#16a34a",
-  "#d97706",
-  "#e11d48",
-  "#2563eb",
+  "#E2231A",
+  "#2B2B2B",
+  "#A1A1A6",
+  "#F08A84",
+  "#606060",
+  "#8C0D08",
 ];
 
 function N(v: number) {
@@ -161,7 +161,7 @@ export default function ComparePage() {
     <div className="mx-auto max-w-screen-xl px-4 py-10 sm:px-6">
       {/* Header */}
       <div className="mb-8">
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-600">
+        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-tone-600">
           <GitCompare className="h-3.5 w-3.5" />
           All Manufacturers
         </div>
@@ -179,7 +179,7 @@ export default function ComparePage() {
           <p className="text-gray-500">No manufacturers yet</p>
           <Link
             href="/pricing"
-            className="mt-4 text-sm text-cyan-600 hover:text-cyan-500"
+            className="mt-4 text-sm text-tone-600 hover:text-tone-500"
           >
             Go to Dashboard →
           </Link>
@@ -220,7 +220,7 @@ export default function ComparePage() {
                   style={{
                     background: selected.has(d.manufacturer.id)
                       ? MANUFACTURER_COLORS[i % MANUFACTURER_COLORS.length]
-                      : "#94a3b8",
+                      : "#A1A1A6",
                   }}
                 />
                 {d.manufacturer.name}
@@ -279,7 +279,7 @@ export default function ComparePage() {
                     {grandLandedTotal > 0 && (
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-gray-500">Margin</span>
-                        <span className="font-mono font-medium text-emerald-600">
+                        <span className="font-mono font-medium text-tone-600">
                           {N(((grandFinalTotal - grandLandedTotal) / grandLandedTotal) * 100)}%
                         </span>
                       </div>
@@ -301,30 +301,30 @@ export default function ComparePage() {
                   data={summaries}
                   margin={{ top: 4, right: 16, left: 0, bottom: 4 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6E6E9" />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: "#64748b", fontSize: 12 }}
-                    axisLine={{ stroke: "#e2e8f0" }}
+                    tick={{ fill: "#77777C", fontSize: 12 }}
+                    axisLine={{ stroke: "#E6E6E9" }}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ fill: "#64748b", fontSize: 11 }}
-                    axisLine={{ stroke: "#e2e8f0" }}
+                    tick={{ fill: "#77777C", fontSize: 11 }}
+                    axisLine={{ stroke: "#E6E6E9" }}
                     tickLine={false}
                     width={70}
                     tickFormatter={(v) => v.toLocaleString()}
                   />
                   <Tooltip content={<CustomTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: 12, color: "#64748b" }} />
+                  <Legend wrapperStyle={{ fontSize: 12, color: "#77777C" }} />
                   <Bar
                     dataKey="Total Revenue (JOD)"
-                    fill="#0891b2"
+                    fill="#E2231A"
                     radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="Total Landed Cost (JOD)"
-                    fill="#94a3b8"
+                    fill="#A1A1A6"
                     radius={[4, 4, 0, 0]}
                   />
                 </BarChart>
@@ -428,7 +428,7 @@ export default function ComparePage() {
                               >
                                 {N(totals.finalPriceTotal)}
                               </td>
-                              <td className="px-4 py-2.5 text-right font-mono text-emerald-600">
+                              <td className="px-4 py-2.5 text-right font-mono text-tone-600">
                                 {N(margin)}%
                               </td>
                             </tr>

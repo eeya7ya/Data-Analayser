@@ -63,7 +63,7 @@ export default function AdminSettings({
   return (
     <form
       onSubmit={save}
-      className="rounded-2xl border border-magic-border bg-white p-5 space-y-5"
+      className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 space-y-5"
     >
       <div>
         <label className="block text-xs font-semibold uppercase text-magic-ink/60 mb-1">
@@ -108,7 +108,7 @@ export default function AdminSettings({
         >
           {saving ? "Saving…" : "Save settings"}
         </button>
-        {status && <span className="text-xs text-green-700">{status}</span>}
+        {status && <span className="text-xs text-tone-700">{status}</span>}
         {err && <span className="text-xs text-red-600">{err}</span>}
       </div>
     </form>

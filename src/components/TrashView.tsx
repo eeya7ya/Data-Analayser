@@ -168,7 +168,7 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="h-14 rounded-2xl border border-magic-border bg-white animate-pulse"
+            className="h-14 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl animate-pulse"
           />
         ))}
       </div>
@@ -177,7 +177,7 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900">
+      <div className="rounded-xl border border-warm-200 bg-warm-50 px-4 py-2 text-xs text-warm-900">
         Items in the Trash are never deleted automatically. Use <em>Restore</em> to bring anything back.
       </div>
 
@@ -193,11 +193,11 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
           Companies ({companies.length})
         </h2>
         {companies.length === 0 ? (
-          <div className="rounded-2xl border border-magic-border bg-white p-4 text-sm text-magic-ink/40">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 text-sm text-magic-ink/40">
             No companies in trash.
           </div>
         ) : (
-          <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead className="text-magic-red text-xs uppercase bg-magic-soft/20">
                 <tr>
@@ -226,7 +226,7 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
                         <button
                           onClick={() => restore("company", c.id)}
                           disabled={restoringKind === key || purgingKind === key}
-                          className="text-xs font-medium text-green-700 hover:underline disabled:opacity-50"
+                          className="text-xs font-medium text-tone-700 hover:underline disabled:opacity-50"
                         >
                           {restoringKind === key ? "Restoring…" : "Restore"}
                         </button>
@@ -253,11 +253,11 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
           Clients ({folders.length})
         </h2>
         {folders.length === 0 ? (
-          <div className="rounded-2xl border border-magic-border bg-white p-4 text-sm text-magic-ink/40">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 text-sm text-magic-ink/40">
             No clients in trash.
           </div>
         ) : (
-          <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead className="text-magic-red text-xs uppercase bg-magic-soft/20">
                 <tr>
@@ -288,7 +288,7 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
                         <button
                           onClick={() => restore("folder", f.id)}
                           disabled={restoringKind === key || purgingKind === key}
-                          className="text-xs font-medium text-green-700 hover:underline disabled:opacity-50"
+                          className="text-xs font-medium text-tone-700 hover:underline disabled:opacity-50"
                         >
                           {restoringKind === key ? "Restoring…" : "Restore"}
                         </button>
@@ -315,11 +315,11 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
           Quotations ({quotations.length})
         </h2>
         {quotations.length === 0 ? (
-          <div className="rounded-2xl border border-magic-border bg-white p-4 text-sm text-magic-ink/40">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 text-sm text-magic-ink/40">
             No quotations in trash.
           </div>
         ) : (
-          <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead className="text-magic-red text-xs uppercase bg-magic-soft/20">
                 <tr>
@@ -357,7 +357,7 @@ export default function TrashView({ isAdmin }: { isAdmin: boolean }) {
                         <button
                           onClick={() => restore("quotation", r.id)}
                           disabled={restoringKind === key || purgingKind === key}
-                          className="text-xs font-medium text-green-700 hover:underline disabled:opacity-50"
+                          className="text-xs font-medium text-tone-700 hover:underline disabled:opacity-50"
                         >
                           {restoringKind === key ? "Restoring…" : "Restore"}
                         </button>

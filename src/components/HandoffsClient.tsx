@@ -49,15 +49,15 @@ interface AssignUser {
 
 const PRIORITY_STYLE: Record<Handoff["priority"], string> = {
   urgent: "bg-magic-red/10 text-magic-red border-magic-red/30",
-  high: "bg-amber-50 text-amber-800 border-amber-300",
+  high: "bg-warm-50 text-warm-800 border-warm-300",
   normal: "bg-magic-soft text-magic-ink/60 border-magic-border",
   low: "bg-magic-soft text-magic-ink/45 border-magic-border",
 };
 
 const STATUS_STYLE: Record<Handoff["status"], string> = {
-  pending_assignment: "bg-amber-50 text-amber-800",
-  assigned: "bg-blue-50 text-blue-700",
-  completed: "bg-emerald-50 text-emerald-700",
+  pending_assignment: "bg-warm-50 text-warm-800",
+  assigned: "bg-tone-50 text-tone-700",
+  completed: "bg-tone-50 text-tone-700",
   cancelled: "bg-magic-soft text-magic-ink/50",
 };
 
@@ -114,7 +114,7 @@ export default function HandoffsClient() {
         </p>
       )}
       {handoffs.length === 0 ? (
-        <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
           <p className="text-sm text-magic-ink/60">No project handoffs yet.</p>
           <p className="mt-0.5 text-xs text-magic-ink/40">
             Sales convert approved quotations here; they&apos;ll appear for assignment.
@@ -206,7 +206,7 @@ function HandoffCard({
   const assigned = h.assigned_display_name || h.assigned_username;
 
   return (
-    <li className="rounded-2xl border border-magic-border bg-white p-4 shadow-mt-soft">
+    <li className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 shadow-mt-soft">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -403,7 +403,7 @@ function HandoffCard({
             <button
               onClick={() => void complete()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded border border-tone-300 bg-tone-50 px-3 py-1.5 text-xs font-semibold text-tone-800 hover:bg-tone-100 disabled:opacity-50 transition-colors"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               {busy ? "Saving…" : "Mark complete"}

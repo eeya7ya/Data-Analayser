@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { LEAD_STATUS_LABEL } from "@/lib/leadConstants";
 import PageLoader from "@/components/PageLoader";
 import Select from "@/components/Select";
+import TabGlide from "@/components/TabGlide";
 
 /**
  * Leads list — master / detail (V1.4D).
@@ -66,7 +67,7 @@ const PRIORITY_RANK: Record<string, number> = {
 // list reads calm. Greys for body, red only for the active selection.
 const PRIORITY_DOT: Record<string, string> = {
   urgent: "bg-red-500",
-  high: "bg-amber-500",
+  high: "bg-warm-500",
   normal: "bg-slate-400",
   low: "bg-slate-300",
 };
@@ -391,7 +392,7 @@ export default function LeadsClient({
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(360px,400px)]">
         <div className="space-y-2">
           {loading ? (
-            <div className="rounded-2xl border border-magic-border bg-white p-6 shadow-sm">
+            <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-6 shadow-sm">
               <PageLoader label="Loading leads…" />
             </div>
           ) : visible.length === 0 ? (
@@ -547,7 +548,7 @@ function LeadDetailPane({
   // re-checks; this just governs button visibility.)
   const canJunk = !junk && isPresales;
   return (
-    <div className="rounded-2xl border border-magic-border bg-white shadow-sm">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
       <div className="border-b border-magic-border/60 px-5 py-4">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[11px] font-semibold text-magic-ink/55">
@@ -668,7 +669,7 @@ function LeadDetailPane({
                   type="button"
                   onClick={onJunk}
                   disabled={actBusy}
-                  className="ml-auto rounded-lg border border-magic-border px-3 py-2 text-xs font-semibold text-magic-ink/60 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-300 disabled:opacity-50"
+                  className="ml-auto rounded-lg border border-magic-border px-3 py-2 text-xs font-semibold text-magic-ink/60 hover:bg-warm-50 hover:text-warm-800 hover:border-warm-300 disabled:opacity-50"
                   title="Move this lead to junk (restorable)"
                 >
                   Move to junk
@@ -763,8 +764,9 @@ function SegTabs({
   subtle?: boolean;
 }) {
   return (
-    <div
-      className={`inline-flex items-center gap-1 rounded-xl border border-magic-border bg-white p-1 ${subtle ? "" : "shadow-sm"}`}
+    <TabGlide
+      className={`inline-flex items-center gap-1 rounded-2xl border border-black/[0.06] bg-white/90 p-1 ${subtle ? "" : "shadow-sm"}`}
+      activeClassName={subtle ? "bg-magic-soft" : "bg-magic-ink shadow-sm"}
     >
       {options.map((o) => {
         const active = value === o.value;
@@ -772,6 +774,7 @@ function SegTabs({
           <button
             key={o.value}
             type="button"
+            data-glide-active={active}
             onClick={() => onChange(o.value)}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
               active
@@ -796,6 +799,6 @@ function SegTabs({
           </button>
         );
       })}
-    </div>
+    </TabGlide>
   );
 }

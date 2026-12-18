@@ -71,7 +71,7 @@ export default function PresalesPricingAccessClient({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-magic-border bg-white shadow-mt-soft">
+      <div className="overflow-hidden rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
         {members.length === 0 && (
           <p className="p-6 text-center text-sm text-magic-ink/60">
             No presales members yet. Ask an admin to assign the Presales role,
@@ -98,7 +98,7 @@ export default function PresalesPricingAccessClient({
                 </div>
 
                 {m.is_manager ? (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-tone-50 px-3 py-1 text-xs font-semibold text-tone-700">
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Auto
                   </span>
@@ -111,7 +111,7 @@ export default function PresalesPricingAccessClient({
                     disabled={busy}
                     onClick={() => toggle(m)}
                     className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
-                      m.has_pricing ? "bg-emerald-500" : "bg-magic-ink/20"
+                      m.has_pricing ? "bg-tone-500" : "bg-magic-ink/20"
                     }`}
                   >
                     <span

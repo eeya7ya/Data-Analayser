@@ -129,7 +129,7 @@ export default async function CompanyListPage({
   // was crowding the list above the actual companies.
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-5xl mx-auto px-6 py-8 lg:px-10 space-y-5">
         <div>
@@ -154,7 +154,7 @@ export default async function CompanyListPage({
               </>
             )}
           </div>
-          <h1 className="text-2xl font-bold text-magic-ink mt-1">Companies</h1>
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Companies</h1>
           <p className="text-sm text-magic-ink/60 mt-0.5">
             Top-level business entities. Drill in to assign clients (the
             people at the company) and then projects under each client.

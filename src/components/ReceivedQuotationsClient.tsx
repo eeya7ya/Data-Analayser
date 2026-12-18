@@ -132,7 +132,7 @@ export default function ReceivedQuotationsClient() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 text-center text-sm text-magic-ink/50">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center text-sm text-magic-ink/50">
         Loading received quotations…
       </div>
     );
@@ -146,7 +146,7 @@ export default function ReceivedQuotationsClient() {
   }
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 text-center text-sm text-magic-ink/50">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center text-sm text-magic-ink/50">
         Nothing here yet — quotations presales send to you will show up in this
         queue.
       </div>
@@ -156,7 +156,7 @@ export default function ReceivedQuotationsClient() {
   return (
     <div className="space-y-6">
       {flash && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div className="rounded-lg border border-tone-200 bg-tone-50 px-3 py-2 text-xs text-tone-800">
           {flash}
         </div>
       )}
@@ -243,7 +243,7 @@ function ReceivedRow({
     : "";
   const version = versionBadge(item);
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-magic-border bg-white px-4 py-3 shadow-sm">
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-black/[0.06] bg-white/90 px-4 py-3 shadow-sm">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="font-mono text-xs font-semibold text-magic-red">
@@ -288,7 +288,7 @@ function ReceivedRow({
         onClick={onJunk}
         disabled={busy}
         title="Remove this quotation from your queue for good (presales must re-send to bring it back)"
-        className="rounded-lg border border-magic-border px-3 py-1.5 text-xs font-semibold text-magic-ink/60 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800 disabled:opacity-50"
+        className="rounded-lg border border-magic-border px-3 py-1.5 text-xs font-semibold text-magic-ink/60 hover:border-warm-300 hover:bg-warm-50 hover:text-warm-800 disabled:opacity-50"
       >
         Junk
       </button>

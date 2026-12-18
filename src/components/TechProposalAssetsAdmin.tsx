@@ -97,7 +97,7 @@ export default function TechProposalAssetsAdmin({
         {SLOTS.map((slot) => (
           <div
             key={slot.key}
-            className="rounded-2xl border border-magic-border bg-white p-4"
+            className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4"
           >
             <h3 className="text-sm font-bold text-magic-ink">{slot.title}</h3>
             <p className="mb-3 text-xs text-magic-ink/55">{slot.hint}</p>
@@ -115,7 +115,7 @@ export default function TechProposalAssetsAdmin({
         <div
           className={`rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
             msg.kind === "ok"
-              ? "border-emerald-300 bg-emerald-50 text-emerald-700"
+              ? "border-tone-300 bg-tone-50 text-tone-700"
               : "border-red-300 bg-red-50 text-red-700"
           }`}
         >

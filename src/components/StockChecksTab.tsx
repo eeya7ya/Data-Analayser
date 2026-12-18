@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import TabGlide from "@/components/TabGlide";
 
 interface SnapshotItem {
   no: number;
@@ -96,18 +97,23 @@ export default function StockChecksTab({
   return (
     <div>
       <div className="flex items-center gap-2 mb-3">
-        <FilterChip
-          active={filter === "pending"}
-          onClick={() => setFilter("pending")}
+        <TabGlide
+          className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] bg-white/90 p-1"
+          activeClassName="bg-magic-red shadow-[0_6px_14px_-6px_rgba(226,35,26,0.55)]"
         >
-          Pending
-        </FilterChip>
-        <FilterChip
-          active={filter === "answered"}
-          onClick={() => setFilter("answered")}
-        >
-          Answered
-        </FilterChip>
+          <FilterChip
+            active={filter === "pending"}
+            onClick={() => setFilter("pending")}
+          >
+            Pending
+          </FilterChip>
+          <FilterChip
+            active={filter === "answered"}
+            onClick={() => setFilter("answered")}
+          >
+            Answered
+          </FilterChip>
+        </TabGlide>
         <button
           onClick={() => void refresh()}
           className="ml-auto text-xs text-magic-ink/60 hover:text-magic-red"
@@ -192,11 +198,12 @@ function FilterChip({
   return (
     <button
       onClick={onClick}
+      data-glide-active={active}
       className={
-        "rounded-full border px-3 py-1 text-xs font-semibold transition-colors " +
+        "rounded-full px-3 py-1 text-xs font-semibold transition-colors " +
         (active
-          ? "border-magic-red bg-magic-red text-white"
-          : "border-magic-border text-magic-ink/70 hover:bg-magic-soft")
+          ? "bg-magic-red text-white"
+          : "text-magic-ink/70 hover:bg-magic-soft")
       }
     >
       {children}
@@ -331,7 +338,7 @@ function CheckAnswerView({
           {readOnly && (
             <>
               {" · "}
-              <span className="text-emerald-700">
+              <span className="text-tone-700">
                 Answered{" "}
                 {check.answered_at &&
                   new Date(check.answered_at).toLocaleString()}{" "}
@@ -387,9 +394,9 @@ function CheckAnswerView({
                               "rounded-full border px-2 py-0.5 text-xs font-semibold transition-colors " +
                               (active
                                 ? s === "available"
-                                  ? "border-emerald-400 bg-emerald-100 text-emerald-800"
+                                  ? "border-tone-400 bg-tone-100 text-tone-800"
                                   : s === "partial"
-                                    ? "border-amber-400 bg-amber-100 text-amber-800"
+                                    ? "border-warm-400 bg-warm-100 text-warm-800"
                                     : "border-red-400 bg-red-100 text-red-700"
                                 : "border-magic-border text-magic-ink/60 hover:bg-magic-soft disabled:opacity-60")
                             }

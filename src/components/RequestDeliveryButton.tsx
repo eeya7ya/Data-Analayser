@@ -61,7 +61,7 @@ export default function RequestDeliveryButton({
 
   if (done) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+      <span className="inline-flex items-center gap-1 rounded-lg border border-tone-200 bg-tone-50 px-3 py-1.5 text-xs font-semibold text-tone-700">
         <Truck className="h-3.5 w-3.5" /> Delivery requested
       </span>
     );
@@ -78,7 +78,7 @@ export default function RequestDeliveryButton({
       </button>
 
       {open && (
-        <div className="absolute right-0 z-30 mt-2 w-72 rounded-xl border border-magic-border bg-white p-3 text-left shadow-lg">
+        <div className="absolute right-0 z-30 mt-2 w-72 rounded-2xl border border-black/[0.06] bg-white/90 p-3 text-left shadow-lg">
           <p className="mb-2 text-[11px] text-magic-ink/50">
             Hand this project to the delivery team.
           </p>

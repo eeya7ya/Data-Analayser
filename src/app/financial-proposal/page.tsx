@@ -34,7 +34,7 @@ export default async function FinancialProposalPage({
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40 print-root">
+    <div className="mt-page min-h-screen print-root">
       <div className="no-print">
         <TopBar user={user} />
       </div>

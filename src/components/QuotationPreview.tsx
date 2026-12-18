@@ -2349,7 +2349,7 @@ function SystemTable({
               >
                 <td
                   colSpan={colCount}
-                  className="bg-magic-soft text-magic-red font-bold uppercase tracking-wide text-[12px] py-2 px-3 text-left"
+                  className="bg-[#F5F6FB] text-magic-red font-bold uppercase tracking-wide text-[12px] py-2 px-3 text-left"
                 >
                   {editable ? (
                     <div className="flex items-center gap-2">

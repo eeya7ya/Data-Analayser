@@ -27,6 +27,8 @@ export default function ActionMenu({
   align = "right",
   disabled = false,
   title,
+  triggerClassName,
+  className = "",
 }: {
   label: string;
   items: ActionMenuItem[];
@@ -38,6 +40,14 @@ export default function ActionMenu({
   align?: "left" | "right";
   disabled?: boolean;
   title?: string;
+  /**
+   * Full class list for the trigger button. When given it replaces the
+   * built-in variant / size look, and the menu uses the softer rounded panel
+   * that matches the dashboard-style pages.
+   */
+  triggerClassName?: string;
+  /** Extra classes for the wrapper (e.g. grid placement). */
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -70,13 +80,16 @@ export default function ActionMenu({
       : "border border-magic-red text-magic-red hover:bg-magic-red hover:text-white";
 
   return (
-    <div ref={ref} className="relative inline-block">
+    <div ref={ref} className={`relative inline-block ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         disabled={disabled}
         title={title}
-        className={`inline-flex items-center gap-1.5 rounded-md font-semibold transition-colors disabled:opacity-50 ${sizeCls} ${variantCls}`}
+        className={
+          triggerClassName ??
+          `inline-flex items-center gap-1.5 rounded-md font-semibold transition-colors disabled:opacity-50 ${sizeCls} ${variantCls}`
+        }
       >
         {label}
         <svg
@@ -92,9 +105,11 @@ export default function ActionMenu({
       </button>
       {open && (
         <div
-          className={`absolute z-50 mt-1 min-w-[12rem] rounded-md border border-magic-border bg-white py-1 text-sm shadow-lg ${
-            align === "right" ? "right-0" : "left-0"
-          }`}
+          className={`absolute z-50 min-w-[12rem] bg-white text-sm ${
+            triggerClassName
+              ? "mt-2 rounded-2xl border border-black/[0.06] p-1.5 shadow-mt-lift"
+              : "mt-1 rounded-md border border-magic-border py-1 shadow-lg"
+          } ${align === "right" ? "right-0" : "left-0"}`}
         >
           {visible.map((it, i) => (
             <button
@@ -107,7 +122,11 @@ export default function ActionMenu({
               }}
               disabled={it.disabled}
               title={it.title}
-              className="block w-full px-3 py-1.5 text-left font-medium text-magic-ink hover:bg-magic-header disabled:cursor-not-allowed disabled:opacity-40"
+              className={
+                triggerClassName
+                  ? "block w-full rounded-xl px-3 py-2 text-left text-[13px] font-medium text-magic-charcoal hover:bg-black/[0.04] disabled:cursor-not-allowed disabled:opacity-40"
+                  : "block w-full px-3 py-1.5 text-left font-medium text-magic-ink hover:bg-magic-header disabled:cursor-not-allowed disabled:opacity-40"
+              }
             >
               {it.label}
             </button>

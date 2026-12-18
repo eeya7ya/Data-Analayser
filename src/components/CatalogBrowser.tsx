@@ -235,7 +235,7 @@ export default function CatalogBrowser({
   return (
     <div className="flex flex-col gap-4">
       {/* ── Browse controls ── */}
-      <section className="rounded-2xl border border-magic-border bg-white p-5 shadow-mt-soft">
+      <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-mt-soft">
       <div className="mb-4 flex items-center gap-2">
         <Search className="h-4 w-4 text-magic-red" />
         <h2 className="text-sm font-bold text-magic-ink">Browse & edit</h2>
@@ -339,7 +339,7 @@ export default function CatalogBrowser({
       {/* ── Product table ── */}
       <div className="flex-1 min-w-0">
         {!selectedVendor && !debouncedSearch.trim() && (
-          <div className="rounded-2xl border border-magic-border bg-white px-6 py-12 text-center shadow-mt-soft">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl px-6 py-12 text-center shadow-mt-soft">
             <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-magic-soft text-magic-ink/35">
               <Boxes className="h-7 w-7" />
             </span>
@@ -388,7 +388,7 @@ export default function CatalogBrowser({
         )}
 
         {loading && (
-          <div className="rounded-2xl border border-magic-border bg-white px-6 py-12 text-center shadow-mt-soft">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl px-6 py-12 text-center shadow-mt-soft">
             <Loader2 className="mx-auto h-6 w-6 animate-spin text-magic-red/60" />
             <p className="mt-3 text-[13px] font-medium text-magic-ink/55">
               {globalMode ? "Searching all vendors…" : "Loading products…"}
@@ -443,7 +443,7 @@ export default function CatalogBrowser({
         )}
 
         {sorted.length > 0 && (
-          <div className="rounded-2xl border border-magic-border bg-white overflow-hidden shadow-mt-soft">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden shadow-mt-soft">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-magic-border bg-magic-soft/30 px-4 py-3">
               <span className="flex min-w-0 items-center gap-2 text-[13px] font-bold text-magic-ink">
                 {globalMode ? (

@@ -727,7 +727,7 @@ export default function UsersAndRolesPanel({
       {!readOnly && (
         <form
           onSubmit={createUser}
-          className="rounded-2xl border border-magic-border bg-white p-4"
+          className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4"
         >
           <h3 className="mb-3 text-sm font-semibold text-magic-ink">
             Create user
@@ -804,7 +804,7 @@ export default function UsersAndRolesPanel({
       )}
 
       {/* Desktop table */}
-      <div className="hidden overflow-hidden rounded-2xl border border-magic-border bg-white lg:block">
+      <div className="hidden overflow-hidden rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl lg:block">
         <table className="w-full text-sm">
           <thead className="bg-magic-header text-xs uppercase text-magic-red">
             <tr>
@@ -894,7 +894,7 @@ export default function UsersAndRolesPanel({
           return (
             <div
               key={u.id}
-              className="space-y-3 rounded-2xl border border-magic-border bg-white p-4"
+              className="space-y-3 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -1059,7 +1059,7 @@ export default function UsersAndRolesPanel({
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-magic-border bg-white px-4 py-3">
+    <div className="rounded-2xl border border-black/[0.06] bg-white/90 px-4 py-3">
       <div className="text-2xl font-bold text-magic-ink">{value}</div>
       <div className="text-xs text-magic-ink/50">{label}</div>
     </div>

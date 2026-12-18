@@ -508,7 +508,7 @@ export default function ProjectDistribution({
             {distributions.map((d) => (
               <li
                 key={d.id}
-                className="rounded-xl border border-magic-border bg-white p-3.5"
+                className="rounded-2xl border border-black/[0.06] bg-white/90 p-3.5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">

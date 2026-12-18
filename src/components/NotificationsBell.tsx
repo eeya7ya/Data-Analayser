@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { NotificationItem } from "@/app/api/notifications/route";
+import { Bell } from "@/lib/icons";
 import {
   isPushSupported,
   currentPermission,
@@ -101,14 +102,14 @@ const SEVERITY_STYLES: Record<
     title: "text-magic-red",
   },
   warning: {
-    dot: "bg-amber-500",
-    chip: "bg-amber-50 text-amber-800 border-amber-300",
-    title: "text-amber-800",
+    dot: "bg-warm-500",
+    chip: "bg-warm-50 text-warm-800 border-warm-300",
+    title: "text-warm-800",
   },
   info: {
-    dot: "bg-blue-500",
-    chip: "bg-blue-50 text-blue-800 border-blue-300",
-    title: "text-blue-800",
+    dot: "bg-tone-500",
+    chip: "bg-tone-50 text-tone-800 border-tone-300",
+    title: "text-tone-800",
   },
 };
 
@@ -314,25 +315,13 @@ export default function NotificationsBell() {
             ? "No notifications"
             : `${count} notification${count === 1 ? "" : "s"}`
         }
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-magic-border/60 bg-white/60 text-magic-ink/70 hover:bg-magic-soft hover:text-magic-ink transition-colors"
+        className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-white/80 text-magic-charcoal/80 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-magic-red/30 hover:bg-white hover:text-magic-red"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-        </svg>
+        <Bell className="h-[18px] w-[18px]" />
         {count > 0 && (
           <span
             className={`absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[1.1rem] h-[1.1rem] rounded-full text-white text-[9px] font-bold px-1 ${
-              hasCritical ? "bg-magic-red" : "bg-amber-500"
+              hasCritical ? "bg-magic-red" : "bg-warm-500"
             }`}
           >
             {count > 99 ? "99+" : count}
@@ -341,7 +330,7 @@ export default function NotificationsBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-1 w-[22rem] max-w-[calc(100vw-1rem)] rounded-xl border border-magic-border bg-white shadow-lg py-2 z-50">
+        <div className="absolute right-0 mt-1 w-[22rem] max-w-[calc(100vw-1rem)] rounded-2xl border border-black/[0.06] bg-white/90 shadow-lg py-2 z-50">
           <div className="px-3 py-1 flex items-center justify-between">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-magic-ink/60">
               Notifications

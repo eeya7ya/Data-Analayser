@@ -171,7 +171,7 @@ export default function SyncFolderClient() {
     return (
       <Card>
         <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warm-500" />
           <div>
             <h2 className="text-sm font-semibold text-magic-ink">
               Not available in this browser
@@ -272,7 +272,7 @@ export default function SyncFolderClient() {
         {report && (
           <div className="mt-3 rounded-lg border border-magic-border bg-magic-soft/40 px-3 py-2.5 text-sm">
             <div className="flex items-center gap-2 font-medium text-magic-ink">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-tone-600" />
               Last sync&nbsp;
               <span className="font-normal text-magic-ink/60">
                 {new Date(report.ranAt).toLocaleTimeString()}
@@ -304,21 +304,21 @@ export default function SyncFolderClient() {
         )}
 
         {report && report.legacyFolders.length > 0 && (
-          <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+          <div className="mt-3 rounded-lg border border-warm-200 bg-warm-50 px-3 py-2.5 text-sm text-warm-900">
             <div className="flex items-center gap-2 font-medium">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               {report.legacyFolders.length} folder
               {report.legacyFolders.length === 1 ? " uses" : "s use"} the old
               layout
             </div>
-            <p className="mt-1 text-xs text-amber-900/80">
+            <p className="mt-1 text-xs text-warm-900/80">
               Your files are now kept in <b>Companies</b>,{" "}
               <b>Individual clients</b> and <b>Unclassified clients</b>, the same
               way the app shows them. The folders below are no longer updated —
               nothing was deleted, so you can remove them yourself once you have
               checked the new folders.
             </p>
-            <p className="mt-1 max-h-20 overflow-y-auto text-xs text-amber-900/70">
+            <p className="mt-1 max-h-20 overflow-y-auto text-xs text-warm-900/70">
               {report.legacyFolders.join(" · ")}
             </p>
           </div>
@@ -389,7 +389,7 @@ export default function SyncFolderClient() {
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-4 shadow-mt-soft">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 shadow-mt-soft">
       {children}
     </div>
   );

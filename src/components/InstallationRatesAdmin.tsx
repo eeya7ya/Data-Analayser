@@ -122,7 +122,7 @@ export default function InstallationRatesAdmin() {
           .filter((r) => r.category === cat.key)
           .sort((a, b) => a.sort - b.sort || a.id - b.id);
         return (
-          <div key={cat.key} className="rounded-2xl border border-magic-border bg-white p-5">
+          <div key={cat.key} className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
             <div className="mb-1 flex items-center justify-between gap-3">
               <h3 className="font-semibold text-magic-ink">{cat.label}</h3>
               <button

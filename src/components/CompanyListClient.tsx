@@ -147,7 +147,7 @@ export default function CompanyListClient({
       )}
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
           <p className="text-sm text-magic-ink/60">
             {query
               ? `No companies match "${query}".`
@@ -159,7 +159,7 @@ export default function CompanyListClient({
           {visible.map((c) => (
             <li
               key={c.id}
-              className="rounded-xl border border-magic-border bg-white p-4 hover:shadow-md transition-shadow"
+              className="rounded-2xl border border-black/[0.06] bg-white/90 p-4 hover:shadow-md transition-shadow"
             >
               <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
@@ -313,7 +313,7 @@ function NewCompanyModal({
           className="w-full rounded border border-magic-border bg-white px-3 py-2 text-sm"
         />
         {conflicts.length > 0 && (
-          <p className="rounded border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs text-amber-800">
+          <p className="rounded border border-warm-300 bg-warm-50 px-2 py-1.5 text-xs text-warm-800">
             “{conflicts[0].name}” already exists as an individual client. A name
             can’t be both an individual and a company — rename one to continue.
           </p>

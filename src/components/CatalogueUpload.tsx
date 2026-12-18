@@ -421,7 +421,7 @@ export default function CatalogueUpload({ onDone }: { onDone?: () => void }) {
         <div
           className={`mb-4 rounded-lg px-4 py-2 text-sm border ${
             result.ok
-              ? "bg-green-50 border-green-200 text-green-700"
+              ? "bg-tone-50 border-tone-200 text-tone-700"
               : "bg-red-50 border-red-200 text-red-700"
           }`}
         >
@@ -456,7 +456,7 @@ export default function CatalogueUpload({ onDone }: { onDone?: () => void }) {
             </span>
           )}
           {fpStatus === "error" && (
-            <span className="text-amber-700">
+            <span className="text-warm-700">
               Couldn&apos;t compare against the current catalogue — all{" "}
               {rows.length} rows will be uploaded.
             </span>
@@ -482,7 +482,7 @@ export default function CatalogueUpload({ onDone }: { onDone?: () => void }) {
                 />
                 Also re-upload rows with pictures to push edited images
                 {refreshImages && changedCount + newCount === 0 && (
-                  <span className="text-amber-700">
+                  <span className="text-warm-700">
                     {" "}— data is unchanged; these {imageRefreshCount} rows are
                     only re-sent to refresh images.
                   </span>

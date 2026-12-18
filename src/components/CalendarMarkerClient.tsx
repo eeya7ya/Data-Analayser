@@ -36,59 +36,61 @@ const COLORS: Record<
     text: string;
   }
 > = {
+  // Keys stay the same (they are stored with each mark); only the look is
+  // the brand palette now: reds, coral, charcoal, graphite and silver.
   rose: {
-    label: "Blossom",
-    dot: "bg-rose-400",
-    grad: "from-rose-50 to-pink-50/40",
-    border: "border-rose-200",
-    bar: "bg-rose-300",
-    swatch: "bg-rose-400",
-    text: "text-rose-900/80",
+    label: "Red",
+    dot: "bg-magic-red",
+    grad: "from-[#FDECEB] to-white/40",
+    border: "border-[#F5B9B5]",
+    bar: "bg-magic-red",
+    swatch: "bg-magic-red",
+    text: "text-magic-crimson",
   },
   amber: {
-    label: "Honey",
-    dot: "bg-amber-400",
-    grad: "from-amber-50 to-orange-50/40",
-    border: "border-amber-200",
-    bar: "bg-amber-300",
-    swatch: "bg-amber-400",
-    text: "text-amber-900/80",
+    label: "Coral",
+    dot: "bg-warm-400",
+    grad: "from-warm-50 to-white/40",
+    border: "border-warm-200",
+    bar: "bg-warm-400",
+    swatch: "bg-warm-400",
+    text: "text-warm-800",
   },
   emerald: {
-    label: "Mint",
-    dot: "bg-emerald-400",
-    grad: "from-emerald-50 to-teal-50/40",
-    border: "border-emerald-200",
-    bar: "bg-emerald-300",
-    swatch: "bg-emerald-400",
-    text: "text-emerald-900/80",
+    label: "Charcoal",
+    dot: "bg-magic-charcoal",
+    grad: "from-tone-100 to-white/40",
+    border: "border-tone-300",
+    bar: "bg-magic-charcoal",
+    swatch: "bg-magic-charcoal",
+    text: "text-tone-900",
   },
   sky: {
-    label: "Sky",
-    dot: "bg-sky-400",
-    grad: "from-sky-50 to-cyan-50/40",
-    border: "border-sky-200",
-    bar: "bg-sky-300",
-    swatch: "bg-sky-400",
-    text: "text-sky-900/80",
+    label: "Graphite",
+    dot: "bg-magic-graphite",
+    grad: "from-tone-50 to-white/40",
+    border: "border-tone-200",
+    bar: "bg-magic-graphite",
+    swatch: "bg-magic-graphite",
+    text: "text-tone-800",
   },
   violet: {
-    label: "Lavender",
-    dot: "bg-violet-400",
-    grad: "from-violet-50 to-purple-50/40",
-    border: "border-violet-200",
-    bar: "bg-violet-300",
-    swatch: "bg-violet-400",
-    text: "text-violet-900/80",
+    label: "Crimson",
+    dot: "bg-magic-crimson",
+    grad: "from-[#F9E3E2] to-white/40",
+    border: "border-[#E9A7A3]",
+    bar: "bg-magic-crimson",
+    swatch: "bg-magic-crimson",
+    text: "text-[#7A0F0A]",
   },
   slate: {
-    label: "Cloud",
-    dot: "bg-slate-400",
-    grad: "from-slate-50 to-slate-100/40",
-    border: "border-slate-200",
-    bar: "bg-slate-300",
-    swatch: "bg-slate-400",
-    text: "text-slate-700",
+    label: "Silver",
+    dot: "bg-magic-silver",
+    grad: "from-white to-white/40",
+    border: "border-tone-200",
+    bar: "bg-magic-silver",
+    swatch: "bg-magic-silver",
+    text: "text-tone-700",
   },
 };
 
@@ -194,7 +196,7 @@ export default function CalendarMarkerClient() {
       {/* Soft decorative glow so the page never feels like a blank sheet. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-200/30 via-violet-200/30 to-sky-200/30 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-rose-200/30 via-tone-200/30 to-tone-200/30 blur-3xl"
       />
 
       {/* Header */}
@@ -204,7 +206,7 @@ export default function CalendarMarkerClient() {
             <CalendarHeart className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               Calendar Marker
             </h1>
             <p className="text-sm text-magic-ink/55">
@@ -260,7 +262,7 @@ export default function CalendarMarkerClient() {
                   : isToday
                     ? "border-rose-200 bg-gradient-to-br from-rose-50 to-white shadow-md shadow-rose-200/40 ring-2 ring-rose-300/50"
                     : isWeekend
-                      ? "border-violet-100 bg-gradient-to-br from-violet-50/50 to-white shadow-sm"
+                      ? "border-tone-100 bg-gradient-to-br from-tone-50/50 to-white shadow-sm"
                       : "border-white bg-gradient-to-br from-white to-slate-50/60 shadow-sm"
               }`}
             >
@@ -430,7 +432,7 @@ function DayEditor({
           <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="rounded-xl border border-magic-border bg-white px-4 py-2 text-sm font-semibold text-magic-ink/70 hover:bg-magic-soft"
+              className="rounded-2xl border border-black/[0.06] bg-white/90 px-4 py-2 text-sm font-semibold text-magic-ink/70 hover:bg-magic-soft"
             >
               Cancel
             </button>

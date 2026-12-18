@@ -56,7 +56,7 @@ export default function UnclassifiedClientsList({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
         <p className="text-magic-ink/70 mb-2">No unclassified clients.</p>
         <p className="text-sm text-magic-ink/50">
           Every folder you can see already has a kind.
@@ -76,7 +76,7 @@ export default function UnclassifiedClientsList({
         {items.map((f) => (
           <li
             key={f.id}
-            className="rounded-xl border border-magic-border bg-white p-4 hover:shadow-md transition-shadow"
+            className="rounded-2xl border border-black/[0.06] bg-white/90 p-4 hover:shadow-md transition-shadow"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
@@ -86,7 +86,7 @@ export default function UnclassifiedClientsList({
                 >
                   {f.name}
                 </Link>
-                <span className="ml-2 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800">
+                <span className="ml-2 inline-flex items-center rounded-full border border-warm-300 bg-warm-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-warm-800">
                   Unclassified
                 </span>
                 <div className="text-xs text-magic-ink/60 mt-0.5">

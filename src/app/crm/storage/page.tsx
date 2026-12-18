@@ -29,10 +29,10 @@ export default async function CrmStoragePage() {
 
   if (!hasStorage) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto px-6 py-10 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">Storage</h1>
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Storage</h1>
           <p className="text-sm text-magic-ink/60">
             You need{" "}
             <code className="text-xs bg-magic-soft px-1 rounded">storage.*</code>{" "}
@@ -51,7 +51,7 @@ export default async function CrmStoragePage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10">
         <header className="mb-4">
@@ -61,7 +61,7 @@ export default async function CrmStoragePage() {
           >
             ← CRM
           </Link>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">Storage</h1>
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Storage</h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">
             Track stock levels, locations, and movements.
           </p>

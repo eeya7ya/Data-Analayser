@@ -26,10 +26,10 @@ export default async function StoragePage() {
 
   if (!hasStorage) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto px-6 py-10 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Storage module
           </h1>
           <p className="text-sm text-magic-ink/60">
@@ -49,12 +49,12 @@ export default async function StoragePage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-6xl mx-auto px-6 py-6 lg:px-10">
         <div className="flex items-end justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-bold text-magic-ink">Stock checks</h1>
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Stock checks</h1>
             <p className="text-sm text-magic-ink/60 mt-0.5">
               BOQ availability requests from quotations — answer Available /
               Partial / Out per item.

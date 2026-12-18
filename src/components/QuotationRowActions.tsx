@@ -400,7 +400,7 @@ export default function QuotationRowActions({
       {status && (
         <span
           className={`text-[10px] ${
-            status.kind === "success" ? "text-emerald-600" : "text-red-600"
+            status.kind === "success" ? "text-tone-600" : "text-red-600"
           }`}
         >
           {status.text}
