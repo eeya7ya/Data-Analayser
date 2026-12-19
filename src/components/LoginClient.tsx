@@ -8,16 +8,8 @@ import s from "./login.module.css";
 const T = {
   en: {
     langBtn: "عربي",
-    eyebrow: "MagicTech Workspace",
-    h1: "<em>Quotation</em> Designer,<br>Material Pricing<br>&amp; Lead Management",
-    sub: "Design quotations, price materials and manage your leads — from the first RFQ to the delivered job, in one connected workspace.",
-    f1: "RFQ → Quotation in minutes",
-    f2: "Live material pricing & margins",
-    f3: "Lead & pipeline management",
-    f4: "Role-based & fully audited",
-    s1: "Quotes issued",
-    s2: "Active RFQs",
-    s3: "Projects live",
+    eyebrow: "Data & Quotation Platform",
+    sub: "Quotations, material pricing and leads in one connected workspace.",
     chip: "Sign in",
     welcome: "Welcome back",
     sub2: "Enter your credentials to continue.",
@@ -36,16 +28,8 @@ const T = {
   },
   ar: {
     langBtn: "EN",
-    eyebrow: "مساحة عمل سحر التقنية",
-    h1: "مصمّم <em>عروض الأسعار</em>،<br>تسعير المواد<br>وإدارة العملاء المحتملين",
-    sub: "صمّم عروض الأسعار، سعّر المواد وتابع عملاءك المحتملين — من أول طلب عرض سعر حتى تسليم المشروع، في مساحة عمل واحدة متّصلة.",
-    f1: "من الطلب إلى عرض السعر في دقائق",
-    f2: "تسعير مباشر للمواد والهوامش",
-    f3: "إدارة العملاء المحتملين والمبيعات",
-    f4: "صلاحيات مدارة وتدقيق كامل",
-    s1: "عرض سعر صادر",
-    s2: "طلبات نشطة",
-    s3: "مشروعًا قائمًا",
+    eyebrow: "منصة البيانات وعروض الأسعار",
+    sub: "عروض الأسعار وتسعير المواد والعملاء المحتملون في مساحة عمل واحدة متّصلة.",
     chip: "تسجيل الدخول",
     welcome: "أهلاً بعودتك",
     sub2: "أدخل بياناتك للمتابعة.",
@@ -115,10 +99,10 @@ export default function LoginClient({ className = "" }: { className?: string }) 
 
   return (
     <div className={`${s.root} ${className}`} data-lang={lang} dir={dir} lang={lang}>
-      {/* ══ brand side ══ */}
+      {/* ══ brand side: the logo leads, one short line under it ══ */}
       <aside className={s.brand}>
-        <div className={s.brandTop}>
-          <svg className={s.logo} viewBox="0 0 1632 402" role="img" aria-label="MagicTech">
+        <div className={s.brandMain}>
+          <svg className={s.heroLogo} viewBox="0 0 1632 402" role="img" aria-label="MagicTech">
             <g transform="translate(0,402) scale(0.1,-0.1)">
               <path
                 fill="currentColor"
@@ -130,88 +114,24 @@ export default function LoginClient({ className = "" }: { className?: string }) 
               />
             </g>
           </svg>
-          <button
-            className={s.langBtn}
-            type="button"
-            onClick={() => setLang((l) => (l === "en" ? "ar" : "en"))}
-          >
-            {t.langBtn}
-          </button>
-        </div>
-
-        <div className={s.brandMain}>
           <span className={s.eyebrow}>{t.eyebrow}</span>
-          <h1
-            className={`${s.h1} ${s.disp}`}
-            dangerouslySetInnerHTML={{ __html: t.h1 }}
-          />
           <p className={s.sub}>{t.sub}</p>
-
-          <div className={s.features}>
-            <div className={s.feature}>
-              <svg viewBox="0 0 24 24">
-                <path d="M13 3H6v18h12V8z" />
-                <path d="M13 3v5h5" />
-                <path d="M9 13h6M9 17h6" />
-              </svg>
-              <span>{t.f1}</span>
-            </div>
-            <div className={s.feature}>
-              <svg viewBox="0 0 24 24">
-                <path d="M3 17l6-6 4 4 8-8" />
-                <path d="M15 7h6v6" />
-              </svg>
-              <span>{t.f2}</span>
-            </div>
-            <div className={s.feature}>
-              <svg viewBox="0 0 24 24">
-                <path d="M9 6h11M9 12h11M9 18h11" />
-                <path d="M4 6h.01M4 12h.01M4 18h.01" />
-              </svg>
-              <span>{t.f3}</span>
-            </div>
-            <div className={s.feature}>
-              <svg viewBox="0 0 24 24">
-                <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-              <span>{t.f4}</span>
-            </div>
-          </div>
-
-          <div className={s.stats}>
-            <div className={s.stat}>
-              <b>1.2k+</b>
-              <span>{t.s1}</span>
-            </div>
-            <div className={s.stat}>
-              <b>32</b>
-              <span>{t.s2}</span>
-            </div>
-            <div className={s.stat}>
-              <b>24</b>
-              <span>{t.s3}</span>
-            </div>
-          </div>
         </div>
       </aside>
 
-      {/* ghost 7T mark sliding under the cut */}
-      <svg className={s.ghost} viewBox="0 0 299 366" aria-hidden="true">
-        <g transform="translate(0,366) scale(0.1,-0.1)">
-          <path d="M113 3365 l-91 -275 419 0 c230 0 419 -3 419 -8 0 -4 -182 -554 -405 -1222 -223 -668 -405 -1218 -405 -1222 0 -5 123 -8 274 -8 l274 0 12 33 c82 228 950 2848 950 2869 0 40 -24 82 -55 96 -19 9 -190 12 -663 12 l-637 0 -92 -275z M1669 3084 c-28 -8 -63 -30 -87 -55 -41 -40 -44 -49 -513 -1462 -260 -782 -482 -1455 -495 -1494 l-22 -73 277 0 277 0 423 1275 422 1275 422 0 423 0 83 258 c46 141 86 265 88 275 7 24 -1220 25 -1298 1z" />
-        </g>
+      {/* ══ the divider: the logo's double-T at page scale, hanging from the
+          top edge. The white panel's edge runs through the gap between the two
+          T's: the first T stands red on the dark side, the second stands red on
+          the white side. Both lean at the logo's own slant (1 across, 3 down). ══ */}
+      <div className={s.authBg} aria-hidden="true" />
+      <svg className={s.divider} viewBox="0 0 590 727" aria-hidden="true">
+        <path className={s.divA} d="M36 0H292Q315 0 309 20L115 601H4L168 108H0Z" />
+        <path className={s.divB} d="M337 108H589L553 218H384L216 727H106L304 130Q311 108 337 108Z" />
       </svg>
 
-      {/* ══ auth side — cut at the wordmark's 12° ══ */}
-      <div className={s.authEdge} aria-hidden="true" />
+      {/* ══ auth side ══ */}
       <main className={s.auth}>
         <form className={s.card} onSubmit={onSubmit} noValidate>
-          <svg className={s.crest} viewBox="0 0 299 366" aria-hidden="true">
-            <g transform="translate(0,366) scale(0.1,-0.1)">
-              <path d="M113 3365 l-91 -275 419 0 c230 0 419 -3 419 -8 0 -4 -182 -554 -405 -1222 -223 -668 -405 -1218 -405 -1222 0 -5 123 -8 274 -8 l274 0 12 33 c82 228 950 2848 950 2869 0 40 -24 82 -55 96 -19 9 -190 12 -663 12 l-637 0 -92 -275z M1669 3084 c-28 -8 -63 -30 -87 -55 -41 -40 -44 -49 -513 -1462 -260 -782 -482 -1455 -495 -1494 l-22 -73 277 0 277 0 423 1275 422 1275 422 0 423 0 83 258 c46 141 86 265 88 275 7 24 -1220 25 -1298 1z" />
-            </g>
-          </svg>
           <div>
             <span className={s.chip}>{t.chip}</span>
             <h2 className={`${s.h2} ${s.disp}`}>{t.welcome}</h2>
@@ -350,6 +270,14 @@ export default function LoginClient({ className = "" }: { className?: string }) 
           </div>
         </form>
       </main>
+
+      <button
+        className={s.langBtn}
+        type="button"
+        onClick={() => setLang((l) => (l === "en" ? "ar" : "en"))}
+      >
+        {t.langBtn}
+      </button>
     </div>
   );
 }

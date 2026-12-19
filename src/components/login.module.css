@@ -19,7 +19,11 @@
   --night: #131418;
   --night-text: #a8a9ae;
   --panelW: clamp(480px, 46vw, 700px);
-  --slant: 21.26vh; /* 100vh × tan(12°) — the logo's italic angle */
+  --slant: 33.333vh; /* 100vh ÷ 3 — the double-T's own slant (1 across, 3 down) */
+  --mh: min(72vh, 640px); /* height of the double-T divider */
+  /* how far the double-T hangs below the top edge: less on short screens so
+   * the sign-in card still fits under its top bar */
+  --drop: clamp(0px, (100vh - 700px) * 0.45, 72px);
   --radius: 12px;
   --sans: var(--font-inter), system-ui, sans-serif;
   --disp: var(--font-archivo), var(--sans);
@@ -57,25 +61,66 @@
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 4vh, 44px) clamp(24px, 4vw, 56px);
-  padding-inline-end: calc(var(--panelW) + var(--slant));
+  justify-content: center;
+  padding: clamp(24px, 4vh, 44px) clamp(24px, 4.5vw, 72px);
+  padding-right: calc(var(--panelW) + var(--slant));
 }
-.brandTop {
+/* The panels stay physical in Arabic too (the logo is never mirrored);
+ * only the text runs right-to-left, kept on the left side of the page. */
+.root[dir="rtl"] .brand {
+  align-items: flex-end;
+}
+
+.brandMain {
+  width: clamp(260px, 26vw, 440px);
+}
+.heroLogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #fff;
+}
+.eyebrow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(22px, 3.4vh, 34px);
+  font: 600 11.5px/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #d6d6d9;
 }
-.logo {
-  height: 46px;
-  width: auto;
-  color: #fff;
-}
-.langBtn {
-  font: 600 13px/1 var(--sans);
-  color: #fff;
+.root[data-lang="ar"] .eyebrow {
   letter-spacing: 0.04em;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 13px;
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--red);
+}
+.sub {
+  margin-top: 12px;
+  color: var(--night-text);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 36ch;
+}
+
+/* language toggle: its own corner, on the white side */
+.langBtn {
+  position: fixed;
+  top: clamp(20px, 3.5vh, 36px);
+  right: clamp(20px, 3vw, 40px);
+  z-index: 5;
+  font: 600 13px/1 var(--sans);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 9px 16px;
   cursor: pointer;
@@ -83,170 +128,55 @@
 }
 .langBtn:hover {
   border-color: var(--red);
-  color: #fff;
-  background: var(--red-soft);
-}
-
-.brandMain {
-  margin-top: auto;
-  max-width: 560px;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 11px/1 var(--sans);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--night-text);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  padding: 8px 14px;
-}
-.root[data-lang="ar"] .eyebrow {
-  letter-spacing: 0.06em;
-  font-size: 12px;
-}
-.eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 8px var(--red);
-}
-.h1 {
-  font-size: clamp(30px, 3.1vw, 46px);
-  line-height: 1.08;
-  margin: 22px 0 16px;
-  color: #fff;
-}
-.h1 em {
-  font-style: inherit;
   color: var(--red);
 }
-.sub {
-  color: var(--night-text);
-  font-size: 15.5px;
-  line-height: 1.65;
-  max-width: 52ch;
-}
 
-.features {
-  margin-top: 34px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 28px;
-  max-width: 520px;
-}
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font: 600 14px/1.3 var(--sans);
-  color: #e9e9eb;
-}
-.root[data-lang="ar"] .feature {
-  font-weight: 700;
-}
-.feature svg {
-  flex: none;
-  width: 17px;
-  height: 17px;
-  stroke: var(--red);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.stats {
-  display: flex;
-  gap: clamp(24px, 3vw, 48px);
-  margin-top: 38px;
-  padding-top: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.stat b {
-  display: block;
-  font: 700 24px/1 var(--disp);
-  font-style: normal;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.stat span {
-  display: block;
-  margin-top: 7px;
-  font: 600 10.5px/1.3 var(--sans);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--grey-soft);
-}
-.root[data-lang="ar"] .stat span {
-  letter-spacing: 0.03em;
-  font-size: 12px;
-}
-
-/* giant ghost mark sliding under the cut */
-.ghost {
+/* the double-T divider: hangs --drop below the top edge; its gap sits
+ * exactly on the white panel's edge (0.45644 = the gap's x at the mark's
+ * top, ÷ 727; the edge moves 1 left for every 3 down, hence --drop / 3) */
+.divider {
   position: fixed;
-  bottom: -12vh;
-  height: 120vh;
+  top: var(--drop);
+  left: calc(100vw - var(--panelW) - var(--mh) * 0.45644 - var(--drop) / 3);
+  height: var(--mh);
   width: auto;
-  opacity: 0.055;
-  inset-inline-end: calc(var(--panelW) - 10vw);
+  overflow: visible;
   pointer-events: none;
 }
-.ghost path {
+.divA {
+  fill: var(--red);
+}
+.divB {
   fill: var(--red);
 }
 
-/* ══ auth panel (white, 12° cut) ═════════════════════════ */
-.authEdge,
+/* ══ auth panel (white, cut at the double-T slant) ═══════ */
+.authBg,
 .auth {
   position: fixed;
   top: 0;
   bottom: 0;
-  inset-inline-end: 0;
+  right: 0;
   width: calc(var(--panelW) + var(--slant));
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
 }
-.authEdge {
-  background: var(--red);
-  clip-path: polygon(calc(var(--slant) - 7px) 0, var(--slant) 0, 7px 100%, 0 100%);
+.authBg {
+  background: var(--paper);
 }
 .auth {
-  background: var(--paper);
-  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline-start: calc(var(--slant) * 0.55);
+  padding-left: calc(var(--slant) * 0.55);
+  /* the second T's top bar ends at 218/727 of the mark's height */
+  padding-top: calc(var(--drop) + var(--mh) * 0.3 + 20px);
+  padding-bottom: 20px;
   overflow-y: auto;
-}
-.root[dir="rtl"] .authEdge {
-  clip-path: polygon(
-    calc(100% - var(--slant)) 0,
-    calc(100% - var(--slant) + 7px) 0,
-    100% 100%,
-    calc(100% - 7px) 100%
-  );
-}
-.root[dir="rtl"] .auth {
-  clip-path: polygon(0 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%);
 }
 
 .card {
   width: min(380px, 88%);
-  padding: 32px 0;
-}
-.crest {
-  width: 34px;
-  height: auto;
-  display: block;
-  margin-bottom: 22px;
-}
-.crest path {
-  fill: var(--red);
+  padding: 8px 0;
 }
 .chip {
   display: inline-block;
@@ -515,15 +445,11 @@
 }
 
 /* ── load choreography ── */
-.brandTop,
 .brandMain > *,
 .card > * {
   opacity: 0;
   transform: translateY(14px);
   animation: up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.brandTop {
-  animation-delay: 0.05s;
 }
 .brandMain > *:nth-child(1) {
   animation-delay: 0.12s;
@@ -570,21 +496,24 @@
     transform: none;
   }
 }
-
-@media (min-width: 981px) and (max-height: 760px) {
-  .stats {
-    display: none;
-  }
-  .features {
-    margin-top: 24px;
-  }
-  .h1 {
-    font-size: clamp(30px, 3vw, 40px);
+.divider {
+  animation: divIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both 0.08s;
+}
+@keyframes divIn {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
   }
 }
 
 /* ── responsive ── */
 @media (max-width: 980px) {
+  /* the body keeps room for the app footer under every page; on the
+   * stacked phone layout that strip should read as part of the white card */
+  :global(html):has(.root),
+  :global(body):has(.root) {
+    background: #fff;
+  }
   .root {
     position: static;
     overflow: auto;
@@ -593,30 +522,17 @@
   }
   .brand {
     position: static;
-    padding: 28px 24px 46px;
-    padding-inline-end: 24px;
+    padding: 64px 24px 54px;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%);
   }
   .root[dir="rtl"] .brand {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 26px));
+    align-items: stretch;
   }
   .brandMain {
-    margin-top: 30px;
+    width: min(300px, 74vw);
   }
-  .h1 {
-    font-size: 30px;
-  }
-  .features {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .stats {
-    margin-top: 28px;
-  }
-  .ghost {
-    display: none;
-  }
-  .authEdge {
+  .divider,
+  .authBg {
     display: none;
   }
   .auth {
@@ -624,15 +540,27 @@
     width: auto;
     clip-path: none;
     padding: 12px 0 40px;
-    padding-inline-start: 0;
   }
   .card {
     width: min(400px, 88%);
   }
+  .langBtn {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: #fff;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .langBtn:hover {
+    color: #fff;
+    background: var(--red-soft);
+    border-color: var(--red);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brandTop,
+  .divider,
   .brandMain > *,
   .card > * {
     animation: none;

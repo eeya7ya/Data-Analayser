@@ -3,6 +3,7 @@ import { getSessionUser } from "@/lib/auth";
 import { ensureSchema } from "@/lib/db";
 import TopBar from "@/components/TopBar";
 import SyncFolderClient from "@/components/SyncFolderClient";
+import PageHeader from "@/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -22,17 +23,12 @@ export default async function SyncPage() {
   return (
     <div className="mt-page flex min-h-screen flex-col">
       <TopBar user={user} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mb-4">
-          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
-            Sync folder
-          </h1>
-          <p className="mt-0.5 text-sm text-magic-ink/60">
-            Keep a folder on your PC mirrored with your files in the app — pull
-            down new files and push up ones you add, automatically while
-            you&rsquo;re working.
-          </p>
-        </div>
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 pb-14 pt-7 sm:px-6 lg:px-10">
+        <PageHeader
+          eyebrow="Files"
+          title="Sync folder"
+          subtitle="Keep a folder on your PC mirrored with your files in the app."
+        />
         <SyncFolderClient />
       </main>
     </div>
