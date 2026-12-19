@@ -575,6 +575,9 @@ export default function QuotationViewer({
           </div>
         </div>
       )}
+      {/* Stock availability sits above the paper so it's seen without
+          scrolling past the whole quotation. */}
+      <QuotationStockCheckPanel quotationId={id} />
       {/* The QuotationPreview is hard-coded to A4 width (210mm) so the
           printed page matches the production template exactly. On narrower
           screens that overflows the parent card, so we keep it in a
@@ -610,7 +613,6 @@ export default function QuotationViewer({
           boqMode={boqMode}
         />
       </div>
-      <QuotationStockCheckPanel quotationId={id} />
     </div>
   );
 }

@@ -595,8 +595,9 @@ export function PricingSheet({
   return (
     <div className="space-y-5">
       {/* Project card — which sheet, its name / owner / date, and every
-          sheet action in one row underneath. */}
-      <section className={`${SHEET_CARD} p-5 sm:p-6`}>
+          sheet action in one row underneath. Raised above the cards below
+          so its Project and Export menus open over them, not behind. */}
+      <section className={`${SHEET_CARD} relative z-30 p-5 sm:p-6`}>
         <SheetTitle
           label="Pricing Sheet"
           aside={

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { Fragment, useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
   calculateRow,
@@ -732,7 +732,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
               </span>
             </th>
             {CALC_COLUMNS.map((col) => (
-              <>
+              <Fragment key={col.label}>
                 <th
                   key={`${col.label}-unit`}
                   className={cn(
@@ -779,7 +779,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     </button>
                   </span>
                 </th>
-              </>
+              </Fragment>
             ))}
           </tr>
         </thead>
@@ -923,7 +923,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 const calcValue = row.priceUsd ? (row as any)[col.unitKey] : null;
 
                 return (
-                  <>
+                  <Fragment key={col.label}>
                     <td
                       key={`${col.label}-unit`}
                       className={cn(
@@ -988,7 +988,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                     >
                       {row.priceUsd ? N((row as any)[col.totalKey]) : "—"}
                     </td>
-                  </>
+                  </Fragment>
                 );
               })}
             </tr>
@@ -1011,7 +1011,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
             <td className="px-3 py-3.5" />
             <td className="px-3 py-3.5" />
             {CALC_COLUMNS.map((col) => (
-              <>
+              <Fragment key={col.label}>
                 <td
                   key={`total-${col.label}-unit`}
                   className={cn(
@@ -1028,7 +1028,7 @@ export function ProductTable({ rows, constants, onChange, targetCurrency }: Prop
                 >
                   {N((totals as any)[col.totalKey])}
                 </td>
-              </>
+              </Fragment>
             ))}
           </tr>
         </tfoot>

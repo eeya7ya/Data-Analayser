@@ -104,9 +104,9 @@ export function ProjectSelector({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 min-w-[280px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-mt-lift">
+        <div className="absolute left-0 top-full z-50 mt-2 w-full min-w-[280px] overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-mt-lift">
           {/* Create new project option */}
-          <div className="border-b border-gray-100 p-1">
+          <div className="border-b border-black/[0.06] p-1.5">
             {creating ? (
               <div className="flex items-center gap-2 p-2">
                 <input
@@ -122,12 +122,12 @@ export function ProjectSelector({
                       setNewName("");
                     }
                   }}
-                  className="flex-1 rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-sm text-gray-800 placeholder-gray-400 focus:border-tone-400 focus:outline-none"
+                  className="flex-1 rounded-xl border border-black/[0.08] bg-white px-3 py-2 text-sm text-magic-charcoal placeholder:text-magic-graphite/60 focus:border-black/20 focus:outline-none focus:ring-4 focus:ring-black/[0.04]"
                 />
                 <button
                   onClick={handleCreate}
                   disabled={!newName.trim() || loading}
-                  className="rounded-md bg-tone-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-tone-400 disabled:opacity-50"
+                  className="rounded-full bg-magic-charcoal px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-magic-red disabled:opacity-50"
                 >
                   {loading ? "…" : "Add"}
                 </button>
@@ -135,7 +135,7 @@ export function ProjectSelector({
             ) : (
               <button
                 onClick={() => setCreating(true)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-tone-600 transition-colors hover:bg-tone-50"
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-magic-red transition-colors hover:bg-magic-red/[0.06]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New Project…
@@ -145,20 +145,20 @@ export function ProjectSelector({
 
           {/* Local search */}
           {projects.length > 3 && (
-            <div className="border-b border-gray-100 p-2">
+            <div className="border-b border-black/[0.06] p-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-gray-400" />
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-magic-graphite/70" />
                 <input
                   type="text"
                   placeholder="Search projects…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full rounded-md border border-gray-200 bg-gray-50 py-1.5 pl-7 pr-7 text-xs text-gray-700 placeholder-gray-400 focus:border-tone-400 focus:outline-none"
+                  className="w-full rounded-xl border border-black/[0.08] bg-black/[0.02] py-2 pl-8 pr-7 text-xs text-magic-charcoal placeholder:text-magic-graphite/60 focus:border-black/20 focus:bg-white focus:outline-none"
                 />
                 {search && (
                   <button
                     onClick={() => setSearch("")}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-gray-400 hover:bg-gray-200 hover:text-gray-600"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-magic-graphite hover:bg-black/[0.06] hover:text-magic-charcoal"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -168,13 +168,13 @@ export function ProjectSelector({
           )}
 
           {/* Existing projects */}
-          <div className="max-h-56 overflow-y-auto p-1">
+          <div className="max-h-56 overflow-y-auto p-1.5">
             {projects.length === 0 ? (
-              <p className="px-3 py-4 text-center text-xs text-gray-400">
+              <p className="px-3 py-4 text-center text-xs text-magic-graphite">
                 No projects yet
               </p>
             ) : filteredProjects.length === 0 ? (
-              <p className="px-3 py-4 text-center text-xs text-gray-400">
+              <p className="px-3 py-4 text-center text-xs text-magic-graphite">
                 No matches for &ldquo;{search}&rdquo;
               </p>
             ) : (
@@ -187,27 +187,27 @@ export function ProjectSelector({
                     setSearch("");
                   }}
                   className={cn(
-                    "flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors",
+                    "flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm transition-colors",
                     p.id === selectedId
-                      ? "bg-tone-50 text-tone-700"
-                      : "text-gray-700 hover:bg-gray-100"
+                      ? "bg-magic-charcoal text-white"
+                      : "text-magic-charcoal hover:bg-black/[0.04]"
                   )}
                 >
                   <Folder
                     className={cn(
                       "h-3.5 w-3.5 flex-shrink-0",
-                      p.id === selectedId ? "text-tone-500" : "text-gray-400"
+                      p.id === selectedId ? "text-magic-red" : "text-magic-graphite/70"
                     )}
                   />
                   <span className="truncate">
                     {p.name}
                     {showRevision(p) && (
-                      <span className="ml-1.5 rounded-full bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-semibold text-magic-charcoal">
+                      <span className={cn("ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold", p.id === selectedId ? "bg-white/15 text-white" : "bg-black/[0.06] text-magic-charcoal")}>
                         v{p.revisionNumber ?? 1}
                       </span>
                     )}
                     {p.responsiblePerson && (
-                      <span className="ml-1.5 text-xs text-gray-400">— {p.responsiblePerson}</span>
+                      <span className={cn("ml-1.5 text-xs", p.id === selectedId ? "text-white/60" : "text-magic-graphite")}>— {p.responsiblePerson}</span>
                     )}
                   </span>
                 </button>

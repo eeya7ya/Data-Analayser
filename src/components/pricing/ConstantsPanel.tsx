@@ -11,27 +11,26 @@ import { SheetCard, BTN_GHOST, FIELD_LABEL } from "@/components/pricing/sheetUi"
 export interface Currency {
   code: string;
   name: string;
-  flag: string;
   defaultRate: number;
 }
 
 export const CURRENCIES: Currency[] = [
-  { code: "USD", name: "US Dollar",           flag: "🇺🇸", defaultRate: 1.0    },
-  { code: "JOD", name: "Jordanian Dinar",    flag: "🇯🇴", defaultRate: 0.71   },
-  { code: "SAR", name: "Saudi Riyal",         flag: "🇸🇦", defaultRate: 3.75   },
-  { code: "AED", name: "UAE Dirham",          flag: "🇦🇪", defaultRate: 3.67   },
-  { code: "KWD", name: "Kuwaiti Dinar",       flag: "🇰🇼", defaultRate: 0.307  },
-  { code: "BHD", name: "Bahraini Dinar",      flag: "🇧🇭", defaultRate: 0.377  },
-  { code: "QAR", name: "Qatari Riyal",        flag: "🇶🇦", defaultRate: 3.64   },
-  { code: "EGP", name: "Egyptian Pound",      flag: "🇪🆬", defaultRate: 48.8   },
-  { code: "EUR", name: "Euro",                flag: "🇪🇺", defaultRate: 0.92   },
-  { code: "GBP", name: "British Pound",       flag: "🇬🇧", defaultRate: 0.79   },
-  { code: "TRY", name: "Turkish Lira",        flag: "🇹🇷", defaultRate: 34.0   },
-  { code: "CNY", name: "Chinese Yuan",        flag: "🇨🇳", defaultRate: 7.26   },
-  { code: "JPY", name: "Japanese Yen",        flag: "🇯🇵", defaultRate: 149.0  },
-  { code: "INR", name: "Indian Rupee",        flag: "🇮🇳", defaultRate: 83.5   },
-  { code: "CAD", name: "Canadian Dollar",     flag: "🇨🇦", defaultRate: 1.36   },
-  { code: "AUD", name: "Australian Dollar",   flag: "🇦🇺", defaultRate: 1.52   },
+  { code: "USD", name: "US Dollar", defaultRate: 1.0    },
+  { code: "JOD", name: "Jordanian Dinar", defaultRate: 0.71   },
+  { code: "SAR", name: "Saudi Riyal", defaultRate: 3.75   },
+  { code: "AED", name: "UAE Dirham", defaultRate: 3.67   },
+  { code: "KWD", name: "Kuwaiti Dinar", defaultRate: 0.307  },
+  { code: "BHD", name: "Bahraini Dinar", defaultRate: 0.377  },
+  { code: "QAR", name: "Qatari Riyal", defaultRate: 3.64   },
+  { code: "EGP", name: "Egyptian Pound", defaultRate: 48.8   },
+  { code: "EUR", name: "Euro", defaultRate: 0.92   },
+  { code: "GBP", name: "British Pound", defaultRate: 0.79   },
+  { code: "TRY", name: "Turkish Lira", defaultRate: 34.0   },
+  { code: "CNY", name: "Chinese Yuan", defaultRate: 7.26   },
+  { code: "JPY", name: "Japanese Yen", defaultRate: 149.0  },
+  { code: "INR", name: "Indian Rupee", defaultRate: 83.5   },
+  { code: "CAD", name: "Canadian Dollar", defaultRate: 1.36   },
+  { code: "AUD", name: "Australian Dollar", defaultRate: 1.52   },
 ];
 
 interface ConstantField {
@@ -214,7 +213,7 @@ export function ConstantsPanel({
           >
             {CURRENCIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.flag} {c.code} — {c.name}
+                {c.code} — {c.name}
               </option>
             ))}
           </Select>
@@ -232,7 +231,7 @@ export function ConstantsPanel({
           >
             {CURRENCIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.flag} {c.code} — {c.name}
+                {c.code} — {c.name}
               </option>
             ))}
           </Select>

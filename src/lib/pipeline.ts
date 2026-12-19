@@ -1,7 +1,6 @@
 /**
- * Shared Quote-to-Delivery pipeline logic — used by the board API and the AI
- * briefing endpoint so the two never disagree about what stage a deal is in or
- * what the next action should be.
+ * Shared Quote-to-Delivery pipeline logic — used by the board API so every
+ * view agrees on what stage a deal is in and what the next action should be.
  */
 
 export type Stage =

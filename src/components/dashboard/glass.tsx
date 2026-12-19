@@ -414,10 +414,13 @@ function TickGauge({ pct, size = 300 }: { pct: number | null; size?: number }) {
       <style>{"@keyframes mtTick{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}"}</style>
       {Array.from({ length: n }, (_, i) => {
         const ang = Math.PI - (i / (n - 1)) * Math.PI;
-        const x1 = cx + rIn * Math.cos(ang);
-        const y1 = cy - rIn * Math.sin(ang);
-        const x2 = cx + rOut * Math.cos(ang);
-        const y2 = cy - rOut * Math.sin(ang);
+        // Rounded so the server and the browser print the same numbers
+        // (float noise in the last digit broke hydration).
+        const r2 = (v: number) => Math.round(v * 100) / 100;
+        const x1 = r2(cx + rIn * Math.cos(ang));
+        const y1 = r2(cy - rIn * Math.sin(ang));
+        const x2 = r2(cx + rOut * Math.cos(ang));
+        const y2 = r2(cy - rOut * Math.sin(ang));
         const on = i < lit;
         return (
           <line

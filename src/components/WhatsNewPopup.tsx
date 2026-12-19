@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { Sparkles, X } from "@/lib/icons";
+import { X } from "@/lib/icons";
 import type { NotificationItem } from "@/app/api/notifications/route";
 import { RELEASE_NOTES } from "@/lib/releaseNotes";
 import { APP_VERSION_LABEL } from "@/lib/version";
 import { markNotificationRead } from "@/components/NotificationsBell";
 import { renderBody } from "@/components/UpdatesFeed";
 import { showcaseForTitle } from "@/components/releaseShowcases";
+import { BrandTick } from "@/components/dashboard/kit";
+import { GHOST_BTN, PRIMARY_BTN } from "@/components/dashboard/glass";
+import { BRAND_MARK_PATHS, BRAND_MARK_VIEWBOX } from "@/components/BrandMark";
 
 /**
  * One-time "What's new" popup for the current release.
@@ -110,6 +113,38 @@ export default function WhatsNewPopup() {
     setNote(null);
   }
 
+  // Wide two-column box when the release's showcase lists its steps.
+  const wide = !!(showcase && showcase.Steps);
+
+  const header = (
+    <>
+      <p className="flex h-4 items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-magic-graphite">
+        <BrandTick />
+        What&apos;s new · {APP_VERSION_LABEL}
+      </p>
+      <h2
+        id="whats-new-title"
+        className="mt-2.5 pr-8 text-[24px] font-bold leading-tight tracking-tight text-magic-charcoal sm:text-[28px]"
+      >
+        {showcase?.headline ?? note.title}
+      </h2>
+      {wide && showcase?.subtitle && (
+        <p className="mt-1.5 text-sm text-magic-graphite">{showcase.subtitle}</p>
+      )}
+    </>
+  );
+
+  const buttons = (
+    <div className={`grid grid-cols-2 gap-2 sm:flex sm:justify-end ${wide ? "mt-6 md:mt-auto md:pt-6" : "mt-6"}`}>
+      <Link href="/updates" onClick={close} className={`${GHOST_BTN} justify-center ring-1 ring-black/[0.08]`}>
+        All updates
+      </Link>
+      <button type="button" onClick={close} className={`${PRIMARY_BTN} justify-center px-6`}>
+        Got it
+      </button>
+    </div>
+  );
+
   // Portalled to <body>: the TopBar header's backdrop-blur would otherwise
   // become the containing block and trap this `fixed` overlay inside it.
   return createPortal(
@@ -124,53 +159,82 @@ export default function WhatsNewPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="whats-new-title"
-        className={`wn-pop relative max-h-[85vh] w-full overflow-y-auto rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-xl ${
-          showcase ? "max-w-md" : "max-w-lg"
+        className={`wn-pop relative max-h-[88vh] w-full overflow-y-auto rounded-[28px] bg-white shadow-mt-lift ring-1 ring-black/[0.04] ${
+          wide
+            ? "grid max-w-[880px] md:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]"
+            : `p-5 sm:p-7 ${showcase ? "max-w-md" : "max-w-lg"}`
         }`}
       >
+        {wide && showcase?.Steps ? (
+          <>
+            {/* The animation, straight on the dashboard canvas. */}
+            <div className="relative isolate flex items-center px-3 pb-2 pt-12 sm:px-5 md:p-7">
+              <StageBackdrop />
+              <div className="w-full">
+                <showcase.Visual bare />
+              </div>
+            </div>
+            <div className="flex flex-col p-5 sm:p-7">
+              {header}
+              <div className="mt-5">
+                <showcase.Steps />
+              </div>
+              {buttons}
+            </div>
+          </>
+        ) : (
+          <>
+            {header}
+            {showcase ? (
+              <div className="mt-4">
+                <showcase.Visual />
+              </div>
+            ) : (
+              renderBody(note.body ?? "")
+            )}
+            {buttons}
+          </>
+        )}
         <button
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-magic-ink/50 hover:bg-magic-soft hover:text-magic-ink"
+          className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-magic-graphite shadow-mt-card ring-1 ring-black/[0.06] transition-colors hover:text-magic-red"
         >
           <X className="h-4 w-4" />
         </button>
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-magic-red">
-          <Sparkles className="h-3.5 w-3.5" />
-          What&apos;s new · {APP_VERSION_LABEL}
-        </div>
-        <h2
-          id="whats-new-title"
-          className="mt-1 pr-8 text-lg font-semibold text-magic-ink"
-        >
-          {showcase?.headline ?? note.title}
-        </h2>
-        {showcase ? (
-          <div className="mt-4">
-            <showcase.Visual />
-          </div>
-        ) : (
-          renderBody(note.body ?? "")
-        )}
-        <div className="mt-5 flex justify-end gap-2">
-          <Link
-            href="/updates"
-            onClick={close}
-            className="rounded-md border border-magic-border px-3 py-1.5 text-sm font-semibold hover:bg-magic-soft"
-          >
-            All updates
-          </Link>
-          <button
-            type="button"
-            onClick={close}
-            className="rounded-md bg-magic-red px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700"
-          >
-            Got it
-          </button>
-        </div>
       </div>
     </div>,
     document.body,
+  );
+}
+
+/**
+ * The dashboard canvas behind the animation: soft grey, a white glow top-left
+ * and the big red / graphite double-T, as on the home page.
+ */
+function StageBackdrop() {
+  const id = useId().replace(/:/g, "");
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#EFEFF1]">
+      <div
+        className="absolute inset-0"
+        style={{ background: "radial-gradient(420px 320px at 0% 0%, rgba(255,255,255,0.95), transparent 70%)" }}
+      />
+      <svg viewBox={BRAND_MARK_VIEWBOX} className="absolute -right-[8%] top-[6%] h-[118%]">
+        <defs>
+          <linearGradient id={`wa${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FF4A3F" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#B8140D" stopOpacity="0.3" />
+          </linearGradient>
+          <linearGradient id={`wb${id}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#3a3a3c" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#606060" stopOpacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d={BRAND_MARK_PATHS[0]} fill={`url(#wa${id})`} />
+        <path d={BRAND_MARK_PATHS[1]} fill={`url(#wb${id})`} />
+      </svg>
+    </div>
   );
 }

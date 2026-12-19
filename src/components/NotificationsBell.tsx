@@ -113,6 +113,21 @@ const SEVERITY_STYLES: Record<
   },
 };
 
+/**
+ * One short line for the panel. Release notes carry a whole changelog in
+ * their body ("- Label — detail" bullets); the panel only shows its opening
+ * sentence — the full note lives in Product updates.
+ */
+function briefOf(n: NotificationItem): string | null {
+  if (!n.body) return null;
+  const lines = n.body.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (n.id.startsWith("news:")) {
+    const lead = lines.find((l) => !l.startsWith("- ")) ?? lines[0] ?? "";
+    return lead.replace(/^-\s*/, "") || null;
+  }
+  return lines.join(" ");
+}
+
 export default function NotificationsBell() {
   // Initialize from the in-memory cache only — it's always empty during
   // SSR/hydration, so server and client first paints match. sessionStorage
@@ -330,26 +345,31 @@ export default function NotificationsBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-1 w-[22rem] max-w-[calc(100vw-1rem)] rounded-2xl border border-black/[0.06] bg-white/90 shadow-lg py-2 z-50">
-          <div className="px-3 py-1 flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-magic-ink/60">
+        <div className="absolute right-0 z-50 mt-2 w-[23rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[22px] border border-black/[0.06] bg-white shadow-mt-lift">
+          <div className="flex items-center gap-2.5 px-4 pb-2.5 pt-3.5">
+            <span aria-hidden className="inline-flex items-start gap-[3px]">
+              <span className="h-3 w-[4px] -skew-x-[18deg] rounded-[1.5px] bg-magic-red" />
+              <span className="mt-[2px] h-3 w-[4px] -skew-x-[18deg] rounded-[1.5px] bg-magic-red/50" />
+            </span>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-magic-graphite">
               Notifications
             </h3>
             {count > 0 && (
-              <span className="text-[10px] text-magic-ink/40">
+              <span className="ml-auto rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-semibold text-magic-graphite">
                 {count} active
               </span>
             )}
           </div>
-          <div className="h-px bg-magic-border/60 my-1" />
           {count === 0 ? (
-            <p className="px-3 py-6 text-center text-xs text-magic-ink/50">
+            <p className="px-4 pb-6 pt-4 text-center text-[13px] text-magic-graphite">
               You&apos;re all caught up.
             </p>
           ) : (
-            <ul className="max-h-[60vh] overflow-y-auto">
+            <ul className="max-h-[60vh] space-y-1 overflow-y-auto px-2 pb-2">
               {items.map((n) => {
                 const s = SEVERITY_STYLES[n.severity];
+                const isNews = n.id.startsWith("news:");
+                const brief = briefOf(n);
                 return (
                   <li key={n.id}>
                     <div
@@ -362,28 +382,32 @@ export default function NotificationsBell() {
                           openNotif(n);
                         }
                       }}
-                      className="cursor-pointer px-3 py-2 hover:bg-magic-soft/60 focus:bg-magic-soft/60 focus:outline-none transition-colors"
+                      className="cursor-pointer rounded-2xl px-3 py-2.5 transition-colors hover:bg-black/[0.035] focus:bg-black/[0.035] focus:outline-none"
                     >
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-start gap-3">
                         <span
-                          className={`mt-1.5 inline-block h-1.5 w-1.5 rounded-full shrink-0 ${s.dot}`}
+                          className={`mt-[5px] inline-block h-2 w-2 shrink-0 rounded-full ${
+                            isNews ? "bg-magic-red" : s.dot
+                          }`}
                         />
                         <div className="min-w-0 flex-1">
                           <p
-                            className={`text-xs font-semibold leading-snug ${s.title}`}
+                            className={`text-[13px] font-semibold leading-snug ${
+                              isNews ? "text-magic-charcoal" : s.title
+                            }`}
                           >
                             {n.title}
                           </p>
-                          {n.body && (
-                            <p className="mt-0.5 text-[11px] text-magic-ink/60 leading-snug">
-                              {n.body}
+                          {brief && (
+                            <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-magic-graphite">
+                              {brief}
                             </p>
                           )}
                           {(n.action || n.secondary) && (
-                            <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            <div className="mt-2 flex flex-wrap gap-1.5">
                               {n.action && (
                                 <span
-                                  className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold ${s.chip}`}
+                                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${s.chip}`}
                                 >
                                   {n.action.label} →
                                 </span>
@@ -395,7 +419,7 @@ export default function NotificationsBell() {
                                     e.stopPropagation();
                                     openSecondary(n);
                                   }}
-                                  className="inline-flex items-center rounded-md border border-magic-border bg-white px-2 py-0.5 text-[10px] font-semibold text-magic-ink/70 hover:bg-magic-soft transition-colors"
+                                  className="inline-flex items-center rounded-full border border-black/[0.08] bg-white px-2.5 py-0.5 text-[10.5px] font-semibold text-magic-graphite transition-colors hover:text-magic-charcoal"
                                 >
                                   {n.secondary.label}
                                 </button>
@@ -414,9 +438,9 @@ export default function NotificationsBell() {
           {pushState !== "loading" &&
             pushState !== "unsupported" &&
             pushState !== "unconfigured" && (
-              <div className="mt-1 border-t border-magic-border/60 px-3 pt-2">
+              <div className="border-t border-black/[0.06] px-4 pb-3 pt-2.5">
                 {pushState === "denied" ? (
-                  <p className="text-[11px] text-magic-ink/50">
+                  <p className="text-[11px] text-magic-graphite">
                     Notifications are blocked in your browser. Enable them in
                     the site settings to get alerts on this device.
                   </p>
@@ -425,7 +449,7 @@ export default function NotificationsBell() {
                     type="button"
                     onClick={() => void togglePush()}
                     disabled={pushBusy}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-magic-border bg-white px-2.5 py-1 text-[11px] font-semibold text-magic-ink/80 hover:bg-magic-soft disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-semibold text-magic-charcoal transition-colors hover:bg-black/[0.03] disabled:opacity-50"
                   >
                     {pushState === "on"
                       ? "Disable device notifications"
@@ -433,7 +457,7 @@ export default function NotificationsBell() {
                   </button>
                 )}
                 {pushMsg && (
-                  <p className="mt-1 text-[11px] text-magic-ink/50">{pushMsg}</p>
+                  <p className="mt-1 text-[11px] text-magic-graphite">{pushMsg}</p>
                 )}
               </div>
             )}

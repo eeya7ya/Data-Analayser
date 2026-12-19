@@ -1,6 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Package } from "@/lib/icons";
+import { IconTile } from "@/components/dashboard/kit";
+
+/**
+ * Stock checks need the storage team working in the app. Until that role is
+ * set up the request button is shown as "Coming soon" (any earlier check
+ * still shows its result). Flip to `true` to switch requests back on.
+ */
+const STOCK_CHECK_LIVE = false;
 
 interface SnapshotItem {
   no: number;
@@ -123,25 +132,36 @@ export default function QuotationStockCheckPanel({
   const canRequestNew = !latest || latest.status !== "pending";
 
   return (
-    <section className="no-print mt-6 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4">
-      <header className="flex items-center justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold text-magic-ink">
+    <section className="no-print mb-4 rounded-[22px] border border-white/80 bg-white/75 p-4 shadow-mt-card backdrop-blur-xl sm:px-5">
+      <header className="flex flex-wrap items-center gap-3">
+        <IconTile icon={Package} tone="dark" size="sm" />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[14px] font-semibold text-magic-charcoal">
             Stock availability
           </h3>
-          <p className="text-xs text-magic-ink/60 mt-0.5">
+          <p className="mt-0.5 text-[12px] text-magic-graphite">
             Send a copy of this quotation&apos;s BOQ to the storage team
             and wait for their per-item answer.
           </p>
         </div>
-        {canRequestNew && (
-          <button
-            onClick={request}
-            disabled={busy || loading}
-            className="rounded-md bg-magic-red text-white px-4 py-2 text-sm font-semibold hover:bg-red-700 disabled:opacity-60"
+        {!STOCK_CHECK_LIVE ? (
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-[12px] font-semibold text-magic-graphite"
+            title="Available once the storage team is set up in the app"
           >
-            {busy ? "Sending…" : "Check availability"}
-          </button>
+            <span className="h-1.5 w-1.5 rounded-full bg-magic-red" />
+            Coming soon
+          </span>
+        ) : (
+          canRequestNew && (
+            <button
+              onClick={request}
+              disabled={busy || loading}
+              className="rounded-xl bg-gradient-to-br from-magic-red to-magic-crimson px-4 py-2 text-[13px] font-semibold text-white shadow-mt-red disabled:opacity-60"
+            >
+              {busy ? "Sending…" : "Check availability"}
+            </button>
+          )
         )}
       </header>
 
@@ -167,8 +187,8 @@ export default function QuotationStockCheckPanel({
         </div>
       )}
 
-      {!loading && !latest && (
-        <p className="mt-3 text-sm text-magic-ink/60">
+      {STOCK_CHECK_LIVE && !loading && !latest && (
+        <p className="mt-3 text-[13px] text-magic-graphite">
           No stock check yet for this quotation.
         </p>
       )}

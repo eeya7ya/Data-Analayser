@@ -302,7 +302,7 @@ export default function CrmModuleHub({
                 onClick={() => setTab(id)}
                 className={`${GLASS} group relative flex flex-col items-start overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:bg-white/75`}
               >
-                <span className="pointer-events-none absolute -right-3 -top-4 text-[84px] font-black leading-none text-black/[0.035]">
+                <span className="pointer-events-none absolute right-4 top-3 text-[76px] font-black leading-none text-black/[0.04]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <IconTile icon={Icon} tone={i === 0 ? "red" : "dark"} />
