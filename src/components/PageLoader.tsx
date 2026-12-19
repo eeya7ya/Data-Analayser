@@ -1,16 +1,17 @@
 /**
- * Hero-screen loader — the breathing 3×3 grid of dots at full size with a
- * message below. Used by every `loading.tsx` route skeleton and full-card
- * loading states.
+ * Hero-screen loader: the Magic Tech logo "loads" itself. A faint grey copy
+ * of the logo sits underneath, and the full-colour logo wipes in over it with
+ * an edge slanted at the same angle as the logo's T's, holds, gets a light
+ * glint, then wipes out to the right and repeats. Used by every
+ * `loading.tsx` route skeleton and full-card loading states.
  *
- * No "use client", no runtime style injection: the `mt-loader-grid`
- * keyframes live in globals.css, so the dots animate on the very first
- * paint — including inside server-rendered route loaders, before any
- * client JS runs. That removes the "loader shows up / starts late" delay.
+ * No "use client", no runtime style injection: the keyframes live in
+ * globals.css, so it animates on the very first paint, including inside
+ * server-rendered route loaders before any client JS runs.
  *
- *   <PageLoader />                              — defaults.
- *   <PageLoader label="Building your deal…" />  — custom message.
- *   <PageLoader fullScreen />                   — pads to the viewport.
+ *   <PageLoader />                              defaults.
+ *   <PageLoader label="Building your deal…" />  custom message.
+ *   <PageLoader fullScreen />                   pads to the viewport.
  */
 export default function PageLoader({
   label = "Hang tight, almost there…",
@@ -22,38 +23,24 @@ export default function PageLoader({
   className?: string;
 }) {
   const wrapperClass = fullScreen
-    ? `flex min-h-[60vh] w-full flex-col items-center justify-center gap-7 ${className}`
-    : `flex w-full flex-col items-center justify-center gap-6 py-10 ${className}`;
+    ? `flex min-h-[60vh] w-full flex-col items-center justify-center gap-6 ${className}`
+    : `flex w-full flex-col items-center justify-center gap-5 py-10 ${className}`;
 
   return (
     <div role="status" aria-live="polite" className={wrapperClass}>
       <div
         aria-hidden="true"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3, 16px)",
-          gap: 9,
-        }}
+        className="mt-logo-loader"
+        style={{ width: fullScreen ? 236 : 188 }}
       >
-        {Array.from({ length: 9 }).map((_, i) => {
-          const row = Math.floor(i / 3);
-          const col = i % 3;
-          return (
-            <span
-              key={i}
-              style={{
-                width: 16,
-                height: 16,
-                borderRadius: 5,
-                background: "#EF476F",
-                animation: "mt-loader-grid 1.3s ease-in-out infinite",
-                animationDelay: `${(row + col) * 0.1}s`,
-              }}
-            />
-          );
-        })}
+        {/* Plain <img>: this component also renders in server loaders. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="" className="mt-logo-ghost" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="" className="mt-logo-fill" />
+        <span className="mt-logo-shine" />
       </div>
-      <p className="m-0 text-center text-[1.05rem] font-semibold tracking-wide text-[#9E1B45]">
+      <p className="m-0 text-center text-sm font-medium tracking-wide text-magic-graphite">
         {label}
       </p>
     </div>

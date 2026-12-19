@@ -37,7 +37,7 @@ export default async function LeadAssignPage({
   if (!(await canClaimLead(user))) redirect("/leads");
 
   return (
-    <div className="min-h-screen bg-magic-soft/30">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
         <header className="mb-5">
@@ -47,7 +47,7 @@ export default async function LeadAssignPage({
           >
             ← Back to leads
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-magic-ink">
+          <h1 className="mt-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             File this lead under a presales tree
           </h1>
           <p className="mt-1 text-sm text-magic-ink/60">

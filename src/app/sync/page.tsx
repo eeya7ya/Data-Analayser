@@ -20,11 +20,11 @@ export default async function SyncPage() {
   await ensureSchema();
 
   return (
-    <div className="flex min-h-screen flex-col bg-magic-soft/40">
+    <div className="mt-page flex min-h-screen flex-col">
       <TopBar user={user} />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-4">
-          <h1 className="text-2xl font-bold tracking-tight text-magic-ink">
+          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Sync folder
           </h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">

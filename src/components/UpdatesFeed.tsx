@@ -128,7 +128,7 @@ export default function UpdatesFeed() {
               <Megaphone className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-magic-ink">
+              <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
                 Product updates
               </h1>
               <p className="mt-0.5 text-sm text-magic-ink/60">
@@ -150,7 +150,7 @@ export default function UpdatesFeed() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-28 animate-pulse rounded-2xl border border-magic-border bg-white/60"
+              className="h-28 animate-pulse rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl"
             />
           ))}
         </div>

@@ -171,7 +171,7 @@ export default function InstallationCalculatorModal({
         {rates === null && !err ? (
           <p className="py-6 text-center text-sm text-magic-ink/50">Loading rate book…</p>
         ) : rates && rates.length === 0 ? (
-          <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          <p className="rounded-lg border border-warm-200 bg-warm-50 px-3 py-2 text-sm text-warm-800">
             The rate book is empty. An admin sets it up at Admin → Installation
             Calculator (conduit, cable, labour day-rates, locations).
           </p>

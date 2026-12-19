@@ -127,7 +127,7 @@ export function GlobalProjectSearch({
   return (
     <div ref={wrapperRef} className="relative">
       <div className="relative">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-magic-graphite/70" />
         <input
           type="text"
           value={query}
@@ -137,7 +137,7 @@ export function GlobalProjectSearch({
           }}
           onFocus={() => setOpen(true)}
           placeholder={placeholder}
-          className="w-64 rounded-lg border border-gray-200 bg-white py-2 pl-8 pr-8 text-sm text-gray-700 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+          className="w-64 rounded-xl border border-black/[0.08] bg-white/85 py-2 pl-10 pr-8 text-[13px] text-magic-charcoal placeholder:text-magic-graphite/60 focus:border-black/20 focus:bg-white focus:outline-none focus:ring-4 focus:ring-black/[0.04]"
         />
         {loading ? (
           <span className="absolute right-2.5 top-1/2 -translate-y-1/2">
@@ -167,7 +167,7 @@ export function GlobalProjectSearch({
                 className={cn(
                   "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors",
                   scope === "global"
-                    ? "bg-cyan-50 text-cyan-700"
+                    ? "bg-tone-50 text-tone-700"
                     : "text-gray-500 hover:bg-gray-50"
                 )}
               >
@@ -179,7 +179,7 @@ export function GlobalProjectSearch({
                 className={cn(
                   "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors",
                   scope === "local"
-                    ? "bg-cyan-50 text-cyan-700"
+                    ? "bg-tone-50 text-tone-700"
                     : "text-gray-500 hover:bg-gray-50"
                 )}
               >
@@ -210,7 +210,7 @@ export function GlobalProjectSearch({
                       {hit.name}
                       {(hit.parentProjectId != null ||
                         (hit.revisionNumber ?? 1) > 1) && (
-                        <span className="ml-1.5 rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-700">
+                        <span className="ml-1.5 rounded-full bg-tone-50 px-1.5 py-0.5 text-[10px] font-semibold text-tone-700">
                           v{hit.revisionNumber ?? 1}
                         </span>
                       )}
@@ -221,7 +221,7 @@ export function GlobalProjectSearch({
                     <div className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-gray-500">
                       <span className="truncate">{hit.manufacturerName}</span>
                       {hit.matchedInLines && (
-                        <span className="flex-shrink-0 rounded-full bg-amber-50 px-1.5 py-0.5 text-[9px] font-medium text-amber-700">
+                        <span className="flex-shrink-0 rounded-full bg-warm-50 px-1.5 py-0.5 text-[9px] font-medium text-warm-700">
                           item match
                         </span>
                       )}

@@ -11,6 +11,17 @@ import { ConvertToQuotationDialog } from "./ConvertToQuotationDialog";
 import { type Constants, DEFAULT_CONSTANTS } from "@/lib/pricing/calculations";
 import { confirmDelete } from "@/lib/confirmDelete";
 import { exportToCsv, exportToPrint } from "@/lib/pricing/export";
+import {
+  SHEET_CARD,
+  SheetCard,
+  SheetTitle,
+  BTN_DANGER,
+  BTN_DARK,
+  BTN_GHOST,
+  BTN_RED,
+  FIELD,
+  FIELD_LABEL,
+} from "@/components/pricing/sheetUi";
 
 interface Project {
   id: number;
@@ -583,156 +594,168 @@ export function PricingSheet({
 
   return (
     <div className="space-y-5">
-      {/* Header row */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <ProjectSelector
-            projects={projects}
-            selectedId={selectedProjectId}
-            onSelect={setSelectedProjectId}
-            onCreateNew={handleCreateProject}
-          />
+      {/* Project card — which sheet, its name / owner / date, and every
+          sheet action in one row underneath. Raised above the cards below
+          so its Project and Export menus open over them, not behind. */}
+      <section className={`${SHEET_CARD} relative z-30 p-5 sm:p-6`}>
+        <SheetTitle
+          label="Pricing Sheet"
+          aside={
+            !saving && savedAt ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.05] px-2.5 py-1 text-[11px] font-semibold text-magic-graphite">
+                <span className="h-1.5 w-1.5 rounded-full bg-magic-red" />
+                Saved {savedAt.toLocaleTimeString()}
+              </span>
+            ) : null
+          }
+        />
 
-          {/* Editable project name + date */}
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_190px]">
+          <div className="min-w-0">
+            <span className={FIELD_LABEL}>Project</span>
+            <ProjectSelector
+              projects={projects}
+              selectedId={selectedProjectId}
+              onSelect={setSelectedProjectId}
+              onCreateNew={handleCreateProject}
+            />
+          </div>
+
+          {/* Editable project name + responsible person + date */}
           {selectedProjectId && !loading && (
             <>
-              <input
-                type="text"
-                value={projectName}
-                onChange={(e) => setProjectName(e.target.value)}
-                placeholder="Project name…"
-                className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
-              />
-              <input
-                type="text"
-                value={responsiblePerson}
-                onChange={(e) => setResponsiblePerson(e.target.value)}
-                placeholder="Responsible person…"
-                className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
-              />
-              <input
-                type="date"
-                value={projectDate}
-                onChange={(e) => setProjectDate(e.target.value)}
-                className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
-              />
+              <label className="min-w-0">
+                <span className={FIELD_LABEL}>Name</span>
+                <input
+                  type="text"
+                  value={projectName}
+                  onChange={(e) => setProjectName(e.target.value)}
+                  placeholder="Project name…"
+                  className={FIELD}
+                />
+              </label>
+              <label className="min-w-0">
+                <span className={FIELD_LABEL}>Responsible person</span>
+                <input
+                  type="text"
+                  value={responsiblePerson}
+                  onChange={(e) => setResponsiblePerson(e.target.value)}
+                  placeholder="Responsible person…"
+                  className={FIELD}
+                />
+              </label>
+              <label className="min-w-0">
+                <span className={FIELD_LABEL}>Date</span>
+                <input
+                  type="date"
+                  value={projectDate}
+                  onChange={(e) => setProjectDate(e.target.value)}
+                  className={FIELD}
+                />
+              </label>
             </>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* Save status */}
-          {!saving && savedAt && (
-            <span className="text-xs text-gray-400">
-              Saved {savedAt.toLocaleTimeString()}
-            </span>
-          )}
+        {selectedProjectId && !loading && (
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-5">
+            <button
+              onClick={handleDeleteProject}
+              title="Move project to trash"
+              className={BTN_DANGER}
+            >
+              <FolderMinus className="h-4 w-4" />
+              Delete
+            </button>
+            <button
+              onClick={handleSaveAsRevision}
+              disabled={saving || savingRevision}
+              title="Save current edits as a new revision linked to this project"
+              className={BTN_GHOST}
+            >
+              <GitBranch className="h-4 w-4" />
+              {savingRevision ? "Saving…" : "Save as Revision"}
+            </button>
 
-          {/* Manual Save button */}
-          {selectedProjectId && !loading && (
-            <>
-              <button
-                onClick={handleDeleteProject}
-                title="Move project to trash"
-                className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-              >
-                <FolderMinus className="h-3.5 w-3.5" />
-                Delete
-              </button>
-              <button
-                onClick={handleSaveAsRevision}
-                disabled={saving || savingRevision}
-                title="Save current edits as a new revision linked to this project"
-                className="flex items-center gap-1.5 rounded-lg border border-cyan-200 bg-white px-3 py-1.5 text-xs font-medium text-cyan-700 transition-colors hover:border-cyan-300 hover:bg-cyan-50 disabled:opacity-60"
-              >
-                <GitBranch className="h-3.5 w-3.5" />
-                {savingRevision ? "Saving…" : "Save as Revision"}
-              </button>
-              <button
-                onClick={handleSave}
-                disabled={saving}
-                className="flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cyan-400 disabled:opacity-60"
-              >
-                <Save className="h-3.5 w-3.5" />
-                {saving ? "Saving…" : "Save"}
-              </button>
-              {canSubmitExec && (
-                <button
-                  onClick={handleSubmitExec}
-                  disabled={submittingExec || execStatus === "pending"}
-                  title="Submit this pricing sheet to the executive manager for confirmation"
-                  className="flex items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-50 disabled:opacity-60"
-                >
-                  <BadgeCheck className="h-3.5 w-3.5" />
-                  {submittingExec
-                    ? "Submitting…"
-                    : execStatus === "pending"
-                      ? "Awaiting confirmation"
-                      : execStatus === "confirmed"
-                        ? "Confirmed ✓"
-                        : execStatus === "rejected"
-                          ? "Rejected — re-submit"
-                          : "Submit for confirmation"}
+            {/* Export menu */}
+            {rows.length > 0 && (
+              <div className="relative">
+                <button onClick={() => setShowExportMenu((v) => !v)} className={BTN_GHOST}>
+                  <Download className="h-4 w-4" />
+                  Export
                 </button>
-              )}
-              <button
-                onClick={() => setShowConvertDialog(true)}
-                disabled={converting || rows.length === 0}
-                title="Create a draft quotation in the Designer pre-filled from these prices"
-                className="flex items-center gap-1.5 rounded-lg bg-magic-red px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-magic-red/90 disabled:opacity-60"
-              >
-                <FileSignature className="h-3.5 w-3.5" />
-                {converting ? "Converting…" : "Convert to Quotation"}
-              </button>
-            </>
-          )}
+                {showExportMenu && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setShowExportMenu(false)}
+                    />
+                    <div className="absolute left-0 z-20 mt-2 w-52 overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-1.5 shadow-mt-lift">
+                      <button
+                        onClick={handleExportPrint}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium text-magic-charcoal hover:bg-black/[0.04]"
+                      >
+                        <Printer className="h-4 w-4 text-magic-graphite" />
+                        Print / Save as PDF
+                      </button>
+                      <button
+                        onClick={handleExportCsv}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13px] font-medium text-magic-charcoal hover:bg-black/[0.04]"
+                      >
+                        <FileSpreadsheet className="h-4 w-4 text-magic-graphite" />
+                        Export as CSV
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
 
-          {/* Export button */}
-          {selectedProjectId && rows.length > 0 && (
-            <div className="relative">
+            <span className="hidden flex-1 sm:block" />
+
+            {canSubmitExec && (
               <button
-                onClick={() => setShowExportMenu((v) => !v)}
-                className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700"
+                onClick={handleSubmitExec}
+                disabled={submittingExec || execStatus === "pending"}
+                title="Submit this pricing sheet to the executive manager for confirmation"
+                className={`${BTN_GHOST} !text-magic-red`}
               >
-                <Download className="h-3.5 w-3.5" />
-                Export
+                <BadgeCheck className="h-4 w-4" />
+                {submittingExec
+                  ? "Submitting…"
+                  : execStatus === "pending"
+                    ? "Awaiting confirmation"
+                    : execStatus === "confirmed"
+                      ? "Confirmed ✓"
+                      : execStatus === "rejected"
+                        ? "Rejected — re-submit"
+                        : "Submit for confirmation"}
               </button>
-              {showExportMenu && (
-                <>
-                  <div
-                    className="fixed inset-0 z-10"
-                    onClick={() => setShowExportMenu(false)}
-                  />
-                  <div className="absolute right-0 z-20 mt-1 w-48 rounded-xl border border-gray-200 bg-white py-1 shadow-lg">
-                    <button
-                      onClick={handleExportPrint}
-                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-50"
-                    >
-                      <Printer className="h-3.5 w-3.5 text-gray-400" />
-                      Print / Save as PDF
-                    </button>
-                    <button
-                      onClick={handleExportCsv}
-                      className="flex w-full items-center gap-2.5 px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-50"
-                    >
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-gray-400" />
-                      Export as CSV
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+            )}
+            <button onClick={handleSave} disabled={saving} className={BTN_DARK}>
+              <Save className="h-4 w-4" />
+              {saving ? "Saving…" : "Save"}
+            </button>
+            <button
+              onClick={() => setShowConvertDialog(true)}
+              disabled={converting || rows.length === 0}
+              title="Create a draft quotation in the Designer pre-filled from these prices"
+              className={BTN_RED}
+            >
+              <FileSignature className="h-4 w-4" />
+              {converting ? "Converting…" : "Convert to Quotation"}
+            </button>
+          </div>
+        )}
+      </section>
 
       {projectsLoading || loading ? (
         <PageLoader label="Loading pricing sheet…" />
       ) : !selectedProjectId ? (
-        <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-gray-300">
+        <div className={`${SHEET_CARD} flex h-48 items-center justify-center border-dashed`}>
           <div className="text-center">
-            <p className="text-sm text-gray-500">No project selected</p>
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="text-sm font-semibold text-magic-charcoal">No project selected</p>
+            <p className="mt-1 text-xs text-magic-graphite">
               Use the dropdown above to select or create a project
             </p>
           </div>
@@ -751,40 +774,33 @@ export function PricingSheet({
           />
 
           {/* Product table */}
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-                Product Lines
-              </h3>
-              <div className="flex items-center gap-2">
+          <SheetCard
+            title="Product Lines"
+            aside={
+              <>
                 {rows.length > 0 && (
-                  <button
-                    onClick={handleClearRows}
-                    className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                  >
-                    <Trash2 className="h-3 w-3" />
+                  <button onClick={handleClearRows} className={BTN_DANGER}>
+                    <Trash2 className="h-4 w-4" />
                     Clear
                   </button>
                 )}
                 <button
                   onClick={pasteRowsFromClipboard}
                   title="Paste rows from clipboard — one item per line, optionally tab-separated Item Model / USD Price / Qty"
-                  className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-cyan-200 hover:bg-cyan-50 hover:text-cyan-600"
+                  className={BTN_GHOST}
                 >
-                  <ClipboardPaste className="h-3 w-3" />
+                  <ClipboardPaste className="h-4 w-4" />
                   Paste
                 </button>
-                <button
-                  onClick={handleAddRow}
-                  className="flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cyan-400"
-                >
-                  <Plus className="h-3.5 w-3.5" />
+                <button onClick={handleAddRow} className={BTN_DARK}>
+                  <Plus className="h-4 w-4" />
                   Add Row
                 </button>
-              </div>
-            </div>
+              </>
+            }
+          >
             {pasteHint && (
-              <p className="mb-2 text-xs text-cyan-600">{pasteHint}</p>
+              <p className="mb-3 text-xs font-medium text-magic-graphite">{pasteHint}</p>
             )}
             {rows.length === 0 ? (
               <div
@@ -793,27 +809,21 @@ export function PricingSheet({
                   e.preventDefault();
                   pasteRowsFromText(e.clipboardData.getData("text"));
                 }}
-                className="flex h-40 items-center justify-center rounded-xl border border-dashed border-gray-200 outline-none transition-colors focus:border-cyan-300 focus:bg-cyan-50/30"
+                className="flex h-44 items-center justify-center rounded-2xl border border-dashed border-black/[0.12] bg-white/50 outline-none transition-colors focus:border-black/25 focus:bg-white/80"
               >
                 <div className="text-center">
-                  <p className="text-sm text-gray-400">No products yet</p>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="text-sm font-semibold text-magic-charcoal">No products yet</p>
+                  <p className="mt-1 text-xs text-magic-graphite">
                     Click here and press Ctrl/Cmd+V to paste a list —
                     columns: Item Model, USD Price, Qty
                   </p>
-                  <div className="mt-3 flex items-center justify-center gap-2">
-                    <button
-                      onClick={pasteRowsFromClipboard}
-                      className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-500 transition-colors hover:border-cyan-200 hover:bg-cyan-50 hover:text-cyan-600"
-                    >
-                      <ClipboardPaste className="h-3.5 w-3.5" />
+                  <div className="mt-4 flex items-center justify-center gap-2">
+                    <button onClick={pasteRowsFromClipboard} className={BTN_GHOST}>
+                      <ClipboardPaste className="h-4 w-4" />
                       Paste from clipboard
                     </button>
-                    <button
-                      onClick={handleAddRow}
-                      className="flex items-center gap-1.5 rounded-lg bg-cyan-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cyan-400"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
+                    <button onClick={handleAddRow} className={BTN_DARK}>
+                      <Plus className="h-4 w-4" />
                       Add Row
                     </button>
                   </div>
@@ -827,7 +837,7 @@ export function PricingSheet({
                 targetCurrency={targetCurrency}
               />
             )}
-          </div>
+          </SheetCard>
 
           {/* Charts */}
           <PricingCharts rows={rows} constants={constants} />

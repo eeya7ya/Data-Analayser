@@ -31,6 +31,15 @@ import InstallationCalculatorModal from "./InstallationCalculatorModal";
 import ExcelImportModal from "./ExcelImportModal";
 import ActionMenu from "./ActionMenu";
 import {
+  SHEET_CARD,
+  SheetTitle,
+  FIELD_LABEL,
+  BTN_GHOST,
+  BTN_DANGER,
+  BTN_DARK,
+  BTN_RED,
+} from "@/components/pricing/sheetUi";
+import {
   BRAND_VARIANTS,
   DEFAULT_BRAND_VARIANT_ID,
   getBrandVariant,
@@ -113,6 +122,19 @@ async function readJson(res: Response): Promise<any> {
     return { error: text.slice(0, 200) || res.statusText };
   }
 }
+
+// ── Settings-card look (matches the pricing sheet) ─────────────────────────
+// Small soft field for the numeric inputs and the brand picker.
+const SMALL_FIELD =
+  "rounded-xl border border-black/[0.08] bg-white/90 px-3 py-2 text-sm tabular-nums text-magic-charcoal transition-colors focus:border-black/20 focus:outline-none focus:ring-4 focus:ring-black/[0.04]";
+const CHIP =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl px-3 py-2 text-[12px] font-semibold transition-colors";
+/** Toggle that is ON (e.g. Tax ON). */
+const CHIP_ON = `${CHIP} bg-magic-charcoal text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.55)] hover:bg-black`;
+/** Toggle that is OFF / neutral. */
+const CHIP_OFF = `${CHIP} border border-black/[0.08] bg-white/85 text-magic-graphite hover:bg-white hover:text-magic-charcoal`;
+/** A special mode that is ON (manual pricing, tax-inclusive prices). */
+const CHIP_RED = `${CHIP} bg-magic-red/10 text-magic-red ring-1 ring-inset ring-magic-red/25 hover:bg-magic-red/15`;
 
 export default function Designer({
   user,
@@ -276,6 +298,25 @@ export default function Designer({
   // Open by default so the empty RHS area on a blank draft immediately
   // offers an actionable search-and-add surface.
   const [quickPickerOpen, setQuickPickerOpen] = useState(true);
+  // Fit-to-width for the A4 preview: the sheet has a 210mm (≈794px) floor,
+  // so when its box is narrower the paper is zoomed down to fit instead of
+  // being cut off on the right.
+  const paperBoxRef = useRef<HTMLDivElement>(null);
+  const [paperZoom, setPaperZoom] = useState(1);
+  useEffect(() => {
+    const el = paperBoxRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const PAPER_MIN_PX = 794;
+    const update = () => {
+      const w = el.clientWidth;
+      const z = w > 0 && w < PAPER_MIN_PX ? Math.max(0.3, w / PAPER_MIN_PX) : 1;
+      setPaperZoom((prev) => (Math.abs(prev - z) < 0.002 ? prev : z));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   // Whether the Excel-import modal is currently visible. Triggered from
   // the toolbar "Import Excel" button.
   const [excelImportOpen, setExcelImportOpen] = useState(false);
@@ -1899,25 +1940,20 @@ export default function Designer({
       />
       {/* ── Settings toolbar ──────────────────────────────────────────────── */}
       {showDesignUI && (
-      <div className="no-print rounded-2xl border border-magic-border bg-white p-4">
-        <div className="flex flex-wrap items-end gap-4">
+      <section className={`no-print ${SHEET_CARD} p-5 sm:p-6`}>
+        <SheetTitle label="Quotation settings" />
+        <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto_minmax(200px,260px)] xl:items-start">
           {/* Pricing — default is SI (unit = SI base × 1). Toggle
               "Manual pricing" to apply a custom factor across every row. */}
-          <div className="flex-1 min-w-[200px]">
-            <label className="block text-[10px] font-semibold uppercase text-magic-ink/60 mb-1">
-              Pricing
-            </label>
+          <div className="min-w-0">
+            <label className={FIELD_LABEL}>Pricing</label>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() =>
                   setPricingCategory(pricingCategory === "manual" ? "si" : "manual")
                 }
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  pricingCategory === "manual"
-                    ? "bg-magic-red text-white"
-                    : "border border-magic-border text-magic-ink/70 hover:bg-magic-soft"
-                }`}
+                className={pricingCategory === "manual" ? CHIP_RED : CHIP_OFF}
                 title="Toggle to multiply every row's SI base price by a custom factor"
               >
                 Manual pricing
@@ -1944,129 +1980,126 @@ export default function Designer({
                         (e.target as HTMLInputElement).blur();
                       }
                     }}
-                    className="w-20 rounded-md border border-magic-border px-2 py-1 text-sm"
+                    className={`${SMALL_FIELD} w-24`}
                     title="Multiplier applied to each row's SI base price (e.g. 1.5 = +50%, 0.98 = −2%)"
                     aria-label="Manual pricing factor"
                   />
-                  <span className="text-[10px] text-magic-ink/60">
+                  <span className="text-[11px] text-magic-graphite">
                     × SI base
                   </span>
                 </>
               )}
             </div>
             {pricingCategory !== "manual" && (
-              <p className="mt-1 text-[10px] text-magic-ink/50">
+              <p className="mt-1.5 text-[11px] text-magic-graphite/80">
                 Prices use the SI base.
               </p>
             )}
           </div>
 
-          {/* Quick settings */}
-          <div className="flex flex-wrap items-end gap-3">
-            <div>
-              <label className="block text-[10px] font-semibold uppercase text-magic-ink/60">
-                Tax %
-              </label>
-              <div className="flex items-center gap-1.5 mt-1">
-                <input
-                  type="number"
-                  value={taxPercent}
-                  onChange={(e) => setTaxPercent(Number(e.target.value))}
-                  disabled={!includeTax}
-                  className={`w-20 rounded-md border border-magic-border px-2 py-1 text-sm ${
-                    !includeTax ? "opacity-40" : ""
-                  }`}
-                />
-                <button
-                  onClick={() => setIncludeTax(!includeTax)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    includeTax
-                      ? "bg-green-600 text-white hover:bg-green-700"
-                      : "bg-gray-300 text-magic-ink/70 hover:bg-gray-400"
-                  }`}
-                  title={includeTax ? "Click to exclude tax" : "Click to include tax"}
-                >
-                  {includeTax ? "Tax ON" : "Tax OFF"}
-                </button>
-                <button
-                  onClick={toggleTaxInclusive}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                    taxInclusive
-                      ? "bg-orange-500 text-white hover:bg-orange-600"
-                      : "bg-gray-300 text-magic-ink/70 hover:bg-gray-400"
-                  }`}
-                  title={taxInclusive ? "Prices shown are tax-excluded" : "Click to exclude tax from prices"}
-                >
-                  {taxInclusive ? "Excl. Tax" : "Incl. Tax"}
-                </button>
-              </div>
+          {/* Tax */}
+          <div>
+            <label className={FIELD_LABEL}>Tax %</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                value={taxPercent}
+                onChange={(e) => setTaxPercent(Number(e.target.value))}
+                disabled={!includeTax}
+                className={`${SMALL_FIELD} w-20 ${!includeTax ? "opacity-40" : ""}`}
+              />
+              <button
+                onClick={() => setIncludeTax(!includeTax)}
+                className={includeTax ? CHIP_ON : CHIP_OFF}
+                title={includeTax ? "Click to exclude tax" : "Click to include tax"}
+              >
+                {includeTax ? "Tax ON" : "Tax OFF"}
+              </button>
+              <button
+                onClick={toggleTaxInclusive}
+                className={taxInclusive ? CHIP_RED : CHIP_OFF}
+                title={taxInclusive ? "Prices shown are tax-excluded" : "Click to exclude tax from prices"}
+              >
+                {taxInclusive ? "Excl. Tax" : "Incl. Tax"}
+              </button>
             </div>
-            {/* Discount applied to the subtotal before tax. Toggle the
-                trailing button to switch between a % of the subtotal and a
-                fixed JOD amount; the field below it edits the live mode. */}
-            <div>
-              <label className="block text-[10px] font-semibold uppercase text-magic-ink/60">
-                Discount
-              </label>
-              <div className="flex items-center gap-1.5 mt-1">
-                <input
-                  type="number"
-                  min="0"
-                  value={discountMode === "amount" ? discountAmount : discountPercent}
-                  onChange={(e) => {
-                    const v = Math.max(0, Number(e.target.value) || 0);
-                    if (discountMode === "amount") setDiscountAmount(v);
-                    else setDiscountPercent(v);
-                  }}
-                  className="w-20 rounded-md border border-magic-border px-2 py-1 text-sm"
-                  title={
-                    discountMode === "amount"
-                      ? "Fixed discount amount (JOD), applied to the subtotal before tax"
-                      : "Discount as a percentage of the subtotal, applied before tax"
-                  }
-                />
-                <button
-                  onClick={() =>
-                    setDiscountMode(discountMode === "amount" ? "percent" : "amount")
-                  }
-                  className="rounded-md px-2.5 py-1 text-[11px] font-semibold bg-gray-300 text-magic-ink/70 transition-colors hover:bg-gray-400"
-                  title="Switch between a % of the subtotal and a fixed JOD amount"
-                >
-                  {discountMode === "amount" ? "JOD" : "%"}
-                </button>
-              </div>
+          </div>
+
+          {/* Discount applied to the subtotal before tax. Toggle the
+              trailing button to switch between a % of the subtotal and a
+              fixed JOD amount; the field below it edits the live mode. */}
+          <div>
+            <label className={FIELD_LABEL}>Discount</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min="0"
+                value={discountMode === "amount" ? discountAmount : discountPercent}
+                onChange={(e) => {
+                  const v = Math.max(0, Number(e.target.value) || 0);
+                  if (discountMode === "amount") setDiscountAmount(v);
+                  else setDiscountPercent(v);
+                }}
+                className={`${SMALL_FIELD} w-20`}
+                title={
+                  discountMode === "amount"
+                    ? "Fixed discount amount (JOD), applied to the subtotal before tax"
+                    : "Discount as a percentage of the subtotal, applied before tax"
+                }
+              />
+              <button
+                onClick={() =>
+                  setDiscountMode(discountMode === "amount" ? "percent" : "amount")
+                }
+                className={`${CHIP_OFF} min-w-[44px]`}
+                title="Switch between a % of the subtotal and a fixed JOD amount"
+              >
+                {discountMode === "amount" ? "JOD" : "%"}
+              </button>
             </div>
-            <label className="flex items-center gap-2 text-xs text-magic-ink/80 pb-1">
+          </div>
+
+          <div>
+            <span className={`${FIELD_LABEL} hidden sm:block`} aria-hidden>
+                &nbsp;
+            </span>
+            <label
+              className={`inline-flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                showPictures
+                  ? "border-magic-charcoal/20 bg-white text-magic-charcoal"
+                  : "border-black/[0.08] bg-white/85 text-magic-graphite hover:bg-white"
+              }`}
+            >
               <input
                 type="checkbox"
                 checked={showPictures}
                 onChange={(e) => setShowPictures(e.target.checked)}
+                className="h-4 w-4 accent-magic-red"
               />
               Pictures
             </label>
-            {/* Brand / logo variant picker. Each variant bundles a logo with
-                its matching cover and about-us sheets so switching one
-                automatically swaps in the paired artwork at print time. */}
-            <div>
-              <label className="block text-[10px] font-semibold uppercase text-magic-ink/60">
-                Brand
-              </label>
-              <Select
-                value={brandVariantId}
-                onChange={(next) => setBrandVariantId(next)}
-                title="Select the logo, cover page and about-us page artwork for this quotation"
-                className="mt-1 rounded-md border border-magic-border px-2 py-1 text-sm min-w-[180px]"
-              >
-                {brandVariants.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {v.label}
-                  </option>
-                ))}
-              </Select>
-            </div>
+          </div>
+
+          {/* Brand / logo variant picker. Each variant bundles a logo with
+              its matching cover and about-us sheets so switching one
+              automatically swaps in the paired artwork at print time. */}
+          <div className="min-w-0">
+            <label className={FIELD_LABEL}>Brand</label>
+            <Select
+              value={brandVariantId}
+              onChange={(next) => setBrandVariantId(next)}
+              title="Select the logo, cover page and about-us page artwork for this quotation"
+              className={`${SMALL_FIELD} w-full min-w-[180px]`}
+            >
+              {brandVariants.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label}
+                </option>
+              ))}
+            </Select>
           </div>
         </div>
-      </div>
+      </section>
       )}
 
       {/* ── Quotation preview & table editor ───────────────────────────────
@@ -2074,21 +2107,26 @@ export default function Designer({
           has a single clear next action (Step 1: pick a client) instead of
           facing an empty preview they can't save anyway. */}
       {showDesignUI && (
-      <div className="rounded-2xl border border-magic-border bg-white p-4">
-        <div className="no-print flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold">Quotation preview</h3>
-          <div className="flex items-center gap-2">
-            {editMode && saveStatus && (
-              <span
-                className={`text-[11px] italic ${
-                  saveStatus.startsWith("Error")
-                    ? "text-red-600"
-                    : "text-magic-ink/60"
-                }`}
-              >
-                {saveStatus}
-              </span>
-            )}
+      <section className={`${SHEET_CARD} p-3 sm:p-6`}>
+        <div className="no-print mb-5 px-2 pt-2 sm:px-0 sm:pt-0">
+          <SheetTitle
+            label="Quotation preview"
+            meta={
+              editMode && saveStatus ? (
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                    saveStatus.startsWith("Error")
+                      ? "bg-magic-red/10 text-magic-red"
+                      : "bg-black/[0.05] text-magic-graphite"
+                  }`}
+                >
+                  {saveStatus}
+                </span>
+              ) : undefined
+            }
+            asideClassName="grid w-full grid-cols-6 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center"
+            aside={
+              <>
             <button
               onClick={() => setQuickPickerOpen((v) => !v)}
               title={
@@ -2096,10 +2134,10 @@ export default function Designer({
                   ? "Hide the quick catalogue picker sidebar"
                   : "Show the quick catalogue picker sidebar"
               }
-              className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`col-span-2 w-full sm:w-auto ${
                 quickPickerOpen
-                  ? "bg-magic-red text-white border-magic-red hover:bg-red-700"
-                  : "border-magic-red text-magic-red hover:bg-magic-red hover:text-white"
+                  ? `${BTN_GHOST} !border-magic-charcoal/15 !bg-black/[0.05]`
+                  : BTN_GHOST
               }`}
             >
               {quickPickerOpen ? "Hide picker" : "Show picker"}
@@ -2112,6 +2150,8 @@ export default function Designer({
             <ActionMenu
               label="Add"
               variant="outline"
+              className="col-span-2 !block sm:!inline-block"
+              triggerClassName={`${BTN_GHOST} w-full sm:w-auto`}
               title="Add items to the quotation"
               items={[
                 {
@@ -2137,7 +2177,7 @@ export default function Designer({
             <button
               onClick={clearAll}
               disabled={items.length === 0 || saving}
-              className="rounded-md border border-magic-border px-3 py-1.5 text-xs hover:bg-magic-soft disabled:opacity-40"
+              className={`${BTN_DANGER} col-span-2 w-full sm:w-auto`}
             >
               Clear
             </button>
@@ -2147,6 +2187,9 @@ export default function Designer({
             <ActionMenu
               label="Export as"
               variant="primary"
+              align="left"
+              className="col-span-3 !block sm:!inline-block"
+              triggerClassName={`${BTN_DARK} w-full sm:w-auto`}
               disabled={items.length === 0}
               title="Export or print the quotation"
               items={[
@@ -2186,6 +2229,8 @@ export default function Designer({
             <ActionMenu
               label={saving ? "Saving…" : "Save as"}
               variant="primary"
+              className="col-span-3 !block sm:!inline-block"
+              triggerClassName={`${BTN_RED} w-full sm:w-auto`}
               disabled={saving}
               items={[
                 {
@@ -2216,10 +2261,29 @@ export default function Designer({
                 },
               ]}
             />
-          </div>
+              </>
+            }
+          />
         </div>
         <div className="flex flex-col lg:flex-row gap-4 items-start">
-          <div className="flex-1 min-w-0">
+          {/* When the space is narrower than an A4 sheet (a phone, or a small
+              window with the picker open) the whole paper is shrunk to fit,
+              like a page preview — nothing is cut off and pinch-zoom still
+              works. The paper itself is unchanged, and print always uses
+              full size (see `.mt-paper-fit` in globals.css). */}
+          <div
+            ref={paperBoxRef}
+            className="w-full flex-1 min-w-0 overflow-x-auto print:overflow-x-visible"
+          >
+            <div
+              className="mt-paper-fit"
+              style={
+                {
+                  zoom: printMode ? 1 : paperZoom,
+                  "--paper-zoom": printMode ? 1 : paperZoom,
+                } as React.CSSProperties
+              }
+            >
             <QuotationPreview
               header={{
                 project_name: projectName,
@@ -2293,6 +2357,7 @@ export default function Designer({
               brandVariants={brandVariants}
               boqMode={boqMode}
             />
+            </div>
           </div>
           {/* Quick catalogue picker — fills the otherwise-empty space to
               the right of the fixed-width printable sheet. Keeps the user
@@ -2306,7 +2371,7 @@ export default function Designer({
             />
           )}
         </div>
-      </div>
+      </section>
       )}
       {excelImportOpen && (
         <ExcelImportModal

@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Bell, MessageSquare, Check, X, CheckCheck } from "@/lib/icons";
 import Spinner from "@/components/Spinner";
+import BrandMark from "@/components/BrandMark";
 import type { NotificationItem } from "@/app/api/notifications/route";
+import TabGlide from "@/components/TabGlide";
 
 /**
  * Dashboard inbox — the "side" panel the V1.3a spec asks for. Shows the
@@ -15,8 +17,8 @@ import type { NotificationItem } from "@/app/api/notifications/route";
 
 const SEVERITY_DOT: Record<NotificationItem["severity"], string> = {
   critical: "bg-magic-red",
-  warning: "bg-amber-500",
-  info: "bg-blue-500",
+  warning: "bg-warm-500",
+  info: "bg-magic-graphite",
 };
 
 export default function MessagesPanel() {
@@ -92,25 +94,31 @@ export default function MessagesPanel() {
   const unreadMessages = messages.filter((i) => !i.read).length;
 
   return (
-    <div className="flex h-full flex-col rounded-2xl border border-magic-border bg-white/80 backdrop-blur-sm shadow-mt-soft">
-      <div className="flex items-center gap-1 border-b border-magic-border/70 p-2">
-        <TabButton
-          active={tab === "alarms"}
-          onClick={() => setTab("alarms")}
-          icon={<Bell className="h-3.5 w-3.5" />}
-          label="Alarms"
-          badge={unreadAlarms}
-        />
-        <TabButton
-          active={tab === "messages"}
-          onClick={() => setTab("messages")}
-          icon={<MessageSquare className="h-3.5 w-3.5" />}
-          label="Messages"
-          badge={unreadMessages}
-        />
+    <div className="flex h-full flex-col rounded-[24px] border border-white/70 bg-white/60 shadow-mt-card backdrop-blur-xl">
+      <div className="flex items-center gap-1 border-b border-black/[0.06] p-2.5">
+        <TabGlide
+          className="inline-flex items-center gap-1"
+          activeClassName="bg-magic-red/10"
+          hoverClassName="bg-magic-mist"
+        >
+          <TabButton
+            active={tab === "alarms"}
+            onClick={() => setTab("alarms")}
+            icon={<Bell className="h-3.5 w-3.5" />}
+            label="Alarms"
+            badge={unreadAlarms}
+          />
+          <TabButton
+            active={tab === "messages"}
+            onClick={() => setTab("messages")}
+            icon={<MessageSquare className="h-3.5 w-3.5" />}
+            label="Messages"
+            badge={unreadMessages}
+          />
+        </TabGlide>
         <button
           onClick={() => void markAllRead()}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-magic-ink/55 hover:bg-magic-soft hover:text-magic-ink transition-colors"
+          className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold text-magic-graphite hover:bg-magic-mist hover:text-magic-charcoal transition-colors"
         >
           <CheckCheck className="h-3.5 w-3.5" />
           Mark all read
@@ -123,11 +131,14 @@ export default function MessagesPanel() {
             <Spinner size={18} label="Loading…" />
           </div>
         ) : list.length === 0 ? (
-          <div className="flex h-32 flex-col items-center justify-center text-center">
-            <p className="text-sm font-medium text-magic-ink/60">
+          <div className="flex h-full min-h-32 flex-col items-center justify-center text-center">
+            <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-magic-mist">
+              <BrandMark className="h-6 text-magic-silver" />
+            </span>
+            <p className="text-sm font-medium text-magic-charcoal/80">
               {tab === "alarms" ? "No active alarms." : "No messages."}
             </p>
-            <p className="mt-0.5 text-xs text-magic-ink/40">You&apos;re all caught up.</p>
+            <p className="mt-0.5 text-xs text-magic-graphite/80">You&apos;re all caught up.</p>
           </div>
         ) : (
           <ul className="space-y-1.5">
@@ -169,7 +180,7 @@ export default function MessagesPanel() {
                         disabled={busyKey === n.id}
                         aria-label="Mark as read"
                         title="Mark as read"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-magic-ink/40 hover:bg-magic-soft hover:text-emerald-600 transition-colors"
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-magic-ink/40 hover:bg-magic-soft hover:text-tone-600 transition-colors"
                       >
                         <Check className="h-3.5 w-3.5" />
                       </button>
@@ -210,10 +221,11 @@ function TabButton({
   return (
     <button
       onClick={onClick}
+      data-glide-active={active}
       className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
         active
           ? "bg-magic-red/10 text-magic-red"
-          : "text-magic-ink/60 hover:bg-magic-soft hover:text-magic-ink"
+          : "text-magic-graphite hover:bg-magic-mist hover:text-magic-charcoal"
       }`}
     >
       {icon}

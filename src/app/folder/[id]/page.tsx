@@ -44,7 +44,7 @@ export default async function FolderPage({
   const folderId = Number(idParam);
   if (!Number.isFinite(folderId) || folderId <= 0) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-5xl mx-auto p-6">
           <p className="text-sm text-magic-ink/70">
@@ -74,7 +74,7 @@ export default async function FolderPage({
   const folder = folderRows[0];
   if (!folder) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-5xl mx-auto p-6">
           <p className="text-sm text-magic-ink/70">Client folder not found.</p>
@@ -94,7 +94,7 @@ export default async function FolderPage({
     !(await userHasLeadAccessToFolder(user.id, folderId))
   ) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-5xl mx-auto p-6">
           <p className="text-sm text-magic-ink/70">
@@ -119,13 +119,13 @@ export default async function FolderPage({
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10">
         <div className="mb-4 flex items-center justify-between gap-4 flex-wrap">
           <div>
             <BackButton fallbackHref="/crm" fallbackLabel="Back" />
-            <h1 className="mt-1 text-2xl font-bold text-magic-ink">
+            <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               {folder.name}
             </h1>
             <div className="mt-1 text-xs text-magic-ink/60 flex flex-wrap gap-x-4 gap-y-1">

@@ -31,10 +31,10 @@ export default async function ReceivedQuotationsPage() {
   );
   if (!isAdmin && !isSales) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="mx-auto max-w-2xl px-6 py-10 text-center">
-          <h1 className="mb-2 text-xl font-bold text-magic-ink">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Received quotations
           </h1>
           <p className="text-sm text-magic-ink/60">
@@ -46,7 +46,7 @@ export default async function ReceivedQuotationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/30">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6">
         <header className="mb-5">
@@ -60,7 +60,7 @@ export default async function ReceivedQuotationsPage() {
             </Link>{" "}
             <span>→</span> Received quotations
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Received quotations
           </h1>
           <p className="mt-1 text-sm text-magic-ink/60">

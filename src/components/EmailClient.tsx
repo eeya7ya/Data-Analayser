@@ -89,7 +89,7 @@ export default function EmailClient() {
 
   if (notConfigured) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-10 text-center">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-10 text-center">
         <p className="text-sm text-magic-ink/70">
           No mailbox is assigned to your account yet. Ask an admin to set one up
           in <b>Admin → Email</b>.
@@ -124,7 +124,7 @@ export default function EmailClient() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,22rem)_1fr]">
         {/* Inbox list */}
-        <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
           <div className="border-b border-magic-border px-4 py-2 text-xs font-semibold uppercase tracking-wide text-magic-ink/60">
             Inbox
           </div>
@@ -175,7 +175,7 @@ export default function EmailClient() {
         </div>
 
         {/* Reader */}
-        <div className="rounded-2xl border border-magic-border bg-white overflow-hidden">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl overflow-hidden">
           {loadingMsg ? (
             <div className="p-10 text-center text-sm text-magic-ink/40 animate-pulse">
               Loading message…
@@ -329,7 +329,7 @@ function Composer({
         )}
         <div className="flex items-center justify-end gap-2">
           {done && (
-            <span className="text-sm font-semibold text-emerald-700">Sent ✓</span>
+            <span className="text-sm font-semibold text-tone-700">Sent ✓</span>
           )}
           <button
             onClick={onClose}

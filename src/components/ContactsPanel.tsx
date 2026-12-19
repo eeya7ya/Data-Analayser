@@ -166,7 +166,7 @@ export default function ContactsPanel({
           {visible.map((c) => (
             <li
               key={c.id}
-              className="rounded-xl border border-magic-border bg-white p-3"
+              className="rounded-2xl border border-black/[0.06] bg-white/90 p-3"
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">

@@ -149,7 +149,7 @@ export default function LeadLifecycleMap({ lead }: { lead: LifecycleLead }) {
     .at(-1);
 
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
       <div className="mb-4 flex items-baseline justify-between">
         <h3 className="text-sm font-bold uppercase tracking-wide text-magic-ink/70">
           Lifecycle
@@ -185,9 +185,9 @@ export default function LeadLifecycleMap({ lead }: { lead: LifecycleLead }) {
           const dot = muted
             ? "bg-magic-ink/20"
             : done
-              ? "bg-emerald-500"
+              ? "bg-tone-500"
               : isCurrent
-                ? "bg-amber-500"
+                ? "bg-warm-500"
                 : "bg-magic-ink/25";
 
           return (
@@ -203,7 +203,7 @@ export default function LeadLifecycleMap({ lead }: { lead: LifecycleLead }) {
                       : done
                         ? "text-magic-ink/75"
                         : isCurrent
-                          ? "text-amber-700"
+                          ? "text-warm-700"
                           : "text-magic-ink/40"
                   }`}
                 >
@@ -220,7 +220,7 @@ export default function LeadLifecycleMap({ lead }: { lead: LifecycleLead }) {
                   </span>
                 )}
                 {isCurrent && (
-                  <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700">
+                  <span className="inline-flex items-center rounded-full border border-warm-300 bg-warm-50 px-1.5 py-0.5 text-[10px] font-semibold text-warm-700">
                     {gap ? `waiting ${gap}` : "waiting"}
                   </span>
                 )}

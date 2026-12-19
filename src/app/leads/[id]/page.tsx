@@ -20,7 +20,7 @@ export default async function LeadDetailPage({
   const leadId = Number(id);
   if (!Number.isFinite(leadId) || leadId <= 0) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="mx-auto max-w-2xl px-6 py-10 text-center text-sm text-magic-ink/60">
           Invalid lead id.
@@ -30,7 +30,7 @@ export default async function LeadDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/30">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6">
         <header className="mb-5">

@@ -8,6 +8,7 @@ import { ManufacturerCard } from "@/components/pricing/ManufacturerCard";
 import { PricingBackupToolbar } from "@/components/pricing/ManufacturerBackup";
 import { cn } from "@/lib/pricing/utils";
 import { useAuth } from "@/lib/pricing/authContext";
+import TabGlide from "@/components/TabGlide";
 
 interface ManufacturerWithCount {
   id: number;
@@ -162,7 +163,7 @@ export default function DashboardPage() {
       {/* Page header */}
       <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-600">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-tone-600">
             <BarChart3 className="h-3.5 w-3.5" />
             Manufacturers
           </div>
@@ -180,7 +181,7 @@ export default function DashboardPage() {
         <div className="flex flex-shrink-0 items-center gap-2">
           <Link
             href="/pricing/deep-search"
-            className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition-all hover:border-cyan-300 hover:text-cyan-700"
+            className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-600 transition-all hover:border-tone-300 hover:text-tone-700"
           >
             <ScanSearch className="h-4 w-4" />
             Deep Search
@@ -198,7 +199,7 @@ export default function DashboardPage() {
                     if (e.key === "Enter") handleCreate();
                     if (e.key === "Escape") handleCancel();
                   }}
-                  className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20 min-w-[200px]"
+                  className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:border-tone-400 focus:outline-none focus:ring-2 focus:ring-tone-400/20 min-w-[200px]"
                 />
               </div>
 
@@ -225,7 +226,7 @@ export default function DashboardPage() {
                         if (e.key === "Enter") handleCreate();
                         if (e.key === "Escape") handleCancel();
                       }}
-                      className="w-28 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+                      className="w-28 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:border-tone-400 focus:outline-none focus:ring-2 focus:ring-tone-400/20"
                     />
                   </div>
                 ))}
@@ -240,7 +241,7 @@ export default function DashboardPage() {
                   type="button"
                   onClick={handleCreate}
                   disabled={!newName.trim() || saving}
-                  className="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-cyan-400 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+                  className="rounded-xl bg-tone-500 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-tone-400 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
                 >
                   {saving ? "Adding…" : "Add"}
                 </button>
@@ -265,8 +266,8 @@ export default function DashboardPage() {
               onClick={() => setCreating(true)}
               className={cn(
                 "flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold",
-                "bg-cyan-500 text-white transition-all hover:bg-cyan-400",
-                "shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+                "bg-tone-500 text-white transition-all hover:bg-tone-400",
+                "shadow-sm focus:outline-none focus:ring-2 focus:ring-tone-400/40"
               )}
             >
               <Plus className="h-4 w-4" />
@@ -278,14 +279,15 @@ export default function DashboardPage() {
 
       {/* User tabs (admin only) */}
       {isAdmin && userTabs.length > 0 && (
-        <div className="mb-6 flex flex-wrap gap-2">
+        <TabGlide className="mb-6 inline-flex flex-wrap gap-1 rounded-[20px] border border-black/[0.06] bg-white/90 p-1 shadow-mt-card">
           <button
+            data-glide-active={activeTab === "all"}
             onClick={() => setActiveTab("all")}
             className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+              "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
               activeTab === "all"
-                ? "bg-cyan-500 text-white shadow-sm"
-                : "border border-gray-200 bg-white text-gray-600 hover:border-cyan-300 hover:text-cyan-700"
+                ? "bg-magic-charcoal text-white shadow-sm"
+                : "text-magic-graphite hover:bg-black/[0.05] hover:text-magic-charcoal"
             )}
           >
             All
@@ -293,18 +295,19 @@ export default function DashboardPage() {
           {userTabs.map((tab) => (
             <button
               key={tab.id}
+              data-glide-active={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors",
                 activeTab === tab.id
-                  ? "bg-cyan-500 text-white shadow-sm"
-                  : "border border-gray-200 bg-white text-gray-600 hover:border-cyan-300 hover:text-cyan-700"
-            )}
+                  ? "bg-magic-charcoal text-white shadow-sm"
+                  : "text-magic-graphite hover:bg-black/[0.05] hover:text-magic-charcoal"
+              )}
             >
               {tab.label}
             </button>
           ))}
-        </div>
+        </TabGlide>
       )}
 
       {/* Load error banner */}
@@ -332,7 +335,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="flex items-center gap-2 rounded-xl bg-cyan-500 px-6 py-3 text-sm font-semibold text-white hover:bg-cyan-400 transition-all shadow-sm"
+            className="flex items-center gap-2 rounded-xl bg-tone-500 px-6 py-3 text-sm font-semibold text-white hover:bg-tone-400 transition-all shadow-sm"
           >
             <Plus className="h-4 w-4" />
             Add Manufacturer

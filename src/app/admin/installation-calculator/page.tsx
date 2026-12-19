@@ -22,7 +22,7 @@ export default async function InstallationCalculatorAdminPage() {
   if (!user) redirect("/login");
   if (!canReadAll(user)) redirect("/crm");
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 lg:px-10">
         <div className="mb-4 text-xs text-magic-ink/50">
@@ -35,7 +35,7 @@ export default async function InstallationCalculatorAdminPage() {
           </Link>{" "}
           <span>→</span> <span>Installation Calculator</span>
         </div>
-        <h1 className="text-2xl font-bold text-magic-ink mb-2">
+        <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
           Installation Calculator
         </h1>
         <p className="text-sm text-magic-ink/70 mb-6">

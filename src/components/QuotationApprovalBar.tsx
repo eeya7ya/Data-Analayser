@@ -426,7 +426,7 @@ export default function QuotationApprovalBar({
   }
 
   return (
-    <div className="no-print rounded-xl border border-magic-border bg-white px-4 py-3 mb-3">
+    <div className="no-print rounded-2xl border border-black/[0.06] bg-white/90 px-4 py-3 mb-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-semibold text-magic-ink/70">Approval:</span>
@@ -494,7 +494,7 @@ export default function QuotationApprovalBar({
             <button
               onClick={() => void reject()}
               disabled={busy}
-              className="px-3 py-1 text-xs font-semibold rounded border border-magic-border text-magic-ink/70 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-300 disabled:opacity-50 transition-colors"
+              className="px-3 py-1 text-xs font-semibold rounded border border-magic-border text-magic-ink/70 hover:bg-warm-50 hover:text-warm-800 hover:border-warm-300 disabled:opacity-50 transition-colors"
             >
               Reject
             </button>
@@ -566,7 +566,7 @@ export default function QuotationApprovalBar({
                     onClick={() => void markOutcome("accepted")}
                     disabled={outcomeBusy}
                     title="The client accepted — mark this deal Won"
-                    className="px-3 py-1 text-xs font-semibold rounded bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+                    className="px-3 py-1 text-xs font-semibold rounded bg-tone-600 text-white hover:bg-tone-700 disabled:opacity-50 transition-colors"
                   >
                     Mark as Win ✓
                   </button>
@@ -574,7 +574,7 @@ export default function QuotationApprovalBar({
                     onClick={() => void rejectOutcome()}
                     disabled={outcomeBusy}
                     title="The client passed — record why and mark the deal Lost"
-                    className="px-3 py-1 text-xs font-semibold rounded border border-amber-300 text-amber-700 hover:bg-amber-50 disabled:opacity-50 transition-colors"
+                    className="px-3 py-1 text-xs font-semibold rounded border border-warm-300 text-warm-700 hover:bg-warm-50 disabled:opacity-50 transition-colors"
                   >
                     Mark as Lost
                   </button>
@@ -604,7 +604,7 @@ export default function QuotationApprovalBar({
                     onClick={() => setDeliveryOpen((v) => !v)}
                     disabled={outcomeBusy}
                     title="Raise a delivery request — the delivery team runs the goods to the client"
-                    className="px-3 py-1 text-xs font-semibold rounded border border-sky-300 text-sky-700 hover:bg-sky-50 disabled:opacity-50 transition-colors"
+                    className="px-3 py-1 text-xs font-semibold rounded border border-tone-300 text-tone-700 hover:bg-tone-50 disabled:opacity-50 transition-colors"
                   >
                     Send to Delivery
                   </button>
@@ -620,7 +620,7 @@ export default function QuotationApprovalBar({
                     onClick={() => void completeDeal()}
                     disabled={outcomeBusy}
                     title="Everything is delivered and done — close the deal as Completed"
-                    className="px-3 py-1 text-xs font-semibold rounded border border-emerald-300 text-emerald-700 hover:bg-emerald-50 disabled:opacity-50 transition-colors"
+                    className="px-3 py-1 text-xs font-semibold rounded border border-tone-300 text-tone-700 hover:bg-tone-50 disabled:opacity-50 transition-colors"
                   >
                     Mark as Completed
                   </button>
@@ -641,7 +641,7 @@ export default function QuotationApprovalBar({
                   onClick={() => void completeDeal()}
                   disabled={outcomeBusy}
                   title="Execution finished — close the deal as Completed"
-                  className="px-3 py-1 text-xs font-semibold rounded border border-emerald-300 text-emerald-700 hover:bg-emerald-50 disabled:opacity-50 transition-colors"
+                  className="px-3 py-1 text-xs font-semibold rounded border border-tone-300 text-tone-700 hover:bg-tone-50 disabled:opacity-50 transition-colors"
                 >
                   Mark as Completed
                 </button>
@@ -705,7 +705,7 @@ export default function QuotationApprovalBar({
               <button
                 onClick={() => void sendToDelivery()}
                 disabled={outcomeBusy}
-                className="rounded-md bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+                className="rounded-md bg-tone-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-tone-700 disabled:opacity-50"
               >
                 Raise delivery request
               </button>
@@ -721,7 +721,7 @@ export default function QuotationApprovalBar({
         </div>
       )}
       {converted && (
-        <p className="mt-2 rounded border border-emerald-200 bg-emerald-50 px-2 py-1 text-xs text-emerald-800">
+        <p className="mt-2 rounded border border-tone-200 bg-tone-50 px-2 py-1 text-xs text-tone-800">
           Sent to projects — a project manager will assign a technician/engineer.
         </p>
       )}
@@ -752,9 +752,9 @@ function Pill({
   children: React.ReactNode;
 }) {
   const tones: Record<typeof tone, string> = {
-    ok: "border-emerald-300 bg-emerald-50 text-emerald-800",
+    ok: "border-tone-300 bg-tone-50 text-tone-800",
     muted: "border-magic-border bg-magic-soft/40 text-magic-ink/60",
-    warn: "border-amber-300 bg-amber-50 text-amber-800",
+    warn: "border-warm-300 bg-warm-50 text-warm-800",
     strong: "border-magic-red bg-magic-red/10 text-magic-red",
   };
   return (
@@ -839,14 +839,14 @@ function PoUploadInline({ projectId }: { projectId: number }) {
   );
 
   return (
-    <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/60 px-3 py-2">
+    <div className="mt-3 rounded-lg border border-tone-200 bg-tone-50/60 px-3 py-2">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-emerald-800">
+        <span className="text-xs font-semibold text-tone-800">
           {done
             ? "Client PO uploaded ✓"
             : "Won — upload the client's signed PO:"}
         </span>
-        <label className="rounded-md bg-emerald-600 text-white px-3 py-1 text-xs font-semibold cursor-pointer hover:bg-emerald-700">
+        <label className="rounded-md bg-tone-600 text-white px-3 py-1 text-xs font-semibold cursor-pointer hover:bg-tone-700">
           {busy ? "Uploading…" : done ? "Replace PO" : "Upload signed PO"}
           <input
             type="file"
@@ -859,7 +859,7 @@ function PoUploadInline({ projectId }: { projectId: number }) {
             }}
           />
         </label>
-        <span className="text-[11px] text-emerald-700/80">
+        <span className="text-[11px] text-tone-700/80">
           Lands in the Purchase Orders tab · PDF / spreadsheet up to 25 MB
         </span>
       </div>

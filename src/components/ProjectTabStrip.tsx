@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import TabGlide from "@/components/TabGlide";
 
 /**
  * Tab strip for the project drill-down. Lives in a Client Component
@@ -19,7 +20,8 @@ export default function ProjectTabStrip({ base }: { base: string }) {
 
   return (
     <div className="border-b border-magic-border">
-      <nav className="flex items-center gap-1">
+      <nav>
+        <TabGlide variant="underline" className="flex items-center gap-1">
         {tabs.map((t) => {
           const active =
             path === t.href ||
@@ -30,6 +32,8 @@ export default function ProjectTabStrip({ base }: { base: string }) {
             <Link
               key={t.href}
               href={t.href}
+              data-glide-active={active}
+              aria-current={active ? "page" : undefined}
               className={`-mb-px px-4 py-2 text-sm font-semibold border-b-2 transition-colors ${
                 active
                   ? "border-magic-red text-magic-red"
@@ -40,6 +44,7 @@ export default function ProjectTabStrip({ base }: { base: string }) {
             </Link>
           );
         })}
+        </TabGlide>
       </nav>
     </div>
   );

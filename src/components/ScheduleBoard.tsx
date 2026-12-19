@@ -46,9 +46,9 @@ interface ScheduleData {
 }
 
 const ROLE_TONE: Record<string, string> = {
-  technical: "border-l-sky-400",
-  engineer: "border-l-violet-400",
-  manager: "border-l-amber-400",
+  technical: "border-l-tone-400",
+  engineer: "border-l-tone-400",
+  manager: "border-l-warm-400",
 };
 
 export default function ScheduleBoard() {
@@ -228,7 +228,7 @@ export default function ScheduleBoard() {
       </div>
 
       {/* Tech × day grid */}
-      <div className="overflow-x-auto rounded-2xl border border-magic-border bg-white">
+      <div className="overflow-x-auto rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
         <div className="min-w-[900px]">
           {/* Header */}
           <div className="grid grid-cols-[180px_repeat(7,1fr)] border-b border-magic-border bg-magic-soft/40 text-xs font-semibold text-magic-ink/60">
@@ -274,10 +274,10 @@ export default function ScheduleBoard() {
                       onDrop={() => onDrop(t.id, d)}
                       className={`min-h-[64px] border-l border-magic-border/40 p-1 ${
                         d === todayIso ? "bg-magic-red/[0.03]" : ""
-                      } ${overbooked ? "ring-1 ring-inset ring-amber-300" : ""}`}
+                      } ${overbooked ? "ring-1 ring-inset ring-warm-300" : ""}`}
                     >
                       {overbooked && (
-                        <div className="mb-1 flex items-center gap-0.5 text-[10px] font-bold text-amber-600">
+                        <div className="mb-1 flex items-center gap-0.5 text-[10px] font-bold text-warm-600">
                           <AlertTriangle className="h-3 w-3" />
                           {cell.length} jobs
                         </div>

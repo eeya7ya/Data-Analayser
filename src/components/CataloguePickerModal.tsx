@@ -333,7 +333,7 @@ export default function CataloguePickerModal({
                 {products.map((p) => (
                   <div
                     key={p.id}
-                    className="flex flex-col rounded-xl border border-magic-border bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
+                    className="flex flex-col rounded-2xl border border-black/[0.06] bg-white/90 p-3 shadow-sm transition-shadow hover:shadow-md"
                   >
                     <div className="flex gap-3">
                       {p.picture_url ? (
@@ -372,7 +372,7 @@ export default function CataloguePickerModal({
                       onClick={() => handleAdd(p)}
                       className={`mt-2 w-full rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         justAdded === p.id
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-tone-600 text-white"
                           : "bg-magic-red text-white hover:bg-red-700"
                       }`}
                     >

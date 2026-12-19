@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Camera } from "@/lib/icons";
 import Select from "@/components/Select";
+import TabGlide from "@/components/TabGlide";
 
 /**
  * StockManagement — the V1.5A stock module surface (Storage workspace).
@@ -73,14 +74,14 @@ export default function StockManagement({
 
   return (
     <div>
-      <div className="mb-4 flex items-center gap-2 border-b border-magic-border">
+      <TabGlide variant="underline" className="mb-4 flex items-center gap-2 border-b border-magic-border">
         <TabButton active={tab === "stock"} onClick={() => setTab("stock")}>
           Stock
         </TabButton>
         <TabButton active={tab === "locations"} onClick={() => setTab("locations")}>
           Locations
         </TabButton>
-      </div>
+      </TabGlide>
 
       {tab === "stock" && (
         <StockView
@@ -186,7 +187,7 @@ function LocationsView({
           No locations yet.{canManage ? " Add your first one above." : ""}
         </p>
       ) : (
-        <ul className="rounded-xl border border-magic-border bg-white">
+        <ul className="rounded-2xl border border-black/[0.06] bg-white/90">
           {nodes.map((n) => (
             <li
               key={n.id}
@@ -203,7 +204,7 @@ function LocationsView({
                   {n.name}
                 </span>
                 {n.deleted_at && (
-                  <span className="ml-2 text-xs text-amber-700">archived</span>
+                  <span className="ml-2 text-xs text-warm-700">archived</span>
                 )}
                 <div className="truncate text-xs text-magic-ink/45">{n.path}</div>
               </div>
@@ -391,7 +392,7 @@ function ItemRow({
   }
 
   return (
-    <li className="rounded-xl border border-magic-border bg-white">
+    <li className="rounded-2xl border border-black/[0.06] bg-white/90">
       <div className="flex items-center justify-between gap-3 px-3 py-2">
         <button
           onClick={() => setOpen((v) => !v)}
@@ -407,7 +408,7 @@ function ItemRow({
         </button>
         <div className="flex shrink-0 items-center gap-3">
           {low && (
-            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
+            <span className="rounded-full bg-warm-100 px-2 py-0.5 text-xs font-semibold text-warm-800">
               Low
             </span>
           )}
@@ -518,7 +519,7 @@ function ItemHistory({
               e.type === "OUT"
                 ? "text-red-600"
                 : e.type === "IN"
-                  ? "text-emerald-600"
+                  ? "text-tone-600"
                   : "text-magic-ink"
             }`}
           >
@@ -795,7 +796,7 @@ function MovementModal({
                   <span className="truncate">
                     {picked.label}
                     {pickedViaScan && (
-                      <span className="ml-1.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                      <span className="ml-1.5 rounded bg-tone-100 px-1.5 py-0.5 text-[10px] font-bold text-tone-700">
                         SCANNED
                       </span>
                     )}
@@ -814,7 +815,7 @@ function MovementModal({
                 {canManage && unmatchedCode && (
                   <button
                     onClick={() => void linkBarcode()}
-                    className="w-full rounded border border-emerald-300 bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+                    className="w-full rounded border border-tone-300 bg-tone-50 px-2 py-1 text-xs font-semibold text-tone-700 hover:bg-tone-100"
                   >
                     Link scanned code “{unmatchedCode}” to this item
                   </button>
@@ -1040,6 +1041,7 @@ function TabButton({
   return (
     <button
       onClick={onClick}
+      data-glide-active={active}
       className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold transition-colors ${
         active
           ? "border-magic-red text-magic-red"

@@ -4,6 +4,7 @@ import { canReadAll, getSessionUser } from "@/lib/auth";
 import { sql, ensureSchema } from "@/lib/db";
 import { getUserModuleRoles } from "@/lib/modules";
 import TopBar from "@/components/TopBar";
+import PageHeader from "@/components/PageHeader";
 import UserScopePicker from "@/components/UserScopePicker";
 import CrmModuleHub, {
   type CrmHubFlags,
@@ -106,19 +107,18 @@ export default async function CrmLandingPage({
   };
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
-      <main className="mx-auto max-w-screen-2xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
-        <div>
-          <Link href="/" className="text-xs text-magic-ink/50 hover:text-magic-red">
-            ← Dashboard
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">CRM</h1>
-          <p className="mt-0.5 text-sm text-magic-ink/60">
-            Your workspace. The tools you see reflect your role; clients live
-            inside the Sales, Presales and Projects tools.
-          </p>
-        </div>
+      <main className="mx-auto max-w-[1400px] space-y-5 px-4 pb-14 pt-7 sm:px-6 lg:px-10">
+        <PageHeader
+          eyebrow={
+            <Link href="/" className="transition-colors hover:text-magic-red">
+              Dashboard
+            </Link>
+          }
+          title="CRM"
+          subtitle="Your workspace. The tools reflect your role; clients live inside Sales, Presales and Projects."
+        />
 
         {isAdmin && <UserScopePicker />}
 

@@ -14,6 +14,7 @@ import {
 } from "@/lib/icons";
 import { cn } from "@/lib/pricing/utils";
 import PageLoader from "@/components/PageLoader";
+import TabGlide from "@/components/TabGlide";
 
 interface DeletedManufacturer {
   id: number;
@@ -130,12 +131,16 @@ export default function TrashPage() {
       </div>
 
       {/* Tabs */}
-      <div className="mb-6 flex gap-1 rounded-xl border border-gray-200 bg-gray-50 p-1 w-fit">
+      <TabGlide
+        className="mb-6 flex gap-1 rounded-xl border border-gray-200 bg-gray-50 p-1 w-fit"
+        activeClassName="bg-white shadow-sm"
+      >
         {(["manufacturers", "projects"] as const).map((t) => {
           const count = data[t].length;
           return (
             <button
               key={t}
+              data-glide-active={tab === t}
               onClick={() => setTab(t)}
               className={cn(
                 "flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors capitalize",
@@ -158,7 +163,7 @@ export default function TrashPage() {
             </button>
           );
         })}
-      </div>
+      </TabGlide>
 
       {loading ? (
         <PageLoader label="Loading trash…" />
@@ -238,7 +243,7 @@ function TrashItem({
           <p className="font-semibold text-gray-800 truncate">{title}</p>
           <p className="text-xs text-gray-500">{subtitle}</p>
           {warning && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-amber-600">
+            <p className="mt-1 flex items-center gap-1 text-xs text-warm-600">
               <AlertTriangle className="h-3 w-3 flex-shrink-0" />
               {warning}
             </p>
@@ -249,7 +254,7 @@ function TrashItem({
         <button
           onClick={onRestore}
           disabled={busy}
-          className="flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-xl border border-tone-200 bg-tone-50 px-4 py-2 text-sm font-semibold text-tone-700 transition-colors hover:bg-tone-100 disabled:opacity-50"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Restore

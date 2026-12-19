@@ -24,10 +24,10 @@ export default async function ProjectSchedulePage() {
 
   if (!isManager) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="mx-auto max-w-3xl px-6 py-10 text-center">
-          <h1 className="mb-2 text-xl font-bold text-magic-ink">Schedule</h1>
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Schedule</h1>
           <p className="text-sm text-magic-ink/60">
             The day scheduler is for project managers. You need{" "}
             <code className="rounded bg-magic-soft px-1 text-xs">
@@ -47,11 +47,11 @@ export default async function ProjectSchedulePage() {
   }
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
         <header className="mb-4">
-          <h1 className="text-2xl font-bold text-magic-ink">Day schedule</h1>
+          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Day schedule</h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">
             Arrange who works which project on which day. Drag to reschedule or
             reassign; double-bookings are flagged.

@@ -226,7 +226,7 @@ export function EditFolderDialog({
             </Select>
           )}
           {reassigning && (
-            <p className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+            <p className="text-[11px] text-warm-700 bg-warm-50 border border-warm-200 rounded px-2 py-1">
               {kind === "individual"
                 ? "Switching to Individual will detach this client from any company."
                 : "Switching to Company will move this client (and their projects) under the chosen company."}

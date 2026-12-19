@@ -140,7 +140,7 @@ export default function QuickCatalogPicker({
   if (collapsed) {
     return (
       <aside
-        className={`no-print flex flex-col items-center gap-3 rounded-2xl border border-magic-border bg-white p-3 ${className ?? ""}`}
+        className={`no-print flex flex-col items-center gap-3 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-3 ${className ?? ""}`}
       >
         <button
           onClick={() => setCollapsed(false)}
@@ -155,7 +155,7 @@ export default function QuickCatalogPicker({
 
   return (
     <aside
-      className={`no-print flex flex-col gap-3 rounded-2xl border border-magic-border bg-white p-4 ${className ?? ""}`}
+      className={`no-print flex flex-col gap-3 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 ${className ?? ""}`}
     >
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-semibold text-magic-ink">Quick catalogue</h4>

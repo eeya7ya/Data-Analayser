@@ -195,12 +195,12 @@ export default function ProjectBoqsList({
                         {f.filename}
                       </a>
                       {f.shared_to_projects && (
-                        <span className="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                        <span className="inline-flex items-center rounded-full border border-tone-300 bg-tone-50 px-1.5 py-0.5 text-[10px] font-semibold text-tone-700">
                           Shared to projects
                         </span>
                       )}
                       {f.shared_with_counterpart && (
-                        <span className="inline-flex items-center rounded-full border border-sky-300 bg-sky-50 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700">
+                        <span className="inline-flex items-center rounded-full border border-tone-300 bg-tone-50 px-1.5 py-0.5 text-[10px] font-semibold text-tone-700">
                           Shared with counterpart
                         </span>
                       )}
@@ -223,7 +223,7 @@ export default function ProjectBoqsList({
                         }
                         className={`rounded-md border px-2 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
                           f.shared_with_counterpart
-                            ? "border-sky-300 text-sky-700 hover:bg-sky-50"
+                            ? "border-tone-300 text-tone-700 hover:bg-tone-50"
                             : "border-magic-border text-magic-ink/70 hover:bg-magic-soft"
                         }`}
                       >
@@ -244,7 +244,7 @@ export default function ProjectBoqsList({
                         }
                         className={`rounded-md border px-2 py-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
                           f.shared_to_projects
-                            ? "border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                            ? "border-tone-300 text-tone-700 hover:bg-tone-50"
                             : "border-magic-border text-magic-ink/70 hover:bg-magic-soft"
                         }`}
                       >

@@ -355,7 +355,7 @@ export default function AIDesigner({
               Add {result.items.length} items to quotation draft
             </button>
             {addedCount > 0 && (
-              <p className="mt-2 text-[11px] text-green-700 italic">
+              <p className="mt-2 text-[11px] text-tone-700 italic">
                 {addedCount} item(s) added to draft. Open the{" "}
                 <Link href="/designer" className="underline text-magic-red">
                   Designer
@@ -388,7 +388,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-4">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4">
       <h3 className="text-sm font-semibold mb-3">{title}</h3>
       {children}
     </div>

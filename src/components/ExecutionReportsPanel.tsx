@@ -30,9 +30,9 @@ interface ChecklistItem {
 }
 
 const KIND_STYLE: Record<string, string> = {
-  update: "border-indigo-300 bg-indigo-50 text-indigo-700",
-  blocker: "border-amber-300 bg-amber-50 text-amber-800",
-  done: "border-emerald-300 bg-emerald-50 text-emerald-700",
+  update: "border-tone-300 bg-tone-50 text-tone-700",
+  blocker: "border-warm-300 bg-warm-50 text-warm-800",
+  done: "border-tone-300 bg-tone-50 text-tone-700",
 };
 const KIND_LABEL: Record<string, string> = {
   update: "Progress",
@@ -120,7 +120,7 @@ export default function ExecutionReportsPanel({
   }
 
   return (
-    <section className="rounded-2xl border border-magic-border bg-white p-5">
+    <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
       <h2 className="text-lg font-semibold text-magic-ink mb-1">
         Execution report
       </h2>
@@ -148,7 +148,7 @@ export default function ExecutionReportsPanel({
               </div>
               <div className="mb-2.5 h-2 overflow-hidden rounded-full bg-magic-soft">
                 <div
-                  className={`h-full rounded-full ${pct >= 100 ? "bg-emerald-500" : "bg-violet-500"}`}
+                  className={`h-full rounded-full ${pct >= 100 ? "bg-tone-500" : "bg-tone-500"}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -158,7 +158,7 @@ export default function ExecutionReportsPanel({
                     <span
                       className={`inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold ${
                         t.done
-                          ? "bg-emerald-500 text-white"
+                          ? "bg-tone-500 text-white"
                           : "border border-magic-border text-transparent"
                       }`}
                     >

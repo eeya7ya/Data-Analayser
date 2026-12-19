@@ -177,7 +177,7 @@ export default function DesignerShell({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8">
         <PageLoader label={`Loading quotation #${quotationId}…`} />
       </div>
     );

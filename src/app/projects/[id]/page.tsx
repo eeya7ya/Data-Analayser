@@ -80,10 +80,10 @@ export default async function ProjectDetailPage({
   }
   if (!canView) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto px-6 py-10 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             You don&apos;t have access to this project
           </h1>
           <p className="text-sm text-magic-ink/60">
@@ -113,7 +113,7 @@ export default async function ProjectDetailPage({
   `) as QuotationLite[];
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-5xl mx-auto px-6 py-6 lg:px-10 space-y-5">
         <div>
@@ -124,7 +124,7 @@ export default async function ProjectDetailPage({
             ← All projects
           </Link>
           <div className="flex items-start justify-between gap-3 mt-1">
-            <h1 className="text-2xl font-bold text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               {project.name}
             </h1>
           </div>
@@ -175,7 +175,7 @@ export default async function ProjectDetailPage({
         <ExecutionReportsPanel projectId={id} />
 
         {(isAdmin || isOwner) && (
-        <section className="rounded-2xl border border-magic-border bg-white p-5">
+        <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
           <h2 className="text-lg font-semibold text-magic-ink mb-3">
             Quotations under this project
           </h2>
@@ -204,12 +204,12 @@ export default async function ProjectDetailPage({
                   <div className="flex items-center gap-1.5 text-xs">
                     <span className="text-magic-ink/50">{qq.status}</span>
                     {qq.approved_at && (
-                      <span className="inline-flex rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+                      <span className="inline-flex rounded-full border border-tone-300 bg-tone-50 px-2 py-0.5 font-medium text-tone-700">
                         approved
                       </span>
                     )}
                     {qq.rejected_at && (
-                      <span className="inline-flex rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 font-medium text-amber-700">
+                      <span className="inline-flex rounded-full border border-warm-300 bg-warm-50 px-2 py-0.5 font-medium text-warm-700">
                         rejected
                       </span>
                     )}

@@ -120,7 +120,7 @@ export default function ProjectTasksPanel({ projectId }: { projectId: number }) 
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return (
-    <section className="rounded-2xl border border-magic-border bg-white p-5">
+    <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold text-magic-ink">
           <ListChecks className="h-5 w-5 text-magic-red" />
@@ -137,7 +137,7 @@ export default function ProjectTasksPanel({ projectId }: { projectId: number }) 
         <div className="mb-4 h-2 overflow-hidden rounded-full bg-magic-soft">
           <div
             className={`h-full rounded-full transition-all ${
-              pct >= 100 ? "bg-emerald-500" : "bg-violet-500"
+              pct >= 100 ? "bg-tone-500" : "bg-tone-500"
             }`}
             style={{ width: `${pct}%` }}
           />

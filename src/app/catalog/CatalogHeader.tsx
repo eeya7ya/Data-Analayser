@@ -27,7 +27,7 @@ export default function CatalogHeader({
             <Boxes className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               Catalogue Modifier
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-magic-ink/60">

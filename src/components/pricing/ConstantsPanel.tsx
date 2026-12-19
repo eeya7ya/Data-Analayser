@@ -6,31 +6,31 @@ import { cn } from "@/lib/pricing/utils";
 import { RefreshCw } from "@/lib/icons";
 import Spinner from "@/components/Spinner";
 import Select from "@/components/Select";
+import { SheetCard, BTN_GHOST, FIELD_LABEL } from "@/components/pricing/sheetUi";
 
 export interface Currency {
   code: string;
   name: string;
-  flag: string;
   defaultRate: number;
 }
 
 export const CURRENCIES: Currency[] = [
-  { code: "USD", name: "US Dollar",           flag: "🇺🇸", defaultRate: 1.0    },
-  { code: "JOD", name: "Jordanian Dinar",    flag: "🇯🇴", defaultRate: 0.71   },
-  { code: "SAR", name: "Saudi Riyal",         flag: "🇸🇦", defaultRate: 3.75   },
-  { code: "AED", name: "UAE Dirham",          flag: "🇦🇪", defaultRate: 3.67   },
-  { code: "KWD", name: "Kuwaiti Dinar",       flag: "🇰🇼", defaultRate: 0.307  },
-  { code: "BHD", name: "Bahraini Dinar",      flag: "🇧🇭", defaultRate: 0.377  },
-  { code: "QAR", name: "Qatari Riyal",        flag: "🇶🇦", defaultRate: 3.64   },
-  { code: "EGP", name: "Egyptian Pound",      flag: "🇪🆬", defaultRate: 48.8   },
-  { code: "EUR", name: "Euro",                flag: "🇪🇺", defaultRate: 0.92   },
-  { code: "GBP", name: "British Pound",       flag: "🇬🇧", defaultRate: 0.79   },
-  { code: "TRY", name: "Turkish Lira",        flag: "🇹🇷", defaultRate: 34.0   },
-  { code: "CNY", name: "Chinese Yuan",        flag: "🇨🇳", defaultRate: 7.26   },
-  { code: "JPY", name: "Japanese Yen",        flag: "🇯🇵", defaultRate: 149.0  },
-  { code: "INR", name: "Indian Rupee",        flag: "🇮🇳", defaultRate: 83.5   },
-  { code: "CAD", name: "Canadian Dollar",     flag: "🇨🇦", defaultRate: 1.36   },
-  { code: "AUD", name: "Australian Dollar",   flag: "🇦🇺", defaultRate: 1.52   },
+  { code: "USD", name: "US Dollar", defaultRate: 1.0    },
+  { code: "JOD", name: "Jordanian Dinar", defaultRate: 0.71   },
+  { code: "SAR", name: "Saudi Riyal", defaultRate: 3.75   },
+  { code: "AED", name: "UAE Dirham", defaultRate: 3.67   },
+  { code: "KWD", name: "Kuwaiti Dinar", defaultRate: 0.307  },
+  { code: "BHD", name: "Bahraini Dinar", defaultRate: 0.377  },
+  { code: "QAR", name: "Qatari Riyal", defaultRate: 3.64   },
+  { code: "EGP", name: "Egyptian Pound", defaultRate: 48.8   },
+  { code: "EUR", name: "Euro", defaultRate: 0.92   },
+  { code: "GBP", name: "British Pound", defaultRate: 0.79   },
+  { code: "TRY", name: "Turkish Lira", defaultRate: 34.0   },
+  { code: "CNY", name: "Chinese Yuan", defaultRate: 7.26   },
+  { code: "JPY", name: "Japanese Yen", defaultRate: 149.0  },
+  { code: "INR", name: "Indian Rupee", defaultRate: 83.5   },
+  { code: "CAD", name: "Canadian Dollar", defaultRate: 1.36   },
+  { code: "AUD", name: "Australian Dollar", defaultRate: 1.52   },
 ];
 
 interface ConstantField {
@@ -48,35 +48,35 @@ function buildConstantFields(sourceCurrency: string, targetCurrency: string): Co
       label: "Currency Rate",
       description: `from ${sourceCurrency} to ${targetCurrency}`,
       isRate: false,
-      color: "text-amber-600",
+      color: "text-magic-charcoal",
     },
     {
       key: "shippingRate",
       label: "Shipping Cost",
       description: "% of local price",
       isRate: true,
-      color: "text-blue-600",
+      color: "text-magic-charcoal",
     },
     {
       key: "customsRate",
       label: "Customs",
       description: "% of (local price + shipping)",
       isRate: true,
-      color: "text-purple-600",
+      color: "text-magic-charcoal",
     },
     {
       key: "profitMargin",
       label: "Profit Margin",
       description: "% on landed cost",
       isRate: true,
-      color: "text-emerald-600",
+      color: "text-magic-red",
     },
     {
       key: "taxRate",
       label: "Tax Rate",
       description: "% on pre-tax price",
       isRate: true,
-      color: "text-rose-600",
+      color: "text-warm-600",
     },
   ];
 }
@@ -189,56 +189,49 @@ export function ConstantsPanel({
   const selectedSourceCurrency = CURRENCIES.find((c) => c.code === sourceCurrency);
   const selectedCurrency = CURRENCIES.find((c) => c.code === targetCurrency);
 
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
-          Global Constants
-        </h3>
-        {saving && (
-          <span className="text-xs text-gray-400 animate-pulse">Saving…</span>
-        )}
-      </div>
+  const selectCls =
+    "min-w-[200px] rounded-xl border border-black/[0.08] bg-white/90 px-3.5 py-2.5 text-sm font-semibold text-magic-charcoal transition-colors hover:border-black/[0.14] focus:border-black/20 focus:outline-none focus:ring-4 focus:ring-black/[0.04] cursor-pointer";
 
+  return (
+    <SheetCard
+      title="Global Constants"
+      aside={
+        saving ? (
+          <span className="animate-pulse text-xs font-medium text-magic-graphite">Saving…</span>
+        ) : null
+      }
+    >
       {/* Currency selector row */}
-      <div className="mb-4 flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3">
         {/* From currency */}
-        <div className="flex flex-col gap-1">
-          <label className="text-xs text-gray-500">From Currency</label>
+        <div className="flex flex-col">
+          <span className={FIELD_LABEL}>From Currency</span>
           <Select
             value={sourceCurrency}
             onChange={(next) => onSourceCurrencyChange(next)}
-            className={cn(
-              "rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700",
-              "focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400/30",
-              "transition-colors cursor-pointer min-w-[180px]"
-            )}
+            className={selectCls}
           >
             {CURRENCIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.flag} {c.code} — {c.name}
+                {c.code} — {c.name}
               </option>
             ))}
           </Select>
         </div>
 
-        <span className="mb-2 text-sm text-gray-400">→</span>
+        <span className="mb-2.5 text-lg text-magic-graphite/60">→</span>
 
         {/* To currency */}
-        <div className="flex flex-col gap-1">
-          <label className="text-xs text-gray-500">To Currency</label>
+        <div className="flex flex-col">
+          <span className={FIELD_LABEL}>To Currency</span>
           <Select
             value={targetCurrency}
             onChange={(next) => handleCurrencySelect(next)}
-            className={cn(
-              "rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-medium text-gray-700",
-              "focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400/30",
-              "transition-colors cursor-pointer min-w-[180px]"
-            )}
+            className={selectCls}
           >
             {CURRENCIES.map((c) => (
               <option key={c.code} value={c.code}>
-                {c.flag} {c.code} — {c.name}
+                {c.code} — {c.name}
               </option>
             ))}
           </Select>
@@ -250,39 +243,33 @@ export function ConstantsPanel({
             onClick={fetchLiveRate}
             disabled={fetchingRate}
             title="Fetch live exchange rate from open.er-api.com"
-            className={cn(
-              "flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium",
-              "text-gray-600 transition-colors hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700",
-              "disabled:opacity-50 disabled:cursor-not-allowed"
-            )}
+            className={cn(BTN_GHOST, "py-2.5")}
           >
-            {fetchingRate ? (
-              <Spinner size={12} />
-            ) : (
-              <RefreshCw className="h-3.5 w-3.5" />
-            )}
+            {fetchingRate ? <Spinner size={12} /> : <RefreshCw className="h-4 w-4" />}
             {fetchingRate ? "Fetching…" : "Live Rate"}
           </button>
         )}
 
         {rateError && (
-          <span className="text-xs text-rose-500">{rateError}</span>
+          <span className="mb-2.5 text-xs font-medium text-magic-red">{rateError}</span>
         )}
         {selectedSourceCurrency && selectedCurrency && sourceCurrency !== targetCurrency && (
-          <span className="text-xs text-gray-400">
+          <span className="mb-1.5 rounded-full bg-black/[0.05] px-3 py-1.5 text-xs font-medium text-magic-graphite">
             Typical: 1 {selectedSourceCurrency.code} ≈ {(selectedCurrency.defaultRate / selectedSourceCurrency.defaultRate).toFixed(4)} {selectedCurrency.code}
           </span>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {/* The five constants — one tile each, the value large and editable */}
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {CONSTANT_FIELDS.map((field) => (
-          <div key={field.key} className="group">
-            <label className="mb-1 block text-xs text-gray-500">
-              {field.label}
-              <span className="ml-1 text-gray-400">({field.description})</span>
-            </label>
-            <div className="relative">
+          <label
+            key={field.key}
+            className="group flex cursor-text flex-col rounded-2xl bg-white/80 p-4 ring-1 ring-black/[0.05] transition focus-within:bg-white focus-within:shadow-mt-card focus-within:ring-black/[0.14] hover:bg-white"
+          >
+            <span className="text-[13px] font-semibold text-magic-charcoal">{field.label}</span>
+            <span className="mt-0.5 text-[11px] leading-snug text-magic-graphite">{field.description}</span>
+            <span className="mt-auto flex items-baseline gap-1 pt-3">
               <input
                 type="text"
                 inputMode="decimal"
@@ -291,19 +278,17 @@ export function ConstantsPanel({
                 onChange={(e) => editChange(field, e.target.value)}
                 onBlur={() => endEdit(field)}
                 className={cn(
-                  "w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pl-3 pr-7 text-sm font-mono font-medium",
-                  "focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400/30",
-                  "transition-colors",
+                  "w-full min-w-0 bg-transparent text-[22px] font-bold leading-none tracking-tight tabular-nums focus:outline-none",
                   field.color
                 )}
               />
-              <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400">
+              <span className="text-sm font-semibold text-magic-graphite">
                 {field.isRate ? "%" : "×"}
               </span>
-            </div>
-          </div>
+            </span>
+          </label>
         ))}
       </div>
-    </div>
+    </SheetCard>
   );
 }

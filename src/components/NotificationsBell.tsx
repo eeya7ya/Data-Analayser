@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { NotificationItem } from "@/app/api/notifications/route";
+import { Bell } from "@/lib/icons";
 import {
   isPushSupported,
   currentPermission,
@@ -101,16 +102,31 @@ const SEVERITY_STYLES: Record<
     title: "text-magic-red",
   },
   warning: {
-    dot: "bg-amber-500",
-    chip: "bg-amber-50 text-amber-800 border-amber-300",
-    title: "text-amber-800",
+    dot: "bg-warm-500",
+    chip: "bg-warm-50 text-warm-800 border-warm-300",
+    title: "text-warm-800",
   },
   info: {
-    dot: "bg-blue-500",
-    chip: "bg-blue-50 text-blue-800 border-blue-300",
-    title: "text-blue-800",
+    dot: "bg-tone-500",
+    chip: "bg-tone-50 text-tone-800 border-tone-300",
+    title: "text-tone-800",
   },
 };
+
+/**
+ * One short line for the panel. Release notes carry a whole changelog in
+ * their body ("- Label — detail" bullets); the panel only shows its opening
+ * sentence — the full note lives in Product updates.
+ */
+function briefOf(n: NotificationItem): string | null {
+  if (!n.body) return null;
+  const lines = n.body.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (n.id.startsWith("news:")) {
+    const lead = lines.find((l) => !l.startsWith("- ")) ?? lines[0] ?? "";
+    return lead.replace(/^-\s*/, "") || null;
+  }
+  return lines.join(" ");
+}
 
 export default function NotificationsBell() {
   // Initialize from the in-memory cache only — it's always empty during
@@ -314,25 +330,13 @@ export default function NotificationsBell() {
             ? "No notifications"
             : `${count} notification${count === 1 ? "" : "s"}`
         }
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-magic-border/60 bg-white/60 text-magic-ink/70 hover:bg-magic-soft hover:text-magic-ink transition-colors"
+        className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-white/80 text-magic-charcoal/80 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-magic-red/30 hover:bg-white hover:text-magic-red"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-        </svg>
+        <Bell className="h-[18px] w-[18px]" />
         {count > 0 && (
           <span
             className={`absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[1.1rem] h-[1.1rem] rounded-full text-white text-[9px] font-bold px-1 ${
-              hasCritical ? "bg-magic-red" : "bg-amber-500"
+              hasCritical ? "bg-magic-red" : "bg-warm-500"
             }`}
           >
             {count > 99 ? "99+" : count}
@@ -341,26 +345,31 @@ export default function NotificationsBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-1 w-[22rem] max-w-[calc(100vw-1rem)] rounded-xl border border-magic-border bg-white shadow-lg py-2 z-50">
-          <div className="px-3 py-1 flex items-center justify-between">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-magic-ink/60">
+        <div className="absolute right-0 z-50 mt-2 w-[23rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[22px] border border-black/[0.06] bg-white shadow-mt-lift">
+          <div className="flex items-center gap-2.5 px-4 pb-2.5 pt-3.5">
+            <span aria-hidden className="inline-flex items-start gap-[3px]">
+              <span className="h-3 w-[4px] -skew-x-[18deg] rounded-[1.5px] bg-magic-red" />
+              <span className="mt-[2px] h-3 w-[4px] -skew-x-[18deg] rounded-[1.5px] bg-magic-red/50" />
+            </span>
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-magic-graphite">
               Notifications
             </h3>
             {count > 0 && (
-              <span className="text-[10px] text-magic-ink/40">
+              <span className="ml-auto rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-semibold text-magic-graphite">
                 {count} active
               </span>
             )}
           </div>
-          <div className="h-px bg-magic-border/60 my-1" />
           {count === 0 ? (
-            <p className="px-3 py-6 text-center text-xs text-magic-ink/50">
+            <p className="px-4 pb-6 pt-4 text-center text-[13px] text-magic-graphite">
               You&apos;re all caught up.
             </p>
           ) : (
-            <ul className="max-h-[60vh] overflow-y-auto">
+            <ul className="max-h-[60vh] space-y-1 overflow-y-auto px-2 pb-2">
               {items.map((n) => {
                 const s = SEVERITY_STYLES[n.severity];
+                const isNews = n.id.startsWith("news:");
+                const brief = briefOf(n);
                 return (
                   <li key={n.id}>
                     <div
@@ -373,28 +382,32 @@ export default function NotificationsBell() {
                           openNotif(n);
                         }
                       }}
-                      className="cursor-pointer px-3 py-2 hover:bg-magic-soft/60 focus:bg-magic-soft/60 focus:outline-none transition-colors"
+                      className="cursor-pointer rounded-2xl px-3 py-2.5 transition-colors hover:bg-black/[0.035] focus:bg-black/[0.035] focus:outline-none"
                     >
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-start gap-3">
                         <span
-                          className={`mt-1.5 inline-block h-1.5 w-1.5 rounded-full shrink-0 ${s.dot}`}
+                          className={`mt-[5px] inline-block h-2 w-2 shrink-0 rounded-full ${
+                            isNews ? "bg-magic-red" : s.dot
+                          }`}
                         />
                         <div className="min-w-0 flex-1">
                           <p
-                            className={`text-xs font-semibold leading-snug ${s.title}`}
+                            className={`text-[13px] font-semibold leading-snug ${
+                              isNews ? "text-magic-charcoal" : s.title
+                            }`}
                           >
                             {n.title}
                           </p>
-                          {n.body && (
-                            <p className="mt-0.5 text-[11px] text-magic-ink/60 leading-snug">
-                              {n.body}
+                          {brief && (
+                            <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-magic-graphite">
+                              {brief}
                             </p>
                           )}
                           {(n.action || n.secondary) && (
-                            <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            <div className="mt-2 flex flex-wrap gap-1.5">
                               {n.action && (
                                 <span
-                                  className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold ${s.chip}`}
+                                  className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${s.chip}`}
                                 >
                                   {n.action.label} →
                                 </span>
@@ -406,7 +419,7 @@ export default function NotificationsBell() {
                                     e.stopPropagation();
                                     openSecondary(n);
                                   }}
-                                  className="inline-flex items-center rounded-md border border-magic-border bg-white px-2 py-0.5 text-[10px] font-semibold text-magic-ink/70 hover:bg-magic-soft transition-colors"
+                                  className="inline-flex items-center rounded-full border border-black/[0.08] bg-white px-2.5 py-0.5 text-[10.5px] font-semibold text-magic-graphite transition-colors hover:text-magic-charcoal"
                                 >
                                   {n.secondary.label}
                                 </button>
@@ -425,9 +438,9 @@ export default function NotificationsBell() {
           {pushState !== "loading" &&
             pushState !== "unsupported" &&
             pushState !== "unconfigured" && (
-              <div className="mt-1 border-t border-magic-border/60 px-3 pt-2">
+              <div className="border-t border-black/[0.06] px-4 pb-3 pt-2.5">
                 {pushState === "denied" ? (
-                  <p className="text-[11px] text-magic-ink/50">
+                  <p className="text-[11px] text-magic-graphite">
                     Notifications are blocked in your browser. Enable them in
                     the site settings to get alerts on this device.
                   </p>
@@ -436,7 +449,7 @@ export default function NotificationsBell() {
                     type="button"
                     onClick={() => void togglePush()}
                     disabled={pushBusy}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-magic-border bg-white px-2.5 py-1 text-[11px] font-semibold text-magic-ink/80 hover:bg-magic-soft disabled:opacity-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-semibold text-magic-charcoal transition-colors hover:bg-black/[0.03] disabled:opacity-50"
                   >
                     {pushState === "on"
                       ? "Disable device notifications"
@@ -444,7 +457,7 @@ export default function NotificationsBell() {
                   </button>
                 )}
                 {pushMsg && (
-                  <p className="mt-1 text-[11px] text-magic-ink/50">{pushMsg}</p>
+                  <p className="mt-1 text-[11px] text-magic-graphite">{pushMsg}</p>
                 )}
               </div>
             )}

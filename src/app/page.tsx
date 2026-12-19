@@ -1,22 +1,32 @@
+import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import { canReadAll, getSessionUser } from "@/lib/auth";
+import { canReadAll, getSessionUser, type SessionUser } from "@/lib/auth";
 import { getTenantUserIds } from "@/lib/scope";
 import { sql, ensureSchema } from "@/lib/db";
 import { getUserModuleRoles } from "@/lib/modules";
+import { getQuotationAchievements } from "@/lib/achievements";
+import { STAGES, collapseVersions, deriveStage, type Stage } from "@/lib/pipeline";
 import TopBar from "@/components/TopBar";
 import RouteRefresher from "@/components/RouteRefresher";
-import DashboardClient, { type DashboardData } from "@/components/DashboardClient";
-import AdminDashboardClient, {
-  type AdminDashboardData,
-} from "@/components/AdminDashboardClient";
-import ExecutionDashboardClient, {
-  type ExecutionProject,
-} from "@/components/ExecutionDashboardClient";
-import StorageDashboardClient, {
-  type StorageCheckRow,
-} from "@/components/StorageDashboardClient";
+import RoleDashboard from "@/components/dashboard/RoleDashboard";
+import AdminBoard from "@/components/dashboard/AdminBoard";
+import { GlassBackdrop } from "@/components/dashboard/glass";
+import type {
+  AdminDashboardData,
+  CrmCounts,
+  ExecutionProject,
+  PresalesBlock,
+  ProjectsBlock,
+  SalesBlock,
+  StorageBlock,
+  StorageCheckRow,
+  TrendSet,
+} from "@/components/dashboard/types";
 
 export const dynamic = "force-dynamic";
+
+type Q = ReturnType<typeof sql>;
+type DateRow = { d: string | Date | null };
 
 /**
  * Bucket a list of timestamps into the last `periods` calendar periods of the
@@ -26,7 +36,7 @@ export const dynamic = "force-dynamic";
  * month name for "month", "DD Mon" for week/day.
  */
 function bucketTrend(
-  rows: Array<{ d: string | Date | null }>,
+  rows: DateRow[],
   granularity: "month" | "week" | "day",
   periods: number,
 ): Array<{ label: string; count: number }> {
@@ -72,61 +82,170 @@ function bucketTrend(
   return buckets.map((b) => ({ label: b.label, count: b.count }));
 }
 
+/** One date list bucketed three ways, for the Daily / Weekly / Monthly switch. */
+function trendSet(rows: DateRow[]): TrendSet {
+  return {
+    monthly: bucketTrend(rows, "month", 6),
+    weekly: bucketTrend(rows, "week", 12),
+    daily: bucketTrend(rows, "day", 30),
+  };
+}
+
 /**
- * V1.3a dashboard. Modules moved into the CRM hub + the LHS drawer, so
- * this page is now a personal analytics board plus the Messages/Alarms
- * inbox. All aggregates are computed in one server pass and handed to
- * the client chart component, so the page paints once (no empty→data
- * re-render — `loading.tsx` covers the navigation gap).
+ * Oldest date any trend needs: the first day of the month six months back.
+ * Covers the 30-day and 12-week views too.
  */
-export default async function DashboardPage() {
-  // Stamped into the payload so RouteRefresher can tell a fresh forward
-  // navigation (skip the mount refresh) from a stale back/forward restore.
-  const renderedAt = Date.now();
-  const user = await getSessionUser();
-  if (!user) redirect("/login");
+function trendCutoff(): string {
+  const d = new Date();
+  d.setMonth(d.getMonth() - 6);
+  d.setDate(1);
+  return d.toISOString().slice(0, 10); // YYYY-MM-DD
+}
 
-  await ensureSchema();
+/* ── per-role loaders (each runs its reads concurrently) ─────────────────── */
 
-  const isAdmin = canReadAll(user);
+async function loadCrmCounts(q: Q, me: number): Promise<CrmCounts> {
+  const rows = (await q`
+    select
+      (select count(*) from quotations
+        where deleted_at is null and owner_id = ${me})::int as quotations,
+      (select count(*) from client_folders
+        where deleted_at is null and owner_id = ${me})::int as clients,
+      (select count(*) from companies
+        where deleted_at is null and owner_id = ${me})::int as companies,
+      (select count(*) from projects
+        where deleted_at is null and owner_id = ${me})::int as projects
+  `) as Array<CrmCounts>;
+  const r = rows[0];
+  return {
+    quotations: Number(r.quotations),
+    clients: Number(r.clients),
+    companies: Number(r.companies),
+    projects: Number(r.projects),
+  };
+}
 
-  // Role-aware dashboard. A "pure" projects person (technician /
-  // engineer / project manager with no sales/presales hat and not an
-  // admin) cares about execution, not quotation analytics — they get a
-  // dedicated board built from their project assignments.
-  //
-  // One round-trip for every role signal. This used to be TWO sequential
-  // queries (hasModuleRole for the sales-manager bit, then the full grants
-  // list) — but the first is just a subset of the second, and on D1 every
-  // query is a full HTTPS round-trip, so the duplicate was pure latency.
-  const grants = await getUserModuleRoles(user.id);
-  const hasGrant = (m: string, r?: string) =>
-    grants.some((g) => g.module === m && (r ? g.role === r : true));
-  // 1.4A — approvals are sales-only. Only a sales manager (or admin) signs
-  // off and sees the "Awaiting approval" action card; presales never do.
-  const isSalesManager = isAdmin || hasGrant("crm", "sales_manager");
-  const isCrm = hasGrant("crm");
-  const isProjects = hasGrant("projects");
-  const isProjectsManager = isAdmin || hasGrant("projects", "manager");
-  // "Sales outcomes" (Won / Lost / Held) is a salesperson's scoreboard —
-  // only sales roles (and admins) should see it on the dashboard.
-  const isSales = isSalesManager || hasGrant("crm", "sales");
-  // A salesperson SELLS — they don't author quotations (presales do), so a
-  // "Quotations created" chart is meaningless for them. When the user's lens is
-  // sales-only (no presales hat), the dashboard reframes around the deals THEY
-  // close: the headline trend, primary KPI and outcome scoreboard scope to the
-  // deals they decided (sales_outcome_by), not the quotations they own.
-  const isPresales =
-    hasGrant("crm", "presales") || hasGrant("crm", "presales_manager");
-  const salesLens = isSales && !isPresales;
+/** Presales: quotations they author, the client's verdict on them, statuses. */
+async function loadPresales(q: Q, me: number, cutoff: string): Promise<PresalesBlock> {
+  const [dates, outcomes, status] = await Promise.all([
+    q`
+      select created_at as d from quotations
+      where deleted_at is null and owner_id = ${me} and created_at >= ${cutoff}
+    ` as Promise<DateRow[]>,
+    q`
+      select
+        count(*) filter (where sales_outcome = 'accepted' or transferred_at is not null) as won,
+        count(*) filter (where sales_outcome = 'rejected') as lost,
+        count(*) filter (where sales_outcome = 'held' and transferred_at is null) as held
+      from quotations
+      where deleted_at is null and owner_id = ${me}
+    ` as Promise<Array<{ won: number; lost: number; held: number }>>,
+    q`
+      select coalesce(nullif(status, ''), 'active') as name, count(*)::int as value
+      from quotations
+      where deleted_at is null and owner_id = ${me}
+      group by 1
+      order by value desc
+    ` as Promise<Array<{ name: string; value: number }>>,
+  ]);
+  return {
+    trend: trendSet(dates),
+    outcomes: {
+      won: Number(outcomes[0].won),
+      lost: Number(outcomes[0].lost),
+      held: Number(outcomes[0].held),
+    },
+    status: status.map((r) => ({
+      name: r.name.charAt(0).toUpperCase() + r.name.slice(1),
+      value: Number(r.value),
+    })),
+  };
+}
 
-  if (!isAdmin && isProjects && !isCrm) {
-    const me = user.id;
-    const qx = sql();
-    // The three data sets are independent — dispatch them concurrently
-    // instead of paying three sequential database round-trips.
-    const [kpiRows, awaitingRows, projectRowsRaw] = await Promise.all([
-      qx`
+interface BookRow {
+  id: number;
+  ref: string;
+  parent_ref: string | null;
+  approved_at: string | null;
+  rejected_at: string | null;
+  sales_outcome: string | null;
+  transferred_at: string | null;
+  sent_to_sales_at: string | null;
+  completed_at: string | null;
+  project_status: string | null;
+  age_anchor: string | null;
+}
+
+/**
+ * Sales: the deals THEY closed (sales_outcome_by), their win rate, and where
+ * every deal in their book sits. The book uses the same scope as the
+ * pipeline board (/api/crm/pipeline-board): quotations they own, were sent,
+ * accepted, or that sit on a project whose lead they raised — one card per
+ * quotation number.
+ */
+async function loadSales(q: Q, me: number, cutoff: string): Promise<SalesBlock> {
+  const [dates, outcomes, book] = await Promise.all([
+    q`
+      select coalesce(sales_outcome_at, updated_at) as d
+      from quotations
+      where deleted_at is null
+        and sales_outcome_by = ${me}
+        and (sales_outcome = 'accepted' or transferred_at is not null)
+        and coalesce(sales_outcome_at, updated_at) >= ${cutoff}
+    ` as Promise<DateRow[]>,
+    q`
+      select
+        count(*) filter (where sales_outcome = 'accepted' or transferred_at is not null) as won,
+        count(*) filter (where sales_outcome = 'rejected') as lost,
+        count(*) filter (where sales_outcome = 'held' and transferred_at is null) as held
+      from quotations
+      where deleted_at is null and sales_outcome_by = ${me}
+    ` as Promise<Array<{ won: number; lost: number; held: number }>>,
+    q`
+      select q.id, q.ref, q.parent_ref,
+             q.approved_at, q.rejected_at, q.sales_outcome, q.transferred_at,
+             q.sent_to_sales_at, q.completed_at,
+             p.status as project_status,
+             coalesce(q.sales_outcome_at, q.approved_at, q.updated_at, q.created_at) as age_anchor
+      from quotations q
+      left join projects p on p.id = q.project_id
+      where q.deleted_at is null
+        and (q.parent_ref is null or q.sent_to_sales_at is not null)
+        and (
+          q.owner_id = ${me}
+          or q.sent_to_sales_to = ${me}
+          or q.sales_accepted_by = ${me}
+          or exists (
+            select 1 from leads l
+            where l.deleted_at is null
+              and l.created_by = ${me}
+              and (l.quotation_id = q.id
+                   or (q.project_id is not null
+                       and (l.project_id = q.project_id
+                            or l.sales_project_id = q.project_id)))
+          )
+        )
+      limit 1000
+    ` as Promise<BookRow[]>,
+  ]);
+  const counts = new Map<Stage, number>();
+  for (const row of collapseVersions(book)) {
+    const s = deriveStage(row);
+    counts.set(s, (counts.get(s) ?? 0) + 1);
+  }
+  const won = Number(outcomes[0].won);
+  return {
+    dealsWon: won,
+    trend: trendSet(dates),
+    outcomes: { won, lost: Number(outcomes[0].lost), held: Number(outcomes[0].held) },
+    stages: STAGES.map((stage) => ({ stage, value: counts.get(stage) ?? 0 })),
+  };
+}
+
+/** Projects: what was pushed to them, how far along it is, reports filed. */
+async function loadProjects(q: Q, me: number, isManager: boolean, cutoff: string): Promise<ProjectsBlock> {
+  const [kpiRows, awaitingRows, projectRowsRaw, reportDates] = await Promise.all([
+    q`
       select
         (select count(distinct p.id) from project_assignments pa
            join projects p on p.id = pa.project_id and p.deleted_at is null
@@ -141,20 +260,15 @@ export default async function DashboardPage() {
              and p.status = 'completed')::int as completed,
         (select count(*) from execution_reports where author_id = ${me})::int as my_reports
     ` as Promise<
-        Array<{
-          my_projects: number;
-          in_execution: number;
-          completed: number;
-          my_reports: number;
-        }>
-      >,
-      isProjectsManager
-        ? (qx`
-        select count(*)::int as n from project_handoffs
-        where status = 'pending_assignment'
-      ` as Promise<Array<{ n: number }>>)
-        : Promise.resolve([] as Array<{ n: number }>),
-      qx`
+      Array<{ my_projects: number; in_execution: number; completed: number; my_reports: number }>
+    >,
+    isManager
+      ? (q`
+          select count(*)::int as n from project_handoffs
+          where status = 'pending_assignment'
+        ` as Promise<Array<{ n: number }>>)
+      : Promise.resolve([] as Array<{ n: number }>),
+    q`
       select p.id, p.name, p.status, pa.role, pa.notes,
              cf.name as client_name, p.updated_at,
              case
@@ -189,56 +303,42 @@ export default async function DashboardPage() {
       where pa.user_id = ${me} and pa.deleted_at is null
       order by p.updated_at desc
     ` as Promise<ExecutionProject[]>,
-    ]);
-    const awaitingAssignment =
-      awaitingRows.length > 0 ? Number(awaitingRows[0].n) : 0;
-    // De-dupe to one row per project (latest first) in JS — replaces Postgres'
-    // `distinct on (p.id)`, which SQLite/D1 doesn't support. Cap at 50.
-    const seenProjectIds = new Set<number>();
-    const projectRows = projectRowsRaw
-      .filter((p) => {
-        if (seenProjectIds.has(p.id)) return false;
-        seenProjectIds.add(p.id);
-        return true;
-      })
-      .slice(0, 50);
+    q`
+      select created_at as d from execution_reports
+      where author_id = ${me} and created_at >= ${cutoff}
+    ` as Promise<DateRow[]>,
+  ]);
+  // De-dupe to one row per project (latest first) in JS — replaces Postgres'
+  // `distinct on (p.id)`, which SQLite/D1 doesn't support. Cap at 50.
+  const seen = new Set<number>();
+  const projects = projectRowsRaw
+    .filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)))
+    .slice(0, 50)
+    .map((p) => ({ ...p, completion: Number(p.completion) || 0 }));
+  const k = kpiRows[0];
+  return {
+    isManager,
+    kpis: {
+      myProjects: Number(k.my_projects),
+      inExecution: Number(k.in_execution),
+      completed: Number(k.completed),
+      myReports: Number(k.my_reports),
+      awaitingAssignment: awaitingRows.length > 0 ? Number(awaitingRows[0].n) : 0,
+    },
+    trend: trendSet(reportDates),
+    projects,
+  };
+}
 
-    return (
-      <div className="min-h-screen bg-magic-soft/40">
-        <TopBar user={user} />
-        <RouteRefresher renderedAt={renderedAt} />
-        <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
-          <ExecutionDashboardClient
-            greetingName={user.display_name || user.username}
-            isManager={isProjectsManager}
-            kpis={{
-              myProjects: kpiRows[0].my_projects,
-              inExecution: kpiRows[0].in_execution,
-              completed: kpiRows[0].completed,
-              myReports: kpiRows[0].my_reports,
-              awaitingAssignment,
-            }}
-            projects={projectRows}
-          />
-        </main>
-      </div>
-    );
-  }
-
-  // Storage people get a stock-checks board. (V1.5A removed the legacy flat
-  // inventory; the new event-sourced stock module is spec'd in
-  // docs/storage-module-v1.5A.md.)
-  const isStorage = hasGrant("storage");
-  if (!isAdmin && isStorage && !isCrm && !isProjects) {
-    const qs = sql();
-    // KPI counters + pending list are independent — one concurrent batch.
-    const [k, checks] = await Promise.all([
-      qs`
+/** Storage: stock checks waiting, and how many they answered over time. */
+async function loadStorage(q: Q, cutoff: string): Promise<StorageBlock> {
+  const [k, checks, answered] = await Promise.all([
+    q`
       select
         (select count(*) from quotation_stock_checks where status = 'pending')::int  as pending_checks,
         (select count(*) from quotation_stock_checks where status = 'answered')::int as answered_checks
     ` as Promise<Array<{ pending_checks: number; answered_checks: number }>>,
-      qs`
+    q`
       select c.id, c.quotation_id, q.ref as quotation_ref, q.project_name,
              jsonb_array_length(c.items_json) as item_count, c.created_at
       from quotation_stock_checks c
@@ -247,34 +347,26 @@ export default async function DashboardPage() {
       order by c.created_at desc
       limit 20
     ` as Promise<StorageCheckRow[]>,
-    ]);
+    q`
+      select answered_at as d from quotation_stock_checks
+      where status = 'answered' and answered_at >= ${cutoff}
+    ` as Promise<DateRow[]>,
+  ]);
+  return {
+    kpis: {
+      pendingChecks: Number(k[0].pending_checks),
+      answeredChecks: Number(k[0].answered_checks),
+    },
+    trend: trendSet(answered),
+    checks,
+  };
+}
 
-    return (
-      <div className="min-h-screen bg-magic-soft/40">
-        <TopBar user={user} />
-        <RouteRefresher renderedAt={renderedAt} />
-        <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
-          <StorageDashboardClient
-            greetingName={user.display_name || user.username}
-            kpis={{
-              pendingChecks: k[0].pending_checks,
-              answeredChecks: k[0].answered_checks,
-            }}
-            checks={checks}
-          />
-        </main>
-      </div>
-    );
-  }
-
-  // Admins get an administration board: people, roles and departments —
-  // not the salesperson's quotation analytics. (They can still open the CRM
-  // module for the sales view.)
-  if (isAdmin) {
-    const qa = sql();
-    // KPI headline + department table are independent — run them together.
-    const [adminKpiRows, deptRows] = await Promise.all([
-      qa`
+/** Admin: people, roles, departments, the company trend and this year's leaders. */
+async function loadAdmin(q: Q, me: number, cutoff: string): Promise<AdminDashboardData> {
+  const tenantIds = await getTenantUserIds(me);
+  const [kpiRows, deptRows, dates, report] = await Promise.all([
+    q`
       select
         (select count(*) from users)::int as users,
         (select count(*) from users where role = 'admin')::int as admins,
@@ -282,15 +374,8 @@ export default async function DashboardPage() {
           where revoked_at is null)::int as with_role,
         (select count(distinct department_code) from users
           where coalesce(department_code, '') <> '')::int as departments
-    ` as Promise<
-        Array<{
-          users: number;
-          admins: number;
-          with_role: number;
-          departments: number;
-        }>
-      >,
-      qa`
+    ` as Promise<Array<{ users: number; admins: number; with_role: number; departments: number }>>,
+    q`
       select
         coalesce(nullif(u.department_code, ''), 'Unassigned') as code,
         count(distinct u.id)::int as users,
@@ -301,193 +386,120 @@ export default async function DashboardPage() {
       group by 1
       order by users desc, code asc
     ` as Promise<Array<{ code: string; users: number; quotations: number }>>,
-    ]);
+    q`
+      select created_at as d from quotations
+      where deleted_at is null
+        and owner_id = any(${tenantIds}::int[])
+        and created_at >= ${cutoff}
+    ` as Promise<DateRow[]>,
+    getQuotationAchievements(me, new Date().getFullYear(), tenantIds),
+  ]);
+  const k = kpiRows[0];
+  return {
+    kpis: {
+      users: Number(k.users),
+      admins: Number(k.admins),
+      withRole: Number(k.with_role),
+      departments: Number(k.departments),
+    },
+    departments: deptRows.map((r) => ({
+      code: r.code,
+      users: Number(r.users),
+      quotations: Number(r.quotations),
+    })),
+    trend: trendSet(dates),
+    leaders: report.people
+      .filter((p) => p.year > 0)
+      .slice(0, 5)
+      .map((p) => ({ id: p.id, name: p.name, department: p.department, thisYear: p.year, allTime: p.allTime })),
+  };
+}
 
-    const adminData: AdminDashboardData = {
-      kpis: {
-        users: Number(adminKpiRows[0].users),
-        admins: Number(adminKpiRows[0].admins),
-        withRole: Number(adminKpiRows[0].with_role),
-        departments: Number(adminKpiRows[0].departments),
-      },
-      departments: deptRows.map((r) => ({
-        code: r.code,
-        users: Number(r.users),
-        quotations: Number(r.quotations),
-      })),
-    };
+/** Page frame: the glass backdrop, the top bar and the content column. */
+function Shell({ user, renderedAt, children }: { user: SessionUser; renderedAt: number; children: ReactNode }) {
+  return (
+    <div className="relative isolate min-h-screen">
+      <GlassBackdrop />
+      <TopBar user={user} />
+      {/* Keep the counts in step with the database: without this, Next's
+          client-side Router Cache can serve a stale RSC payload when the user
+          navigates back after deleting a quotation/client/company/project. */}
+      <RouteRefresher renderedAt={renderedAt} />
+      <main className="mx-auto max-w-[1400px] px-4 pb-14 pt-7 sm:px-6 lg:px-10">{children}</main>
+    </div>
+  );
+}
 
+/**
+ * The dashboard. Admins get the administration board. Everyone else gets one
+ * block per role they hold — presales, sales, projects, storage — shown as
+ * tabs when they hold more than one. All reads for every role are dispatched
+ * in one concurrent batch, so the page paints once (`loading.tsx` covers the
+ * navigation gap).
+ */
+export default async function DashboardPage() {
+  // Stamped into the payload so RouteRefresher can tell a fresh forward
+  // navigation (skip the mount refresh) from a stale back/forward restore.
+  const renderedAt = Date.now();
+  const user = await getSessionUser();
+  if (!user) redirect("/login");
+
+  await ensureSchema();
+  const q = sql();
+  const cutoff = trendCutoff();
+  const name = user.display_name || user.username;
+
+  if (canReadAll(user)) {
+    const data = await loadAdmin(q, user.id, cutoff);
     return (
-      <div className="min-h-screen bg-magic-soft/40">
-        <TopBar user={user} />
-        <RouteRefresher renderedAt={renderedAt} />
-        <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
-          <AdminDashboardClient
-            data={adminData}
-            greetingName={user.display_name || user.username}
-          />
-        </main>
-      </div>
+      <Shell user={user} renderedAt={renderedAt}>
+        <AdminBoard data={data} name={name} />
+      </Shell>
     );
   }
 
-  // Non-admins see only their own rows; admins see everything.
-  const scope = isAdmin ? await getTenantUserIds(user.id) : [user.id];
-  const q = sql();
+  // One round-trip for every role signal (on D1 each query is an HTTPS hop).
+  const grants = await getUserModuleRoles(user.id);
+  const hasGrant = (m: string, r?: string) =>
+    grants.some((g) => g.module === m && (r ? g.role === r : true));
+  const isCrm = hasGrant("crm");
+  const isSales = hasGrant("crm", "sales_manager") || hasGrant("crm", "sales");
+  const isPresales = hasGrant("crm", "presales") || hasGrant("crm", "presales_manager");
+  const isProjects = hasGrant("projects");
+  const isProjectsManager = hasGrant("projects", "manager");
+  const isStorage = hasGrant("storage");
 
-  // The "Awaiting approval" KPI was retired in V1.8 — the sign-off step was
-  // removed in v1.70, so this count only tallied every un-approved quotation
-  // (the whole live Quoting pipeline) under a misleading label. Kept at 0 so
-  // the DashboardData shape is unchanged; the pipeline board owns open deals.
-  const pendingApprovals = 0;
-
-  // ── Trend chart (monthly / weekly / daily) ───────────────────────────────
-  // Computed in JS so it works on D1/SQLite (which has no generate_series /
-  // date_trunc / to_char and can't compose tagged-template fragments) as well
-  // as Postgres. We pull the relevant dates once over the widest window (the
-  // last 6 months) and bucket them three ways for the client's toggle. The
-  // trend counts quotations CREATED (default — presales/mixed) or deals WON
-  // (sales lens); the date column + filter swap accordingly.
-  const trendStart = new Date();
-  trendStart.setMonth(trendStart.getMonth() - 6);
-  trendStart.setDate(1);
-  const trendCutoff = trendStart.toISOString().slice(0, 10); // YYYY-MM-DD
-
-  // All five aggregates are independent reads over `quotations` and the
-  // entity tables — dispatch them in ONE concurrent batch. They used to run
-  // sequentially, and on D1 (one HTTPS round-trip per query) that alone made
-  // the dashboard take ~5× the latency of a single query.
-  const [kpiRows, trendDates, outcomeRows, statusRows, approvalRows] =
-    await Promise.all([
-      q`
-    select
-      (select count(*) from quotations
-        where deleted_at is null
-          and owner_id = any(${scope}::int[]))::int as quotations,
-      (select count(*) from client_folders
-        where deleted_at is null
-          and owner_id = any(${scope}::int[]))::int as clients,
-      (select count(*) from companies
-        where deleted_at is null
-          and owner_id = any(${scope}::int[]))::int as companies,
-      (select count(*) from projects
-        where deleted_at is null
-          and owner_id = any(${scope}::int[]))::int as projects
-  ` as Promise<
-        Array<{
-          quotations: number;
-          clients: number;
-          companies: number;
-          projects: number;
-        }>
-      >,
-      (salesLens
-        ? q`
-          select coalesce(sales_outcome_at, updated_at) as d
-          from quotations
-          where deleted_at is null
-            and sales_outcome_by = ${user.id}
-            and (sales_outcome = 'accepted' or transferred_at is not null)
-            and coalesce(sales_outcome_at, updated_at) >= ${trendCutoff}
-        `
-        : q`
-          select created_at as d
-          from quotations
-          where deleted_at is null
-            and owner_id = any(${scope}::int[])
-            and created_at >= ${trendCutoff}
-        `) as Promise<Array<{ d: string | null }>>,
-      (salesLens
-        ? q`
-          select
-            count(*) filter (where sales_outcome = 'accepted' or transferred_at is not null) as won,
-            count(*) filter (where sales_outcome = 'rejected') as lost,
-            count(*) filter (where sales_outcome = 'held' and transferred_at is null) as held
-          from quotations
-          where deleted_at is null and sales_outcome_by = ${user.id}
-        `
-        : q`
-          select
-            count(*) filter (where sales_outcome = 'accepted' or transferred_at is not null) as won,
-            count(*) filter (where sales_outcome = 'rejected') as lost,
-            count(*) filter (where sales_outcome = 'held' and transferred_at is null) as held
-          from quotations
-          where deleted_at is null and owner_id = any(${scope}::int[])
-        `) as Promise<Array<{ won: number; lost: number; held: number }>>,
-      q`
-    select coalesce(nullif(status, ''), 'active') as name, count(*)::int as value
-    from quotations
-    where deleted_at is null
-      and owner_id = any(${scope}::int[])
-    group by 1
-    order by value desc
-  ` as Promise<Array<{ name: string; value: number }>>,
-      q`
-    select
-      count(*) filter (where approved_at is not null)::int as approved,
-      count(*) filter (where rejected_at is not null)::int as rejected,
-      count(*) filter (where approved_at is null and rejected_at is null)::int as pending
-    from quotations
-    where deleted_at is null
-      and owner_id = any(${scope}::int[])
-  ` as Promise<Array<{ approved: number; rejected: number; pending: number }>>,
-    ]);
-  const kpi = kpiRows[0];
-
-  const monthly = bucketTrend(trendDates, "month", 6);
-  const weekly = bucketTrend(trendDates, "week", 12);
-  const daily = bucketTrend(trendDates, "day", 30);
-
-  const data: DashboardData = {
-    kpis: {
-      // In the sales lens the lead KPI is "Deals won" (their closed deals),
-      // since a salesperson owns ~no quotations.
-      quotations: salesLens ? Number(outcomeRows[0].won) : kpi.quotations,
-      clients: kpi.clients,
-      companies: kpi.companies,
-      projects: kpi.projects,
-      pendingApprovals,
-    },
-    monthly,
-    weekly,
-    daily,
-    outcomes: {
-      won: Number(outcomeRows[0].won),
-      lost: Number(outcomeRows[0].lost),
-      held: Number(outcomeRows[0].held),
-    },
-    status: statusRows.map((r) => ({
-      name: r.name.charAt(0).toUpperCase() + r.name.slice(1),
-      value: Number(r.value),
-    })),
-    approvals: {
-      approved: Number(approvalRows[0].approved),
-      pending: Number(approvalRows[0].pending),
-      rejected: Number(approvalRows[0].rejected),
-    },
+  // A salesperson SELLS — they don't author quotations — so their block is
+  // about deals won and win rate. Presales (and any CRM user who isn't
+  // sales, or anyone with no grant at all) get the quotations block.
+  const roles = {
+    presales: isPresales || (isCrm && !isSales) || (!isCrm && !isProjects && !isStorage),
+    sales: isSales,
+    projects: isProjects,
+    storage: isStorage,
   };
 
+  const me = user.id;
+  const [crm, presales, sales, projects, storage] = await Promise.all([
+    roles.presales || roles.sales ? loadCrmCounts(q, me) : null,
+    roles.presales ? loadPresales(q, me, cutoff) : null,
+    roles.sales ? loadSales(q, me, cutoff) : null,
+    roles.projects ? loadProjects(q, me, isProjectsManager, cutoff) : null,
+    roles.storage ? loadStorage(q, cutoff) : null,
+  ]);
+
   return (
-    <div className="min-h-screen bg-magic-soft/40">
-      <TopBar user={user} />
-      {/* Keep the KPI counts in step with the database: without this, Next's
-          client-side Router Cache can serve a stale RSC payload when the user
-          navigates back after deleting a quotation/client/company/project, so
-          the "removed everything" numbers appeared to linger. Mirrors the
-          admin / execution / storage dashboards above. */}
-      <RouteRefresher renderedAt={renderedAt} />
-      <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
-        <DashboardClient
-          data={data}
-          greetingName={user.display_name || user.username}
-          showApprovals={isSalesManager}
-          showOutcomes={isSales}
-          canCreateLead={isSales}
-          primaryKpiLabel={salesLens ? "Deals won" : "Quotations"}
-          chartTitle={salesLens ? "Deals won" : "Quotations created"}
-          chartNoun={salesLens ? "Deals won" : "Quotations"}
-        />
-      </main>
-    </div>
+    <Shell user={user} renderedAt={renderedAt}>
+      <RoleDashboard
+        name={name}
+        data={{
+          crm,
+          presales: presales ?? undefined,
+          sales: sales ?? undefined,
+          projects: projects ?? undefined,
+          storage: storage ?? undefined,
+        }}
+      />
+    </Shell>
   );
 }

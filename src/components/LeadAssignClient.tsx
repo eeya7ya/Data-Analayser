@@ -243,7 +243,7 @@ export default function LeadAssignClient({ leadId }: { leadId: number }) {
   }
   if (!lead) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 shadow-sm">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 shadow-sm">
         <PageLoader label="Loading lead…" />
       </div>
     );
@@ -254,23 +254,23 @@ export default function LeadAssignClient({ leadId }: { leadId: number }) {
   if (done) {
     return (
       <div className="space-y-4">
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-5 shadow-sm">
+        <div className="rounded-2xl border border-tone-200 bg-tone-50 px-5 py-5 shadow-sm">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
+            <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-tone-500 text-white">
               ✓
             </div>
             <div>
-              <h3 className="text-base font-bold text-emerald-900">
+              <h3 className="text-base font-bold text-tone-900">
                 {lead.ref} is filed and claimed.
               </h3>
-              <p className="mt-1 text-sm text-emerald-900/80">
+              <p className="mt-1 text-sm text-tone-900/80">
                 The lead now lives under your presales tree. The sales
                 requester has been notified that you picked it up.
               </p>
             </div>
           </div>
         </div>
-        <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
           <p className="text-sm text-magic-ink/70">Where would you like to go?</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {done.folder_id && (
@@ -311,7 +311,7 @@ export default function LeadAssignClient({ leadId }: { leadId: number }) {
   return (
     <div className="space-y-5">
       {alreadyAssigned && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="rounded-xl border border-warm-300 bg-warm-50 px-4 py-3 text-sm text-warm-900">
           Heads up — this lead is already in progress with{" "}
           <span className="font-semibold">
             {lead.assigned_to_username || "another presales user"}
@@ -320,7 +320,7 @@ export default function LeadAssignClient({ leadId }: { leadId: number }) {
         </div>
       )}
 
-      <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="font-mono text-xs font-semibold text-magic-red">
             {lead.ref}
@@ -409,7 +409,7 @@ export default function LeadAssignClient({ leadId }: { leadId: number }) {
         })()}
       </div>
 
-      <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
         <Segmented
           value={kind}
           onChange={(v) => setKind(v as "individual" | "company")}

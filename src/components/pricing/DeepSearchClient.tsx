@@ -155,7 +155,7 @@ export default function DeepSearchClient() {
           <ChevronLeft className="h-3.5 w-3.5" />
           Dashboard
         </Link>
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-600">
+        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-tone-600">
           <ScanSearch className="h-3.5 w-3.5" />
           Deep Search
         </div>
@@ -178,7 +178,7 @@ export default function DeepSearchClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search an item model (e.g. cable, LED panel)…"
-            className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-800 placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+            className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-10 pr-10 text-sm text-gray-800 placeholder-gray-400 focus:border-tone-400 focus:outline-none focus:ring-2 focus:ring-tone-400/20"
           />
           {loading ? (
             <span className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -200,7 +200,7 @@ export default function DeepSearchClient() {
           <Select
             value={sort}
             onChange={(next) => setSort(next as SortKey)}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm text-gray-700 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+            className="rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm text-gray-700 focus:border-tone-400 focus:outline-none focus:ring-2 focus:ring-tone-400/20"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -267,7 +267,7 @@ export default function DeepSearchClient() {
                   <tr
                     key={hit.lineId}
                     onClick={() => goToProject(hit)}
-                    className="cursor-pointer border-b border-gray-50 transition-colors last:border-0 hover:bg-cyan-50/40"
+                    className="cursor-pointer border-b border-gray-50 transition-colors last:border-0 hover:bg-tone-50/40"
                   >
                     <td className="px-4 py-3">
                       <div className="font-medium text-gray-800">
@@ -286,7 +286,7 @@ export default function DeepSearchClient() {
                         {hit.projectName}
                         {(hit.parentProjectId != null ||
                           hit.revisionNumber > 1) && (
-                          <span className="rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-700">
+                          <span className="rounded-full bg-tone-50 px-1.5 py-0.5 text-[10px] font-semibold text-tone-700">
                             v{hit.revisionNumber}
                           </span>
                         )}

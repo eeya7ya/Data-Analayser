@@ -13,6 +13,11 @@ import SideNav from "@/components/SideNav";
 import HelpCenter from "@/components/HelpCenter";
 import AppFooter from "@/components/AppFooter";
 import WhatsNewPopup, { resetWhatsNew } from "@/components/WhatsNewPopup";
+import { BrandTick } from "@/components/dashboard/kit";
+
+/** Round glass icon button shared by every control in the bar. */
+const ICON_BTN =
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-white/80 text-magic-charcoal/80 shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:border-magic-red/30 hover:bg-white hover:text-magic-red";
 
 interface ModuleRole {
   module: string;
@@ -87,8 +92,8 @@ export default function TopBar({ user }: { user: SessionUser }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-xl shadow-[0_1px_0_rgba(17,24,39,0.04),0_10px_30px_-20px_rgba(17,24,39,0.25)]">
-        <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-3 rounded-[22px] border border-white/70 bg-white/70 px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_34px_-20px_rgba(20,20,20,0.35)] backdrop-blur-xl backdrop-saturate-150 sm:px-3">
           <div className="flex min-w-0 items-center gap-2">
             {showBack && (
               <button
@@ -96,24 +101,23 @@ export default function TopBar({ user }: { user: SessionUser }) {
                 onClick={goBack}
                 aria-label="Go back to the previous page"
                 title="Back"
-                className="inline-flex h-9 items-center gap-2 rounded-xl border border-magic-border/70 bg-white/70 px-3 text-magic-ink/80 shadow-sm hover:border-magic-red/40 hover:text-magic-red transition-colors"
+                className={ICON_BTN}
               >
-                <ArrowLeft className="h-4 w-4" />
-                <span className="hidden text-xs font-semibold sm:inline">Back</span>
+                <ArrowLeft className="h-[18px] w-[18px]" />
               </button>
             )}
             <button
               type="button"
               onClick={() => setNavOpen(true)}
               aria-label="Open navigation"
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-magic-border/70 bg-white/70 px-3 text-magic-ink/80 shadow-sm hover:border-magic-red/40 hover:text-magic-red transition-colors"
+              title="Menu"
+              className={ICON_BTN}
             >
-              <Menu className="h-4 w-4" />
-              <span className="hidden text-xs font-semibold sm:inline">Menu</span>
+              <Menu className="h-[18px] w-[18px]" />
             </button>
             <Link
               href="/"
-              className="group flex min-w-0 items-center gap-3"
+              className="group ml-1 flex min-w-0 items-center gap-3"
               aria-label="Magic Tech · Dashboard"
             >
               <Image
@@ -124,8 +128,12 @@ export default function TopBar({ user }: { user: SessionUser }) {
                 priority
                 className="h-8 w-auto object-contain transition-transform group-hover:scale-[1.02] sm:h-9"
               />
-              <span className="hidden rounded-full bg-gradient-to-r from-magic-red/10 to-magic-accent/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-magic-red/80 md:inline-block">
-                Dashboard
+              <span className="hidden items-center gap-3 md:inline-flex">
+                <span aria-hidden className="h-6 w-px bg-black/10" />
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-magic-charcoal/70">
+                  <BrandTick />
+                  Dashboard
+                </span>
               </span>
             </Link>
           </div>
@@ -136,27 +144,33 @@ export default function TopBar({ user }: { user: SessionUser }) {
               onClick={() => setHelpOpen(true)}
               aria-label="Open help center"
               title="Help"
-              className="inline-flex h-9 items-center gap-2 rounded-xl border border-magic-border/70 bg-white/70 px-3 text-magic-ink/80 shadow-sm hover:border-magic-red/40 hover:text-magic-red transition-colors"
+              className={ICON_BTN}
             >
               {/* A question mark reads as "help" at 16px; the lifebuoy's spokes
                   collapsed into an unreadable wheel at this size. */}
-              <HelpCircle className="h-4 w-4" strokeWidth={2.25} />
-              <span className="hidden text-xs font-semibold sm:inline">Help</span>
+              <HelpCircle className="h-[18px] w-[18px]" />
             </button>
             <NotificationsBell />
             <WhatsNewPopup />
-            <span className="ml-1 hidden items-center gap-1.5 rounded-full border border-magic-border/60 bg-white/60 px-3 py-1 text-[11px] font-medium text-magic-ink/70 sm:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {user.display_name || user.username}
-              <span className="text-magic-ink/40">· {user.role}</span>
+            <span className="ml-1 hidden items-center gap-2.5 rounded-full border border-black/[0.06] bg-white/80 py-1 pl-1 pr-4 sm:inline-flex">
+              <span className="relative grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-magic-red to-magic-crimson text-[13px] font-bold uppercase text-white shadow-[0_4px_10px_-4px_rgba(226,35,26,0.6)]">
+                {(user.display_name || user.username || "?").trim().charAt(0)}
+                <span aria-hidden className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-tone-500" />
+              </span>
+              <span className="leading-tight">
+                <span className="block max-w-[10rem] truncate text-[13px] font-semibold text-magic-charcoal">
+                  {user.display_name || user.username}
+                </span>
+                <span className="block text-[11px] capitalize text-magic-graphite">{user.role}</span>
+              </span>
             </span>
             <button
               onClick={logout}
               aria-label="Sign out"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-magic-ink to-magic-ink/80 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:from-magic-red hover:to-magic-red/80 hover:shadow-md"
+              title="Sign out"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-magic-charcoal text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.6)] transition-colors hover:bg-magic-red"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Sign out</span>
+              <LogOut className="h-[18px] w-[18px]" />
             </button>
           </div>
         </div>

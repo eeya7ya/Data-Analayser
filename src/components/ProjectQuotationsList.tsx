@@ -87,11 +87,11 @@ export default function ProjectQuotationsList({
               <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider">
                 <span className="text-magic-ink/50">{row.status}</span>
                 {row.approved_at ? (
-                  <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-300 px-1.5 py-0.5">
+                  <span className="rounded-full bg-tone-50 text-tone-700 border border-tone-300 px-1.5 py-0.5">
                     approved
                   </span>
                 ) : row.rejected_at ? (
-                  <span className="rounded-full bg-amber-50 text-amber-800 border border-amber-300 px-1.5 py-0.5">
+                  <span className="rounded-full bg-warm-50 text-warm-800 border border-warm-300 px-1.5 py-0.5">
                     rejected
                   </span>
                 ) : null}

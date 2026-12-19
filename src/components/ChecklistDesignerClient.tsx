@@ -123,7 +123,7 @@ export default function ChecklistDesignerClient() {
               Checklist Designer
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-magic-ink">Master jobs</h1>
+          <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Master jobs</h1>
           <p className="mt-1 max-w-2xl text-sm text-magic-ink/60">
             Design a reusable checklist for a type of job. When you distribute a
             project and pick a master job, its steps become that project&apos;s
@@ -222,7 +222,7 @@ export default function ChecklistDesignerClient() {
             </button>
             <button
               onClick={closeEditor}
-              className="rounded-xl border border-magic-border bg-white px-4 py-2 text-sm font-medium text-magic-ink/70 hover:bg-magic-soft"
+              className="rounded-2xl border border-black/[0.06] bg-white/90 px-4 py-2 text-sm font-medium text-magic-ink/70 hover:bg-magic-soft"
             >
               Cancel
             </button>
@@ -244,7 +244,7 @@ export default function ChecklistDesignerClient() {
           {templates.map((t) => (
             <div
               key={t.id}
-              className="flex flex-col rounded-2xl border border-magic-border bg-white p-4"
+              className="flex flex-col rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-semibold text-magic-ink">{t.name}</h3>

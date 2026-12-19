@@ -16,6 +16,7 @@ import QuotationRowActions from "@/components/QuotationRowActions";
 import RequestQuotationButton from "@/components/RequestQuotationButton";
 import ProjectDistribution from "@/components/ProjectDistribution";
 import Select from "@/components/Select";
+import TabGlide from "@/components/TabGlide";
 
 interface Project {
   id: number;
@@ -361,7 +362,7 @@ export default function FolderProjectsClient({
   // including its own "No projects yet" empty state.
   if (loadingProjects) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-12 flex items-center justify-center">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-12 flex items-center justify-center">
         <Spinner size={28} label={`Loading ${folderName}…`} />
       </div>
     );
@@ -370,7 +371,7 @@ export default function FolderProjectsClient({
   return (
     <CrmCapsProvider initial={initialCaps}>
     <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-      <aside className="rounded-2xl border border-magic-border bg-white p-4">
+      <aside className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4">
         <div className="flex items-center justify-between gap-2 mb-3">
           <button
             type="button"
@@ -547,7 +548,7 @@ export default function FolderProjectsClient({
             }}
           />
         ) : (
-          <div className="rounded-2xl border border-magic-border bg-white p-8 text-center text-sm text-magic-ink/60">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center text-sm text-magic-ink/60">
             Select a project on the left, or create a new one.
           </div>
         )}
@@ -629,7 +630,7 @@ function NewProjectButton({
       onClick={close}
     >
       <div
-        className="w-full max-w-sm rounded-2xl border border-magic-border bg-white p-5 shadow-2xl"
+        className="w-full max-w-sm rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-xs font-semibold uppercase text-magic-ink/60 mb-3">
@@ -750,7 +751,7 @@ function ProjectPanel({
   }, [tabs, tab]);
 
   return (
-    <div className="rounded-2xl border border-magic-border bg-white">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
       <ProjectHeader
         project={project}
         onProjectUpdate={onProjectUpdate}
@@ -758,13 +759,17 @@ function ProjectPanel({
         canRequestQuotation={caps.canRequestQuotation}
         initialRfq={initialRfq}
       />
-      <div className="border-b border-magic-border px-2 sm:px-4 flex gap-1 overflow-x-auto">
+      <TabGlide
+        variant="underline"
+        className="border-b border-magic-border px-2 sm:px-4 flex gap-1 overflow-x-auto"
+      >
         {tabs.map(([key, label]) => {
           const isActive = tab === key;
           return (
             <button
               key={key}
               type="button"
+              data-glide-active={isActive}
               onClick={() => setTab(key)}
               className={`whitespace-nowrap px-3 sm:px-4 py-2 text-sm font-semibold border-b-2 -mb-px transition-colors ${
                 isActive
@@ -776,7 +781,7 @@ function ProjectPanel({
             </button>
           );
         })}
-      </div>
+      </TabGlide>
       <div className="p-4">
         {tab === "distribution" && (
           <ProjectDistribution projectId={project.id} />
@@ -2002,7 +2007,7 @@ function ProposalsListTab({
         <div
           className={`rounded-md px-3 py-2 text-xs ${
             status.kind === "success"
-              ? "bg-emerald-50 text-emerald-700"
+              ? "bg-tone-50 text-tone-700"
               : "bg-red-50 text-red-700"
           }`}
         >

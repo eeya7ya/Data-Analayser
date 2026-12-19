@@ -84,10 +84,10 @@ export default async function CompanyClientFolderPage({
     !(await userHasAssignedProjectInFolder(user.id, folderId))
   ) {
     return (
-      <div className="min-h-screen bg-magic-soft/40">
+      <div className="mt-page min-h-screen">
         <TopBar user={user} />
         <main className="max-w-3xl mx-auto p-6 text-center">
-          <h1 className="text-xl font-bold text-magic-ink mb-2">
+          <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             You don&apos;t have access to this client
           </h1>
           <Link
@@ -112,7 +112,7 @@ export default async function CompanyClientFolderPage({
     : null;
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10">
         <div className="mb-4">
@@ -137,7 +137,7 @@ export default async function CompanyClientFolderPage({
             </Link>
           </div>
           <div className="mt-1 flex items-center gap-3">
-            <h1 className="text-2xl font-bold text-magic-ink">
+            <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
               {folder.name}
             </h1>
             <EditFolderButton

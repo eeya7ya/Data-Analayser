@@ -9,23 +9,24 @@ import Image from "next/image";
  */
 export default function TopBarSkeleton() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-xl shadow-[0_1px_0_rgba(17,24,39,0.04),0_10px_30px_-20px_rgba(17,24,39,0.25)]">
-      <div className="mx-auto flex max-w-screen-2xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-3 rounded-[22px] border border-white/70 bg-white/70 px-2.5 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_14px_34px_-20px_rgba(20,20,20,0.35)] backdrop-blur-xl sm:px-3">
         <div className="flex items-center gap-2">
-          <span className="h-9 w-[68px] rounded-xl border border-magic-border/70 bg-white/70" />
+          <span className="h-10 w-10 rounded-full border border-black/[0.06] bg-white/80" />
           <Image
             src="/logo.png"
             alt="Magic Tech"
             width={680}
             height={200}
             priority
-            className="h-9 w-auto object-contain"
+            className="ml-1 h-8 w-auto object-contain sm:h-9"
           />
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-9 w-9 rounded-full border border-magic-border/60 bg-white/60" />
-          <span className="h-6 w-28 rounded-full bg-magic-soft/60 animate-pulse" />
-          <span className="h-7 w-20 rounded-xl bg-magic-ink/80" />
+          <span className="h-10 w-10 rounded-full border border-black/[0.06] bg-white/80" />
+          <span className="h-10 w-10 rounded-full border border-black/[0.06] bg-white/80" />
+          <span className="hidden h-10 w-36 animate-pulse rounded-full bg-black/[0.05] sm:block" />
+          <span className="h-10 w-10 rounded-full bg-magic-charcoal" />
         </div>
       </div>
     </header>

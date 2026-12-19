@@ -139,16 +139,15 @@ export async function POST(req: Request) {
     let recipientId: number | null = null;
     const chosenSalesId = Number(body.sales_user_id);
     if (Number.isInteger(chosenSalesId) && chosenSalesId > 0) {
-      // Only a real salesperson / sales manager (or an admin) may be chosen —
-      // mirrors the list the picker is populated from (/api/leads/users).
+      // Only a real salesperson / sales manager may be chosen — mirrors the
+      // list the picker is populated from (/api/leads/users?role=sales).
       const okRows = (await q`
         select u.id
         from users u
-        left join user_module_roles r
+        join user_module_roles r
           on r.user_id = u.id and r.revoked_at is null
         where u.id = ${chosenSalesId}
-          and (u.role = 'admin'
-               or (r.module = 'crm' and r.role in ('sales', 'sales_manager')))
+          and r.module = 'crm' and r.role in ('sales', 'sales_manager')
         limit 1
       `) as Array<{ id: number }>;
       if (okRows.length === 0) {

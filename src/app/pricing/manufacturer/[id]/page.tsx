@@ -18,7 +18,7 @@ export default async function PricingManufacturerPage() {
     redirect("/");
   }
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <PricingAuthProvider>
         <ManufacturerWorkspaceClient />

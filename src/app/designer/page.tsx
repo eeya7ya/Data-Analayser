@@ -5,6 +5,7 @@ import Designer from "@/components/Designer";
 import DesignerShell from "@/components/DesignerShell";
 import TopBar from "@/components/TopBar";
 import BackButton from "@/components/BackButton";
+import DesignerHeader from "@/components/DesignerHeader";
 import { getAppSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -77,7 +78,7 @@ export default async function DesignerPage({
     }
     if (!Number.isFinite(quotationId) || quotationId <= 0) {
       return (
-        <div className="min-h-screen bg-magic-soft/40">
+        <div className="mt-page min-h-screen">
           <TopBar user={user} />
           <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10">
             <p className="text-sm text-magic-ink/70">Quotation not found.</p>
@@ -87,25 +88,15 @@ export default async function DesignerPage({
     }
     const appSettings = await settingsPromise;
     return (
-      <div className="min-h-screen bg-magic-soft/40 print-root">
+      <div className="mt-page min-h-screen print-root">
         <div className="no-print">
           <TopBar user={user} />
         </div>
-        <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10 print-main">
-          <header className="mb-6 no-print">
-            <BackButton
-              fallbackHref="/crm"
-              fallbackLabel="Back"
-              className="mb-2"
-            />
-            <h1 className="text-2xl font-bold text-magic-ink">
-              Editing quotation #{quotationId}
-            </h1>
-            <p className="text-sm text-magic-ink/70">
-              Edit the quotation below. Changes are saved when you click Save
-              updates.
-            </p>
-          </header>
+        <main className="max-w-screen-2xl mx-auto px-4 pt-7 pb-6 sm:px-6 lg:px-10 print-main">
+          <DesignerHeader
+            title={`Editing quotation #${quotationId}`}
+            subtitle="Edit the quotation below. Changes are saved when you click Save updates."
+          />
           {/* `key={quotationId}` forces a full remount when the user
               navigates between two saved quotations (e.g.
               /designer?id=32 → /designer?id=33). Without the key, the
@@ -127,11 +118,11 @@ export default async function DesignerPage({
           {/* Bottom "back to previous page" affordance — returns the user to
               wherever they drilled in from (the quotations list / project),
               falling back to the CRM hub when there's no history to pop. */}
-          <div className="no-print mt-8 flex justify-center border-t border-magic-border/60 pt-5">
+          <div className="no-print mt-8 flex justify-center border-t border-black/[0.06] pt-5">
             <BackButton
               fallbackHref="/crm"
               fallbackLabel="Back to previous page"
-              className="rounded-lg border border-magic-border px-4 py-2 hover:bg-magic-soft"
+              className="rounded-xl border border-black/[0.08] bg-white/85 px-4 py-2 !text-[13px] font-semibold !text-magic-charcoal hover:bg-white"
             />
           </div>
         </main>
@@ -173,25 +164,15 @@ export default async function DesignerPage({
   // "Designer" feel like it dumped you on the clients list.
 
   return (
-    <div className="min-h-screen bg-magic-soft/40 print-root">
+    <div className="mt-page min-h-screen print-root">
       <div className="no-print">
         <TopBar user={user} />
       </div>
-      <main className="max-w-screen-2xl mx-auto px-6 py-6 lg:px-10 print-main">
-        <header className="mb-6 no-print">
-          <BackButton
-            fallbackHref="/crm"
-            fallbackLabel="Back"
-            className="mb-2"
-          />
-          <h1 className="text-2xl font-bold text-magic-ink">
-            Quotation Designer
-          </h1>
-          <p className="text-sm text-magic-ink/70">
-            Build and edit your quotation. Choose a pricing category, modify
-            the table, and save when ready.
-          </p>
-        </header>
+      <main className="max-w-screen-2xl mx-auto px-4 pt-7 pb-6 sm:px-6 lg:px-10 print-main">
+        <DesignerHeader
+          title="Quotation Designer"
+          subtitle="Build and edit your quotation. Choose a pricing category, modify the table, and save when ready."
+        />
         <Designer
           user={user}
           initialFolderId={initialFolderId}
@@ -200,11 +181,11 @@ export default async function DesignerPage({
           appSettings={await settingsPromise}
         />
         {/* Bottom "back to previous page" affordance for the create flow. */}
-        <div className="no-print mt-8 flex justify-center border-t border-magic-border/60 pt-5">
+        <div className="no-print mt-8 flex justify-center border-t border-black/[0.06] pt-5">
           <BackButton
             fallbackHref="/crm"
             fallbackLabel="Back to previous page"
-            className="rounded-lg border border-magic-border px-4 py-2 hover:bg-magic-soft"
+            className="rounded-xl border border-black/[0.08] bg-white/85 px-4 py-2 !text-[13px] font-semibold !text-magic-charcoal hover:bg-white"
           />
         </div>
       </main>

@@ -82,26 +82,26 @@ interface CurrentUser {
 
 const PRIORITY_TONE: Record<string, string> = {
   low: "border-slate-200 bg-slate-50 text-slate-700",
-  normal: "border-sky-200 bg-sky-50 text-sky-800",
-  high: "border-amber-300 bg-amber-50 text-amber-800",
+  normal: "border-tone-200 bg-tone-50 text-tone-800",
+  high: "border-warm-300 bg-warm-50 text-warm-800",
   urgent: "border-red-300 bg-red-50 text-red-800",
 };
 
 const STATUS_TONE: Record<string, string> = {
-  new: "border-sky-200 bg-sky-50 text-sky-800",
-  in_progress: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  new: "border-tone-200 bg-tone-50 text-tone-800",
+  in_progress: "border-tone-200 bg-tone-50 text-tone-800",
 };
 
 /** Map of verb → tailwind background for the timeline icon dot. */
 const VERB_TONE: Record<string, string> = {
-  created: "bg-sky-500",
-  claimed: "bg-emerald-500",
-  claimed_with_assignment: "bg-emerald-500",
-  released: "bg-amber-500",
-  reclaimed: "bg-emerald-500",
+  created: "bg-tone-500",
+  claimed: "bg-tone-500",
+  claimed_with_assignment: "bg-tone-500",
+  released: "bg-warm-500",
+  reclaimed: "bg-tone-500",
   quotation_sent_to_sales: "bg-magic-red",
-  quotation_accepted: "bg-emerald-500",
-  quotation_change_requested: "bg-amber-500",
+  quotation_accepted: "bg-tone-500",
+  quotation_change_requested: "bg-warm-500",
 };
 
 const VERB_LABEL: Record<string, string> = {
@@ -198,7 +198,7 @@ export default function LeadDetailClient({ leadId }: { leadId: number }) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 shadow-sm">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 shadow-sm">
         <PageLoader label="Loading the lead…" />
       </div>
     );
@@ -235,7 +235,7 @@ export default function LeadDetailClient({ leadId }: { leadId: number }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       <div className="space-y-4 lg:col-span-2">
         {/* ── Lead header card ─────────────────────────────────────────── */}
-        <div className="overflow-hidden rounded-2xl border border-magic-border bg-white shadow-sm">
+        <div className="overflow-hidden rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl">
           <div className="border-b border-magic-border/60 bg-gradient-to-br from-magic-soft/60 via-white to-white px-6 py-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
@@ -376,7 +376,7 @@ export default function LeadDetailClient({ leadId }: { leadId: number }) {
         <LeadLifecycleMap lead={lead} />
 
         {/* ── Timeline card ────────────────────────────────────────────── */}
-        <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+        <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
           <div className="mb-4 flex items-baseline justify-between">
             <h3 className="text-sm font-bold uppercase tracking-wide text-magic-ink/70">
               Timeline
@@ -491,14 +491,14 @@ function OwnershipPanel({
   }
 
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
       <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-magic-ink/70">
         Ownership
       </h3>
 
       {isUnclaimed ? (
         <>
-          <p className="rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-800">
+          <p className="rounded-lg bg-tone-50 px-3 py-2 text-xs text-tone-800">
             This lead is unclaimed and sitting in the shared queue.
           </p>
           {canClaim ? (
@@ -517,7 +517,7 @@ function OwnershipPanel({
         </>
       ) : (
         <>
-          <p className="rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+          <p className="rounded-lg bg-tone-50 px-3 py-2 text-xs text-tone-800">
             {isOwner ? (
               <>You&apos;re working on this lead.</>
             ) : (
@@ -569,12 +569,12 @@ function PresalesFilingPanel({
 }) {
   const filed = Boolean(lead.folder_id && lead.project_id);
   return (
-    <div className="rounded-2xl border border-magic-border bg-white p-5 shadow-sm">
+    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-sm">
       <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-magic-ink/70">
         Presales filing
       </h3>
       {filed ? (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-3 text-xs text-emerald-900">
+        <div className="rounded-lg border border-tone-200 bg-tone-50 px-3 py-3 text-xs text-tone-900">
           <div className="grid grid-cols-1 gap-1.5">
             <TreeRow
               label={lead.company_id ? "Company" : "Individual"}
@@ -587,7 +587,7 @@ function PresalesFilingPanel({
           </div>
         </div>
       ) : (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+        <p className="rounded-lg bg-warm-50 px-3 py-2 text-xs text-warm-900">
           This lead hasn&apos;t been filed yet. Pick (or create) a presales
           Company / Individual → Client → Project tree to get going.
         </p>
@@ -621,10 +621,10 @@ function PresalesFilingPanel({
 function TreeRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-2">
-      <span className="w-20 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-emerald-700/70">
+      <span className="w-20 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-tone-700/70">
         {label}
       </span>
-      <span className="truncate text-sm font-semibold text-emerald-900">
+      <span className="truncate text-sm font-semibold text-tone-900">
         {value}
       </span>
     </div>

@@ -97,7 +97,7 @@ export default function SyslogPanel({ readOnly = false }: { readOnly?: boolean }
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-magic-border bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-black/[0.06] bg-white/90">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-magic-border text-left text-xs text-magic-ink/50">

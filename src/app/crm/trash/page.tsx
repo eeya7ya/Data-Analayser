@@ -18,7 +18,7 @@ export default async function CrmTrashPage() {
   await ensureSchema();
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-5xl mx-auto px-6 py-8 lg:px-10 space-y-5">
         <div>
@@ -35,7 +35,7 @@ export default async function CrmTrashPage() {
               Companies
             </Link>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">Trash</h1>
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">Trash</h1>
           <p className="mt-1 text-sm text-magic-ink/60">
             Restore a deleted company, client or quotation — or remove it for
             good. Nothing here auto-purges.

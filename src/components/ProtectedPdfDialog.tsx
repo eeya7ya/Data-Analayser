@@ -107,7 +107,7 @@ export default function ProtectedPdfDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="protected-pdf-title"
-        className="w-full max-w-lg rounded-2xl border border-magic-border bg-white p-5 shadow-xl"
+        className="w-full max-w-lg rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-xl"
       >
         <h3
           id="protected-pdf-title"
@@ -208,7 +208,7 @@ export default function ProtectedPdfDialog({
 
         {error && <p className="mt-3 text-xs text-red-700">{error}</p>}
         {done && (
-          <p className="mt-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+          <p className="mt-3 rounded-md border border-tone-200 bg-tone-50 px-3 py-2 text-xs text-tone-800">
             Downloaded <b>{done}</b>.
             {password && (
               <>

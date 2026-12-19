@@ -88,7 +88,7 @@ export default function MoveToFolder({
       <button
         onClick={() => setOpen(!open)}
         disabled={loading}
-        className="text-blue-600 text-xs hover:underline disabled:opacity-50"
+        className="text-tone-600 text-xs hover:underline disabled:opacity-50"
         title="Move to folder"
       >
         {loading ? "Moving…" : "Move"}
@@ -130,7 +130,7 @@ export default function MoveToFolder({
               <button
                 onClick={createAndMove}
                 disabled={newFolderLoading || !newFolderName.trim()}
-                className="text-xs text-green-600 hover:underline disabled:opacity-50"
+                className="text-xs text-tone-600 hover:underline disabled:opacity-50"
               >
                 {newFolderLoading ? "…" : "Go"}
               </button>
@@ -138,7 +138,7 @@ export default function MoveToFolder({
           ) : (
             <button
               onClick={() => setCreatingNew(true)}
-              className="w-full text-left px-3 py-1.5 text-blue-600 hover:bg-magic-header flex items-center gap-1"
+              className="w-full text-left px-3 py-1.5 text-tone-600 hover:bg-magic-header flex items-center gap-1"
             >
               <svg
                 className="w-3.5 h-3.5"

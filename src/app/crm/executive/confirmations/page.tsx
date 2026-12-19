@@ -51,7 +51,7 @@ export default async function ExecutiveConfirmationsPage() {
   `) as ExecItem[];
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-3xl space-y-5 px-6 py-8 lg:px-10">
         <div>
@@ -65,7 +65,7 @@ export default async function ExecutiveConfirmationsPage() {
             </Link>{" "}
             <span>→</span> Executive
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-magic-ink">
+          <h1 className="mt-1 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
             Confirmations
           </h1>
           <p className="mt-0.5 text-sm text-magic-ink/60">

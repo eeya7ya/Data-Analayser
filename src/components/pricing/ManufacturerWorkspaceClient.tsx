@@ -7,6 +7,7 @@ import { ChevronLeft, Factory, Pencil, Check, X } from "@/lib/icons";
 import { PricingSheet } from "@/components/pricing/PricingSheet";
 import { GlobalProjectSearch } from "@/components/pricing/GlobalProjectSearch";
 import { ManufacturerBackup } from "@/components/pricing/ManufacturerBackup";
+import { BrandTick, IconTile } from "@/components/dashboard/kit";
 
 interface Manufacturer {
   id: number;
@@ -77,78 +78,75 @@ export default function ManufacturerWorkspaceClient() {
   if (!loading && !manufacturer) return null;
 
   return (
-    <div className="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex items-center gap-2 text-sm">
-        <Link
-          href="/pricing"
-          className="flex items-center gap-1 text-gray-400 transition-colors hover:text-gray-700"
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-          Pricing dashboard
-        </Link>
-        <span className="text-gray-300">/</span>
-        {loading ? (
-          <span className="h-4 w-32 animate-pulse rounded bg-gray-200" />
-        ) : (
-          <span className="text-gray-700">{manufacturer!.name}</span>
-        )}
-      </div>
+    <div className="mx-auto max-w-[1400px] space-y-5 px-4 pb-14 pt-7 sm:px-6 lg:px-10">
+      {/* Page heading — dashboard style: red double-tick eyebrow back to the
+          pricing dashboard, big charcoal manufacturer name, tools on the right. */}
+      <header className="flex flex-wrap items-end justify-between gap-4 pb-1">
+        <div className="min-w-0">
+          <Link
+            href="/pricing"
+            className="group flex h-4 items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-magic-graphite transition-colors hover:text-magic-red"
+          >
+            <BrandTick />
+            <ChevronLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+            Pricing dashboard
+          </Link>
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 ring-1 ring-cyan-200">
-            <Factory className="h-5 w-5 text-cyan-600" />
-          </div>
-
-          {loading ? (
-            <div className="h-8 w-48 animate-pulse rounded-lg bg-gray-200" />
-          ) : editing ? (
-            <div className="flex items-center gap-2">
-              <input
-                autoFocus
-                type="text"
-                value={editName}
-                onChange={(e) => setEditName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleSaveName();
-                  if (e.key === "Escape") {
+          <div className="mt-3 flex items-center gap-3">
+            <IconTile icon={Factory} tone="dark" />
+            {loading ? (
+              <div className="h-8 w-48 animate-pulse rounded-lg bg-black/[0.06]" />
+            ) : editing ? (
+              <div className="flex items-center gap-2">
+                <input
+                  autoFocus
+                  type="text"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSaveName();
+                    if (e.key === "Escape") {
+                      setEditing(false);
+                      setEditName(manufacturer!.name);
+                    }
+                  }}
+                  className="rounded-xl border border-black/[0.1] bg-white px-3 py-1.5 text-xl font-bold text-magic-charcoal focus:border-black/20 focus:outline-none focus:ring-4 focus:ring-black/[0.04]"
+                />
+                <button
+                  onClick={handleSaveName}
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-magic-charcoal text-white hover:bg-black"
+                >
+                  <Check className="h-4 w-4" />
+                </button>
+                <button
+                  onClick={() => {
                     setEditing(false);
                     setEditName(manufacturer!.name);
-                  }
-                }}
-                className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-lg font-bold text-gray-900 focus:border-cyan-400 focus:outline-none"
-              />
-              <button
-                onClick={handleSaveName}
-                className="rounded-md p-1.5 text-emerald-600 hover:bg-emerald-50"
-              >
-                <Check className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => {
-                  setEditing(false);
-                  setEditName(manufacturer!.name);
-                }}
-                className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-gray-900">{manufacturer!.name}</h1>
-              <button
-                onClick={() => setEditing(true)}
-                className="rounded-md p-1.5 text-gray-300 transition-colors hover:bg-gray-100 hover:text-gray-600"
-              >
-                <Pencil className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
+                  }}
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white text-magic-graphite hover:text-magic-charcoal"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 className="truncate text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[30px]">
+                  {manufacturer!.name}
+                </h1>
+                <button
+                  onClick={() => setEditing(true)}
+                  title="Rename"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-magic-graphite/60 transition-colors hover:bg-white hover:text-magic-charcoal"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {!loading && manufacturer && (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <GlobalProjectSearch
               currentManufacturerId={id}
               currentOwnerUserId={ownerUserId}
@@ -173,7 +171,7 @@ export default function ManufacturerWorkspaceClient() {
             />
           </div>
         )}
-      </div>
+      </header>
 
       <PricingSheet
         manufacturerId={id}

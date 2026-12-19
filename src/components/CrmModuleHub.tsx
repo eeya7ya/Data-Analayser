@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
   Briefcase,
   ClipboardList,
   Boxes,
@@ -12,10 +13,19 @@ import {
   Building2,
   User,
   BadgeCheck,
+  TrendingUp,
+  Inbox,
+  KeyRound,
+  ListChecks,
+  GitCompare,
+  Users,
   type LucideIcon,
 } from "@/lib/icons";
 import CrmSearch from "@/components/CrmSearch";
 import HelpTip from "@/components/HelpTip";
+import TabGlide from "@/components/TabGlide";
+import { BrandTick, IconTile } from "@/components/dashboard/kit";
+import { GLASS } from "@/components/dashboard/glass";
 
 /**
  * The CRM hub. Tools are the role lifecycles (Sales / Presales /
@@ -66,57 +76,19 @@ type TabId =
   | "pricing"
   | "executive";
 
-interface Tone {
-  chip: string;
-  grad: string;
-  border: string;
-  text: string;
-  solid: string;
-}
-
-const TONES: Record<TabId, Tone> = {
-  sales: {
-    chip: "bg-indigo-100 text-indigo-600",
-    grad: "from-indigo-50",
-    border: "hover:border-indigo-400",
-    text: "text-indigo-600",
-    solid: "bg-indigo-600",
-  },
-  presales: {
-    chip: "bg-cyan-100 text-cyan-600",
-    grad: "from-cyan-50",
-    border: "hover:border-cyan-400",
-    text: "text-cyan-600",
-    solid: "bg-cyan-600",
-  },
-  storage: {
-    chip: "bg-amber-100 text-amber-600",
-    grad: "from-amber-50",
-    border: "hover:border-amber-400",
-    text: "text-amber-600",
-    solid: "bg-amber-500",
-  },
-  projects: {
-    chip: "bg-violet-100 text-violet-600",
-    grad: "from-violet-50",
-    border: "hover:border-violet-400",
-    text: "text-violet-600",
-    solid: "bg-violet-600",
-  },
-  pricing: {
-    chip: "bg-emerald-100 text-emerald-600",
-    grad: "from-emerald-50",
-    border: "hover:border-emerald-400",
-    text: "text-emerald-600",
-    solid: "bg-emerald-600",
-  },
-  executive: {
-    chip: "bg-rose-100 text-rose-600",
-    grad: "from-rose-50",
-    border: "hover:border-rose-400",
-    text: "text-rose-600",
-    solid: "bg-rose-600",
-  },
+/** Icon for each workflow card, keyed by where it leads. */
+const ENTRY_ICON: Record<string, LucideIcon> = {
+  "/crm/pipeline": TrendingUp,
+  "/crm/received": Inbox,
+  "/leads": Users,
+  "/pricing": Tags,
+  "/crm/presales/pricing-access": KeyRound,
+  "/crm/storage": Boxes,
+  "/projects": FolderKanban,
+  "/projects/handoffs": ClipboardList,
+  "/projects/checklist-designer": ListChecks,
+  "/pricing/compare": GitCompare,
+  "/crm/executive/confirmations": BadgeCheck,
 };
 
 const TAB_META: Record<TabId, { label: string; icon: LucideIcon; blurb: string }> = {
@@ -306,8 +278,8 @@ export default function CrmModuleHub({
 
   if (tools.length === 0) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
-        <p className="text-sm text-magic-ink/60">
+      <div className={`${GLASS} p-8 text-center`}>
+        <p className="text-sm text-magic-graphite">
           No CRM tools are assigned to your account yet. Ask an admin for a role.
         </p>
       </div>
@@ -317,29 +289,31 @@ export default function CrmModuleHub({
   // Tool picker — only when more than one tool is available.
   if (tab === null) {
     return (
-      <div>
-        <p className="mb-3 flex items-center gap-1.5 text-sm font-semibold text-magic-ink/70">
-          Pick a tool to get started
-          <HelpTip id="crm.tools" />
-        </p>
+      <div className="space-y-3">
+        <SectionTitle label="Pick a tool" help="crm.tools" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((id) => {
+          {tools.map((id, i) => {
             const Icon = TAB_META[id].icon;
-            const tone = TONES[id];
+            const n = entryCards[id].length;
             return (
               <button
                 key={id}
+                type="button"
                 onClick={() => setTab(id)}
-                className={`group flex flex-col items-start rounded-2xl border border-magic-border bg-gradient-to-br ${tone.grad} to-white p-5 text-left shadow-mt-soft transition-all ${tone.border} hover:shadow-mt-lift`}
+                className={`${GLASS} group relative flex flex-col items-start overflow-hidden p-5 text-left transition-all hover:-translate-y-0.5 hover:bg-white/75`}
               >
-                <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${tone.chip}`}>
-                  <Icon className="h-5 w-5" />
+                <span className="pointer-events-none absolute right-4 top-3 text-[76px] font-black leading-none text-black/[0.04]">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-magic-ink">
-                  {TAB_META[id].label}
-                </h3>
-                <p className="mt-1 text-sm text-magic-ink/60">{TAB_META[id].blurb}</p>
-                <span className={`mt-3 text-xs font-semibold ${tone.text}`}>Open →</span>
+                <IconTile icon={Icon} tone={i === 0 ? "red" : "dark"} />
+                <h3 className="mt-4 text-[17px] font-semibold text-magic-charcoal">{TAB_META[id].label}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-magic-graphite">{TAB_META[id].blurb}</p>
+                <div className="mt-5 flex w-full items-center justify-between">
+                  <span className="rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-magic-graphite ring-1 ring-black/[0.05]">
+                    {n} {n === 1 ? "tool" : "tools"}
+                  </span>
+                  <ArrowBubble />
+                </div>
               </button>
             );
           })}
@@ -347,8 +321,6 @@ export default function CrmModuleHub({
       </div>
     );
   }
-
-  const tone = TONES[tab];
 
   // Client cards (Company / Individual) are for people who OWN client work —
   // sales, presales, and project managers who distribute. A pure technician /
@@ -363,33 +335,52 @@ export default function CrmModuleHub({
     <div className="space-y-5">
       {/* Tab strip — only meaningful when the user has more than one tool. */}
       {multiTool && (
-        <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-magic-border bg-white/70 p-1.5 backdrop-blur-sm">
+        <TabGlide
+          role="tablist"
+          ariaLabel="CRM tools"
+          className={`${GLASS} flex items-center gap-1 overflow-x-auto !rounded-2xl p-1.5`}
+          hoverClassName="bg-white ring-1 ring-black/[0.06] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.35)]"
+        >
           <button
+            type="button"
             onClick={() => setTab(null)}
-            className="inline-flex items-center gap-1 rounded-xl px-2.5 py-2 text-sm font-semibold text-magic-ink/60 hover:bg-magic-soft hover:text-magic-ink transition-colors"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl px-3 py-2.5 text-sm font-semibold text-magic-graphite transition-colors hover:bg-white/70 hover:text-magic-charcoal"
           >
             <ChevronLeft className="h-4 w-4" />
             Tools
           </button>
-          <span className="mx-1 h-5 w-px bg-magic-border/70" />
+          <span data-glide-skip className="mx-1 h-5 w-px shrink-0 bg-black/10" />
           {tools.map((id) => {
             const Icon = TAB_META[id].icon;
             const active = tab === id;
             return (
               <button
                 key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setTab(id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
                   active
-                    ? `${TONES[id].solid} text-white shadow-sm`
-                    : "text-magic-ink/70 hover:bg-magic-soft hover:text-magic-ink"
+                    ? "bg-magic-charcoal text-white shadow-[0_8px_18px_-10px_rgba(0,0,0,0.6)]"
+                    : "text-magic-graphite hover:bg-white/70 hover:text-magic-charcoal"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon weight={active ? "fill" : "regular"} className={`h-4 w-4 ${active ? "text-magic-red" : ""}`} />
                 {TAB_META[id].label}
               </button>
             );
           })}
+        </TabGlide>
+      )}
+
+      {/* Single-tool users get a one-line note of what this tool is for. */}
+      {!multiTool && (
+        <div className={`${GLASS} flex items-center gap-3 !rounded-2xl px-4 py-3`}>
+          <IconTile icon={TAB_META[tab].icon} size="sm" tone="red" />
+          <p className="text-sm text-magic-graphite">
+            <b className="font-semibold text-magic-charcoal">{TAB_META[tab].label}.</b> {TAB_META[tab].blurb}
+          </p>
         </div>
       )}
 
@@ -399,13 +390,7 @@ export default function CrmModuleHub({
           top, so they render after the clients. */}
       {showClients && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-magic-ink/55">
-              Clients
-            </h2>
-            <HelpTip id="crm.clients" />
-            <span className="h-px flex-1 bg-magic-border/70" />
-          </div>
+          <SectionTitle label="Clients" help="crm.clients" />
           <CrmSearch />
           <div className="grid gap-4 md:grid-cols-2">
             <KindCard
@@ -414,8 +399,11 @@ export default function CrmModuleHub({
               }tool=${tab}`}
               title="Company"
               icon={Building2}
-              tone="indigo"
-              clientLabel={`${counts.companies} ${counts.companies === 1 ? "company" : "companies"} · ${counts.companyClients} client folder${counts.companyClients === 1 ? "" : "s"}`}
+              tone="dark"
+              stats={[
+                { value: counts.companies, label: counts.companies === 1 ? "company" : "companies" },
+                { value: counts.companyClients, label: counts.companyClients === 1 ? "client folder" : "client folders" },
+              ]}
               quotations={counts.companyQuotations}
               showQuotations={tab !== "projects"}
               description="Business clients. Each company holds one or more contacts, each with projects + quotations."
@@ -426,8 +414,8 @@ export default function CrmModuleHub({
               }tool=${tab}`}
               title="Individual"
               icon={User}
-              tone="cyan"
-              clientLabel={`${counts.individuals} ${counts.individuals === 1 ? "client" : "clients"}`}
+              tone="red"
+              stats={[{ value: counts.individuals, label: counts.individuals === 1 ? "client" : "clients" }]}
               quotations={counts.individualQuotations}
               showQuotations={tab !== "projects"}
               description="Personal / residential clients. Each row IS the client — no company layer."
@@ -438,44 +426,58 @@ export default function CrmModuleHub({
 
       {/* Workflow tool cards — additional tools for the role. */}
       <div className="space-y-3">
-        {showClients && (
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-magic-ink/55">
-              Tools
-            </h2>
-            <span className="h-px flex-1 bg-magic-border/70" />
-          </div>
-        )}
+        {showClients && <SectionTitle label="Tools" />}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {entryCards[tab].map((c) => (
-            <Link
-              key={c.href}
-              href={c.href}
-              className={`group rounded-2xl border border-magic-border bg-white p-5 shadow-mt-soft transition-all ${tone.border} hover:shadow-mt-lift`}
-            >
-              <span className={`inline-block h-1.5 w-9 rounded-full ${tone.solid}`} />
-              <h3 className="mt-3 text-base font-bold text-magic-ink">{c.title}</h3>
-              <p className="mt-1 text-sm text-magic-ink/60">{c.desc}</p>
-              <p className={`mt-3 text-xs font-semibold ${tone.text}`}>Open →</p>
-            </Link>
-          ))}
+          {entryCards[tab].map((c, i) => {
+            const Icon = ENTRY_ICON[c.href] ?? TAB_META[tab].icon;
+            return (
+              <Link
+                key={c.href}
+                href={c.href}
+                className={`${GLASS} group flex flex-col p-5 transition-all hover:-translate-y-0.5 hover:bg-white/75`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <IconTile icon={Icon} tone={i === 0 ? "red" : "dark"} />
+                  <ArrowBubble />
+                </div>
+                <h3 className="mt-4 text-[17px] font-semibold text-magic-charcoal">{c.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-magic-graphite">{c.desc}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 }
 
-const KIND_TONE: Record<string, { chip: string; border: string; text: string }> = {
-  indigo: { chip: "bg-indigo-100 text-indigo-600", border: "hover:border-indigo-400", text: "text-indigo-600" },
-  cyan: { chip: "bg-cyan-100 text-cyan-600", border: "hover:border-cyan-400", text: "text-cyan-600" },
-};
+/** Small round arrow that turns red when its card is hovered. */
+function ArrowBubble() {
+  return (
+    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/85 text-magic-charcoal ring-1 ring-black/[0.06] transition-colors group-hover:bg-magic-red group-hover:text-white group-hover:ring-magic-red">
+      <ArrowRight className="h-4 w-4" />
+    </span>
+  );
+}
+
+/** Section label: red double-tick, caps label, optional help, hairline. */
+function SectionTitle({ label, help }: { label: string; help?: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <BrandTick />
+      <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-magic-graphite">{label}</h2>
+      {help && <HelpTip id={help} />}
+      <span className="h-px flex-1 bg-black/[0.07]" />
+    </div>
+  );
+}
 
 function KindCard({
   href,
   title,
-  icon: Icon,
+  icon,
   tone,
-  clientLabel,
+  stats,
   quotations,
   showQuotations = true,
   description,
@@ -483,41 +485,38 @@ function KindCard({
   href: string;
   title: string;
   icon: LucideIcon;
-  tone: keyof typeof KIND_TONE;
-  clientLabel: string;
+  tone: "dark" | "red";
+  stats: { value: number; label: string }[];
   quotations: number;
   /**
-   * Whether to surface the quotation-count chip. Hidden on the Projects
+   * Whether to surface the quotation count. Hidden on the Projects
    * tool — project managers plan execution work, so a quotations tally is
    * noise on their client cards.
    */
   showQuotations?: boolean;
   description: string;
 }) {
-  const t = KIND_TONE[tone];
+  const cells = showQuotations
+    ? [...stats, { value: quotations, label: quotations === 1 ? "quotation" : "quotations" }]
+    : stats;
   return (
-    <Link
-      href={href}
-      className={`block rounded-2xl border border-magic-border bg-white p-6 shadow-mt-soft transition-all ${t.border} hover:shadow-mt-lift`}
-    >
-      <div className="flex items-center gap-3">
-        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${t.chip}`}>
-          <Icon className="h-5 w-5" />
-        </span>
-        <h2 className="text-xl font-bold text-magic-ink">{title}</h2>
+    <Link href={href} className={`${GLASS} group block p-6 transition-all hover:-translate-y-0.5 hover:bg-white/75`}>
+      <div className="flex items-start gap-3">
+        <IconTile icon={icon} tone={tone} />
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-semibold text-magic-charcoal">{title}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-magic-graphite">{description}</p>
+        </div>
+        <ArrowBubble />
       </div>
-      <p className="mt-2 text-sm text-magic-ink/60">{description}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-magic-ink/60">
-        <span className="inline-flex items-center rounded-full bg-magic-soft px-2 py-0.5 font-semibold">
-          {clientLabel}
-        </span>
-        {showQuotations && (
-          <span className="inline-flex items-center rounded-full bg-magic-soft px-2 py-0.5 font-semibold">
-            {quotations} quotation{quotations === 1 ? "" : "s"}
-          </span>
-        )}
+      <div className={`mt-5 grid gap-2 ${cells.length === 3 ? "grid-cols-3" : cells.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
+        {cells.map((c) => (
+          <div key={c.label} className="min-w-0 rounded-2xl bg-white/75 px-3 py-3 ring-1 ring-black/[0.04] sm:px-4">
+            <p className="text-xl font-bold tabular-nums text-magic-charcoal sm:text-2xl">{c.value.toLocaleString("en-GB")}</p>
+            <p className="mt-0.5 truncate text-xs text-magic-graphite">{c.label}</p>
+          </div>
+        ))}
       </div>
-      <p className={`mt-3 text-xs font-semibold ${t.text}`}>Drill in →</p>
     </Link>
   );
 }

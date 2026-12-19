@@ -77,7 +77,7 @@ export default function CatalogUploadSection() {
   }, [includePictures]);
 
   return (
-    <section className="mb-5 rounded-2xl border border-magic-border bg-white p-5 shadow-mt-soft">
+    <section className="mb-5 rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-mt-soft">
       <div className="mb-4 flex items-center gap-2">
         <FileSpreadsheet className="h-4 w-4 text-magic-red" />
         <h2 className="text-sm font-bold text-magic-ink">Bulk Excel tools</h2>

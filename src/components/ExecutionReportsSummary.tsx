@@ -9,6 +9,8 @@ import {
   Gauge,
   type LucideIcon,
 } from "@/lib/icons";
+import { IconTile } from "@/components/dashboard/kit";
+import TabGlide from "@/components/TabGlide";
 
 /**
  * Project-manager execution roll-up for the dashboard. Two things the PM
@@ -70,14 +72,14 @@ const PERIOD_LABEL: Record<Period, string> = {
 };
 
 const KIND_STYLE: Record<string, { label: string; cls: string }> = {
-  update: { label: "Update", cls: "bg-sky-100 text-sky-700 border-sky-200" },
+  update: { label: "Update", cls: "bg-white text-magic-charcoal border-black/10" },
   blocker: {
     label: "Blocker",
-    cls: "bg-rose-100 text-rose-700 border-rose-200",
+    cls: "bg-magic-red/10 text-magic-red border-magic-red/20",
   },
   done: {
     label: "Done",
-    cls: "bg-emerald-100 text-emerald-700 border-emerald-200",
+    cls: "bg-magic-charcoal text-white border-magic-charcoal",
   },
 };
 
@@ -123,33 +125,40 @@ export default function ExecutionReportsSummary() {
   const projects = data?.projects ?? [];
 
   return (
-    <div className="rounded-2xl border border-magic-border bg-white/80 p-4 shadow-mt-soft backdrop-blur-sm">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-bold text-magic-ink">
-            Execution overview
-          </h3>
-          <p className="text-xs text-magic-ink/50">
-            Completion across your projects, and every report posted{" "}
-            {period === "today" ? "today" : `in ${PERIOD_LABEL[period].toLowerCase()}`}.
-          </p>
+    <div className="rounded-[24px] border border-white/70 bg-white/60 p-6 shadow-mt-card backdrop-blur-xl">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-3">
+          <IconTile icon={Gauge} tone="red" />
+          <div className="min-w-0">
+            <h3 className="text-[15px] font-semibold text-magic-charcoal">
+              Execution overview
+            </h3>
+            <p className="text-xs text-magic-graphite">
+              Completion across your projects, and every report posted{" "}
+              {period === "today" ? "today" : `in ${PERIOD_LABEL[period].toLowerCase()}`}.
+            </p>
+          </div>
         </div>
-        <div className="inline-flex rounded-lg border border-magic-border bg-magic-soft/40 p-0.5">
+        <TabGlide
+          className="inline-flex rounded-xl border border-magic-line bg-white p-1 shadow-mt-card"
+          activeClassName="bg-magic-charcoal shadow-[0_4px_10px_-4px_rgba(0,0,0,0.45)]"
+        >
           {(["today", "week", "month"] as Period[]).map((p) => (
             <button
               key={p}
               type="button"
+              data-glide-active={period === p}
               onClick={() => setPeriod(p)}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
                 period === p
-                  ? "bg-white text-magic-red shadow-sm"
-                  : "text-magic-ink/55 hover:text-magic-ink"
+                  ? "bg-magic-charcoal text-white shadow-[0_4px_10px_-4px_rgba(0,0,0,0.45)]"
+                  : "text-magic-graphite hover:text-magic-charcoal"
               }`}
             >
               {PERIOD_LABEL[p]}
             </button>
           ))}
-        </div>
+        </TabGlide>
       </div>
 
       {/* Summary chips */}
@@ -158,25 +167,25 @@ export default function ExecutionReportsSummary() {
           icon={Gauge}
           label="Avg completion"
           value={`${data?.summary.avgCompletion ?? 0}%`}
-          tone="violet"
+          tone="neutral"
         />
         <Stat
           icon={Activity}
           label={`Reports · ${PERIOD_LABEL[period].toLowerCase()}`}
           value={data?.summary.reportCount ?? 0}
-          tone="sky"
+          tone="neutral"
         />
         <Stat
           icon={AlertTriangle}
           label="Blockers"
           value={data?.summary.blockerCount ?? 0}
-          tone="rose"
+          tone="brand"
         />
         <Stat
           icon={CheckCircle2}
           label="Marked done"
           value={data?.summary.doneCount ?? 0}
-          tone="emerald"
+          tone="neutral"
         />
       </div>
 
@@ -189,7 +198,7 @@ export default function ExecutionReportsSummary() {
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Project completion */}
         <div>
-          <h4 className="mb-2 text-xs font-bold uppercase tracking-wide text-magic-ink/40">
+          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-magic-graphite/80">
             Project completion
           </h4>
           {loading && projects.length === 0 ? (
@@ -232,7 +241,7 @@ export default function ExecutionReportsSummary() {
 
         {/* Period reports grouped by project */}
         <div>
-          <h4 className="mb-2 text-xs font-bold uppercase tracking-wide text-magic-ink/40">
+          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-magic-graphite/80">
             {period === "today"
               ? "Today's execution"
               : `${PERIOD_LABEL[period]}'s reports`}
@@ -286,16 +295,15 @@ export default function ExecutionReportsSummary() {
 
 function CompletionBar({ value, status }: { value: number; status: string }) {
   const pct = Math.max(0, Math.min(100, value));
+  // Logo colours: red while in progress, charcoal once done, silver on hold.
   const tone =
     status === "on_hold"
-      ? "bg-amber-400"
+      ? "bg-magic-silver"
       : pct >= 100
-        ? "bg-emerald-500"
-        : pct >= 50
-          ? "bg-violet-500"
-          : "bg-sky-500";
+        ? "bg-magic-charcoal"
+        : "bg-magic-red";
   return (
-    <div className="h-2 flex-1 overflow-hidden rounded-full bg-magic-soft">
+    <div className="h-2 flex-1 overflow-hidden rounded-full bg-magic-mist">
       <div
         className={`h-full rounded-full transition-all ${tone}`}
         style={{ width: `${pct}%` }}
@@ -318,11 +326,9 @@ function KindBadge({ kind }: { kind: string }) {
   );
 }
 
-const STAT_TONES: Record<string, string> = {
-  violet: "bg-violet-100 text-violet-600",
-  sky: "bg-sky-100 text-sky-600",
-  rose: "bg-rose-100 text-rose-600",
-  emerald: "bg-emerald-100 text-emerald-600",
+const STAT_TONES: Record<string, "dark" | "red"> = {
+  neutral: "dark",
+  brand: "red",
 };
 
 function Stat({
@@ -337,15 +343,11 @@ function Stat({
   tone: keyof typeof STAT_TONES;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-magic-border bg-white px-3 py-2">
-      <span
-        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${STAT_TONES[tone]}`}
-      >
-        <Icon className="h-4 w-4" />
-      </span>
+    <div className="flex items-center gap-3 rounded-2xl bg-white/75 px-3 py-2.5 ring-1 ring-black/[0.04]">
+      <IconTile icon={Icon} size="sm" tone={STAT_TONES[tone]} />
       <div className="min-w-0">
-        <p className="text-lg font-bold leading-none text-magic-ink">{value}</p>
-        <p className="mt-0.5 truncate text-[11px] text-magic-ink/50">{label}</p>
+        <p className="text-lg font-bold leading-none tabular-nums text-magic-charcoal">{value}</p>
+        <p className="mt-1 truncate text-[11px] text-magic-graphite">{label}</p>
       </div>
     </div>
   );

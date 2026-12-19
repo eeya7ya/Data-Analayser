@@ -117,7 +117,7 @@ export default async function QuotationPage({
   const appSettings = await getAppSettings();
   const bare = sp.bare === "1";
   return (
-    <div className="min-h-screen bg-magic-soft/40 print-root">
+    <div className="mt-page min-h-screen print-root">
       {!bare && (
         <div className="no-print">
           <TopBar user={user} />
@@ -132,7 +132,7 @@ export default async function QuotationPage({
             </span>
           </div>
         )}
-        <section className="rounded-2xl border border-magic-border bg-white p-5">
+        <section className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5">
           <QuotationViewer quotationId={quotationId} appSettings={appSettings} />
         </section>
       </main>

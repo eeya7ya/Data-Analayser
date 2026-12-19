@@ -23,7 +23,7 @@ export default async function ChecklistDesignerPage() {
     (await hasModuleRole(user.id, "projects", "manager"));
 
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="mb-5">
@@ -34,7 +34,7 @@ export default async function ChecklistDesignerPage() {
         {allowed ? (
           <ChecklistDesignerClient />
         ) : (
-          <div className="rounded-2xl border border-magic-border bg-white p-8 text-center">
+          <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8 text-center">
             <p className="text-sm text-magic-ink/60">
               The Checklist Designer is available to project managers. Ask an
               admin for the projects manager role.

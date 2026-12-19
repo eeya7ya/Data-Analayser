@@ -244,7 +244,7 @@ export default function QuotationViewer({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-magic-border bg-white p-8">
+      <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-8">
         <PageLoader label={`Loading quotation #${quotationId}…`} />
       </div>
     );
@@ -530,14 +530,14 @@ export default function QuotationViewer({
         heading="PDF Full — read-only"
       />
       {requestDone && (
-        <div className="no-print mb-3 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+        <div className="no-print mb-3 rounded-md border border-tone-200 bg-tone-50 px-3 py-2 text-xs text-tone-800">
           Change request sent to the presales author — they&apos;ll get a
           notification and can update the quotation.
         </div>
       )}
       {requesting && (
         <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-magic-border bg-white p-5 shadow-xl">
+          <div className="w-full max-w-md rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-5 shadow-xl">
             <h3 className="text-base font-semibold text-magic-ink">
               Request changes
             </h3>
@@ -575,6 +575,9 @@ export default function QuotationViewer({
           </div>
         </div>
       )}
+      {/* Stock availability sits above the paper so it's seen without
+          scrolling past the whole quotation. */}
+      <QuotationStockCheckPanel quotationId={id} />
       {/* The QuotationPreview is hard-coded to A4 width (210mm) so the
           printed page matches the production template exactly. On narrower
           screens that overflows the parent card, so we keep it in a
@@ -610,7 +613,6 @@ export default function QuotationViewer({
           boqMode={boqMode}
         />
       </div>
-      <QuotationStockCheckPanel quotationId={id} />
     </div>
   );
 }

@@ -47,7 +47,7 @@ export default function ProjectDrillDownShell({
     // print reset (globals.css) strip the project shell when a quotation under
     // this project is printed, so only the quotation document hits the page —
     // no TopBar / breadcrumb / header / tab strip leaking into the PDF.
-    <div className="min-h-screen bg-magic-soft/40 print-root">
+    <div className="mt-page min-h-screen print-root">
       <div className="no-print">
         <TopBar user={user} />
       </div>
@@ -69,7 +69,7 @@ export default function ProjectDrillDownShell({
           </div>
           <div className="flex items-start justify-between gap-3 mt-1">
             <div>
-              <h1 className="text-2xl font-bold text-magic-ink">
+              <h1 className="text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
                 {project.name}
               </h1>
               <div className="text-xs text-magic-ink/60 mt-0.5">
@@ -113,10 +113,10 @@ export function NoProjectAccess({
   fallbackLabel: string;
 }) {
   return (
-    <div className="min-h-screen bg-magic-soft/40">
+    <div className="mt-page min-h-screen">
       <TopBar user={user} />
       <main className="max-w-3xl mx-auto p-6 text-center">
-        <h1 className="text-xl font-bold text-magic-ink mb-2">
+        <h1 className="mb-2 text-[26px] font-bold tracking-tight text-magic-charcoal sm:text-[28px]">
           You don&apos;t have access to this project
         </h1>
         <p className="text-sm text-magic-ink/60">
