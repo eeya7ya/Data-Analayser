@@ -4,7 +4,7 @@
  * The whole app used to import line icons straight from `lucide-react`. Those
  * read as generic/synthetic, so the icon set was moved to **Phosphor Icons**
  * (@phosphor-icons/react) — a richer, hand-drawn family with real weights
- * (the app renders them "duotone" by default, see IconProvider). To keep the
+ * (the app renders them "bold" by default, see IconProvider). To keep the
  * migration a one-line change per file, this module re-exports each Phosphor
  * icon under the SAME name the components already use, so every call-site
  * (`<Search className="h-4 w-4" />`, icon maps, the `LucideIcon` type) keeps
@@ -54,6 +54,7 @@ export {
   Coins,
   Compass,
   Copy,
+  ArrowBendUpLeft as CornerUpLeft,
   Crosshair,
   Database,
   DownloadSimple as Download,

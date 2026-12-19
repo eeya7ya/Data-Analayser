@@ -19,7 +19,7 @@ export default async function NotesPage() {
   return (
     <div className="mt-page flex min-h-screen flex-col">
       <TopBar user={user} />
-      <main className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col px-4 py-5 sm:px-6 lg:px-8">
+      <main className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col px-4 pb-14 pt-7 sm:px-6 lg:px-10">
         <NotesClient
           authorName={user.display_name || user.username}
         />

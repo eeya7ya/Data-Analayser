@@ -5,11 +5,19 @@ import {
   FolderSync,
   FolderOpen,
   RefreshCw,
-  CheckCircle2,
   AlertTriangle,
   Play,
   Unplug,
+  Folder,
+  Upload,
+  FileSpreadsheet,
+  Coins,
+  ShieldCheck,
+  Globe,
+  type LucideIcon,
 } from "@/lib/icons";
+import { IconTile } from "@/components/dashboard/kit";
+import { GLASS } from "@/components/dashboard/glass";
 import {
   isSyncSupported,
   loadDirHandle,
@@ -169,228 +177,271 @@ export default function SyncFolderClient() {
   if (supported === null) return null;
   if (!supported) {
     return (
-      <Card>
+      <section className={`${GLASS} p-5 sm:p-6`}>
         <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warm-500" />
+          <IconTile icon={AlertTriangle} tone="dark" size="sm" />
           <div>
-            <h2 className="text-sm font-semibold text-magic-ink">
+            <h2 className="text-[15px] font-semibold text-magic-charcoal">
               Not available in this browser
             </h2>
-            <p className="mt-1 text-sm text-magic-ink/60">
-              Folder sync uses the browser&rsquo;s File System Access API, which
-              today only works in <strong>Google Chrome</strong>,{" "}
-              <strong>Microsoft Edge</strong> and other Chromium browsers on
-              desktop. Open the app in Chrome or Edge to use it.
+            <p className="mt-1 text-sm leading-relaxed text-magic-graphite">
+              Folder sync works in <b className="font-semibold text-magic-charcoal">Google Chrome</b> and{" "}
+              <b className="font-semibold text-magic-charcoal">Microsoft Edge</b> on a computer. Open the
+              app there to use it.
             </p>
           </div>
         </div>
-      </Card>
+      </section>
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <Card>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-magic-red/10 text-magic-red">
-              <FolderSync className="h-5 w-5" />
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-magic-ink">
-                {folderName ? folderName : "No folder chosen yet"}
-              </h2>
-              <p className="text-xs text-magic-ink/55">
-                {folderName
-                  ? perm === "granted"
-                    ? "Connected — files mirror both ways while this tab is open."
-                    : "Reconnect to re-grant folder access for this session."
-                  : "Pick a folder on your PC to mirror your files into."}
-              </p>
-            </div>
-          </div>
+  const connected = !!folderName && perm === "granted";
+  const status = !folderName
+    ? { label: "Not connected", dot: "bg-magic-silver", text: "text-magic-graphite" }
+    : connected
+      ? syncing
+        ? { label: "Syncing", dot: "bg-magic-red animate-pulse", text: "text-magic-red" }
+        : { label: "Connected", dot: "bg-emerald-500", text: "text-emerald-700" }
+      : { label: "Needs access", dot: "bg-amber-500", text: "text-amber-700" };
 
-          <div className="flex flex-wrap items-center gap-2">
-            {!folderName && (
-              <Btn onClick={onChoose} primary>
-                <FolderOpen className="h-4 w-4" />
-                Choose sync folder
-              </Btn>
-            )}
-            {folderName && perm !== "granted" && (
-              <Btn onClick={() => void doSync({ request: true })} primary>
-                <Play className="h-4 w-4" />
-                Reconnect &amp; sync
-              </Btn>
-            )}
-            {folderName && perm === "granted" && (
-              <Btn onClick={() => void doSync()} disabled={syncing} primary>
-                <RefreshCw
-                  className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`}
-                />
-                {syncing ? "Syncing…" : "Sync now"}
-              </Btn>
-            )}
-            {folderName && (
-              <Btn onClick={onChoose}>
-                <FolderOpen className="h-4 w-4" />
-                Change
-              </Btn>
-            )}
-            {folderName && (
-              <Btn onClick={onDisconnect}>
-                <Unplug className="h-4 w-4" />
-                Disconnect
-              </Btn>
-            )}
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      {/* ── status + actions ── */}
+      <section className={`${GLASS} p-5 sm:p-6`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <IconTile icon={FolderSync} tone={connected ? "red" : "dark"} />
+          <div className="min-w-[10rem] flex-1">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-magic-graphite">
+              Your PC folder
+            </p>
+            <h2 className="mt-0.5 truncate text-[17px] font-semibold leading-tight text-magic-charcoal">
+              {folderName ?? "No folder chosen yet"}
+            </h2>
           </div>
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1 ring-black/[0.06] ${status.text}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+            {status.label}
+          </span>
         </div>
 
-        {folderName && perm === "granted" && (
-          <label className="mt-4 flex items-center gap-2 text-sm text-magic-ink/70">
-            <input
-              type="checkbox"
-              checked={autoOn}
-              onChange={toggleAuto}
-              className="h-4 w-4 rounded border-magic-border text-magic-red focus:ring-magic-red/30"
-            />
-            Auto-sync every 45 seconds while this tab is open
-          </label>
+        <p className="mt-4 text-sm text-magic-graphite">
+          {!folderName
+            ? "Pick a folder on your PC. Your project files will be mirrored into it."
+            : connected
+              ? "Files mirror both ways while this tab is open."
+              : "Reconnect to give the browser folder access for this session."}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {!folderName && (
+            <Btn onClick={onChoose} primary>
+              <FolderOpen className="h-4 w-4" />
+              Choose sync folder
+            </Btn>
+          )}
+          {folderName && !connected && (
+            <Btn onClick={() => void doSync({ request: true })} primary>
+              <Play className="h-4 w-4" />
+              Reconnect &amp; sync
+            </Btn>
+          )}
+          {connected && (
+            <Btn onClick={() => void doSync()} disabled={syncing} primary>
+              <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} />
+              {syncing ? "Syncing…" : "Sync now"}
+            </Btn>
+          )}
+          {folderName && (
+            <Btn onClick={onChoose}>
+              <FolderOpen className="h-4 w-4" />
+              Change
+            </Btn>
+          )}
+          {folderName && (
+            <Btn onClick={onDisconnect}>
+              <Unplug className="h-4 w-4" />
+              Disconnect
+            </Btn>
+          )}
+        </div>
+
+        {connected && (
+          <div className="mt-5 flex items-center gap-3 rounded-2xl bg-white/75 px-4 py-3 ring-1 ring-black/[0.04]">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-magic-charcoal">Auto-sync</p>
+              <p className="text-xs text-magic-graphite">Every 45 seconds while this tab is open</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={autoOn}
+              aria-label="Auto-sync every 45 seconds"
+              onClick={toggleAuto}
+              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-magic-red/40 ${
+                autoOn ? "bg-magic-red" : "bg-black/15"
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
+                  autoOn ? "translate-x-[22px]" : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
         )}
 
-        {syncing && progress && (
-          <p className="mt-3 text-sm text-magic-ink/60">{progress}</p>
+        {syncing && (
+          <div className="mt-4">
+            <div className="h-1 overflow-hidden rounded-full bg-black/[0.06]">
+              <div className="h-full w-1/3 animate-[mtSyncBar_1.2s_ease-in-out_infinite] rounded-full bg-magic-red" />
+            </div>
+            {progress && <p className="mt-2 text-xs text-magic-graphite">{progress}</p>}
+            <style>{"@keyframes mtSyncBar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}"}</style>
+          </div>
         )}
 
         {error && (
-          <p className="mt-3 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p className="mt-4 flex items-start gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700 ring-1 ring-red-200">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             {error}
           </p>
         )}
 
         {report && (
-          <div className="mt-3 rounded-lg border border-magic-border bg-magic-soft/40 px-3 py-2.5 text-sm">
-            <div className="flex items-center gap-2 font-medium text-magic-ink">
-              <CheckCircle2 className="h-4 w-4 text-tone-600" />
-              Last sync&nbsp;
-              <span className="font-normal text-magic-ink/60">
+          <div className="mt-5 border-t border-black/[0.06] pt-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-sm font-semibold text-magic-charcoal">Last sync</p>
+              <p className="text-xs tabular-nums text-magic-graphite">
                 {new Date(report.ranAt).toLocaleTimeString()}
-              </span>
+              </p>
             </div>
-            <div className="mt-1 text-magic-ink/70">
-              {report.downloaded} downloaded · {report.uploaded} uploaded ·{" "}
-              {report.quotations} quotation{report.quotations === 1 ? "" : "s"} ·{" "}
-              {report.pdfs} PDF{report.pdfs === 1 ? "" : "s"} ·{" "}
-              {report.pricing} pricing · {report.skipped} already in sync
-              {report.errors.length > 0 && (
-                <> · {report.errors.length} problem(s)</>
-              )}
+            <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              <Stat label="Downloaded" value={report.downloaded} />
+              <Stat label="Uploaded" value={report.uploaded} />
+              <Stat label="Quotations" value={report.quotations} />
+              <Stat label="PDFs" value={report.pdfs} />
+              <Stat label="Pricing" value={report.pricing} />
+              <Stat label="In sync" value={report.skipped} />
             </div>
             {report.pdfsPending > 0 && (
-              <div className="mt-1 text-xs text-magic-ink/55">
-                {report.pdfsPending} more PDF{report.pdfsPending === 1 ? "" : "s"} to
-                make — the sync carries on with them while this tab is open.
-              </div>
+              <p className="mt-3 text-xs text-magic-graphite">
+                {report.pdfsPending} more PDF{report.pdfsPending === 1 ? "" : "s"} to make. The sync
+                carries on with them while this tab is open.
+              </p>
             )}
             {report.errors.length > 0 && (
-              <ul className="mt-1 max-h-32 list-disc space-y-0.5 overflow-y-auto pl-5 text-xs text-red-600">
-                {report.errors.slice(0, 20).map((e, i) => (
-                  <li key={i}>{e}</li>
-                ))}
-              </ul>
+              <div className="mt-3 rounded-2xl bg-red-50 px-4 py-3 ring-1 ring-red-200">
+                <p className="text-xs font-semibold text-red-700">
+                  {report.errors.length} problem{report.errors.length === 1 ? "" : "s"}
+                </p>
+                <ul className="mt-1 max-h-32 list-disc space-y-0.5 overflow-y-auto pl-5 text-xs text-red-600">
+                  {report.errors.slice(0, 20).map((e, i) => (
+                    <li key={i}>{e}</li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         )}
 
         {report && report.legacyFolders.length > 0 && (
-          <div className="mt-3 rounded-lg border border-warm-200 bg-warm-50 px-3 py-2.5 text-sm text-warm-900">
-            <div className="flex items-center gap-2 font-medium">
+          <div className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+            <div className="flex items-center gap-2 font-semibold">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               {report.legacyFolders.length} folder
-              {report.legacyFolders.length === 1 ? " uses" : "s use"} the old
-              layout
+              {report.legacyFolders.length === 1 ? " uses" : "s use"} the old layout
             </div>
-            <p className="mt-1 text-xs text-warm-900/80">
-              Your files are now kept in <b>Companies</b>,{" "}
-              <b>Individual clients</b> and <b>Unclassified clients</b>, the same
-              way the app shows them. The folders below are no longer updated —
-              nothing was deleted, so you can remove them yourself once you have
-              checked the new folders.
+            <p className="mt-1 text-xs text-amber-900/80">
+              Files now live in <b>Companies</b>, <b>Individual clients</b> and{" "}
+              <b>Unclassified clients</b>, as in the app. The folders below are no longer updated.
+              Nothing was deleted; remove them yourself once you have checked the new ones.
             </p>
-            <p className="mt-1 max-h-20 overflow-y-auto text-xs text-warm-900/70">
+            <p className="mt-1 max-h-20 overflow-y-auto text-xs text-amber-900/70">
               {report.legacyFolders.join(" · ")}
             </p>
           </div>
         )}
-      </Card>
+      </section>
 
-      <Card>
-        <h3 className="text-sm font-semibold text-magic-ink">How it works</h3>
-        <ul className="mt-2 space-y-1.5 text-sm text-magic-ink/70">
-          <li>
-            • Folders follow the app:{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">
-              Companies / Company / Person / Project [#id]
-            </code>
-            ,{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">
-              Individual clients / Client / Project [#id]
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">
-              Unclassified clients / Client / Project [#id]
-            </code>
-            . Every project you can see in the app gets a folder.
-          </li>
-          <li>
-            • Inside a project, files sit in{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">BOQs</code>,{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">Quotation files</code>,{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">PO files</code> and{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">Other files</code>{" "}
-            — like the app&rsquo;s BOQs / Files tab. Drop a file into one of them
-            and it uploads to that project, as that kind, on the next sync.
-          </li>
-          <li>
-            • Your quotations are exported into each project&rsquo;s{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">Quotations</code>{" "}
-            folder as an editable Excel, a locked{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">(Read-only)</code>{" "}
-            Excel and a PDF — the same read-only, watermarked PDF as{" "}
-            <b>PDF Full</b> — and re-exported automatically when you edit them in
-            the app. The first sync of many quotations takes a while; the PDFs
-            come last.
-          </li>
-          <li>
-            • Your priced projects from the Pricing module are exported as Excel
-            files into a{" "}
-            <code className="rounded bg-magic-soft px-1 py-0.5 text-xs">
-              _Pricing
-            </code>{" "}
-            folder, one subfolder per manufacturer, and re-exported when their
-            lines or rates change.
-          </li>
-          <li>
-            • Nothing is ever deleted on either side, and edits to an uploaded
-            file the app already has aren&rsquo;t re-uploaded (add a
-            differently-named file for a new version). A file deleted in the
-            app isn&rsquo;t uploaded again from your PC copy.
-          </li>
-          <li>
-            • Sync only runs while this tab is open. Chrome/Edge asks you to
-            re-grant folder access once per session.
-          </li>
-        </ul>
-      </Card>
+      {/* ── how it works ── */}
+      <section className={`${GLASS} p-5 sm:p-6`}>
+        <p className="text-[15px] font-semibold text-magic-charcoal">How it works</p>
+        <ol className="mt-4 space-y-4">
+          <Step n={1} icon={Folder} title="Same folders as the app">
+            <span className="mt-1.5 flex flex-wrap gap-1.5">
+              <Chip>Companies › Company › Person › Project</Chip>
+              <Chip>Individual clients › Client › Project</Chip>
+              <Chip>Unclassified clients › Client › Project</Chip>
+            </span>
+          </Step>
+          <Step n={2} icon={Upload} title="Drop a file to upload it">
+            Inside a project, a file put in{" "}
+            <Chip>BOQs</Chip> <Chip>Quotation files</Chip> <Chip>PO files</Chip> or{" "}
+            <Chip>Other files</Chip> uploads to that project on the next sync.
+          </Step>
+          <Step n={3} icon={FileSpreadsheet} title="Quotations come down ready">
+            Each project&rsquo;s <Chip>Quotations</Chip> folder gets an editable Excel, a read-only
+            Excel and the PDF Full. They update when you edit in the app.
+          </Step>
+          <Step n={4} icon={Coins} title="Pricing exports">
+            Priced projects go to <Chip>_Pricing</Chip>, one folder per manufacturer.
+          </Step>
+          <Step n={5} icon={ShieldCheck} title="Nothing is deleted">
+            Edits to an uploaded file are not sent again; save it under a new name for a new
+            version.
+          </Step>
+          <Step n={6} icon={Globe} title="Chrome or Edge, tab open">
+            Sync runs only while this tab is open. The browser asks for folder access once per
+            session.
+          </Step>
+        </ol>
+      </section>
     </div>
   );
 }
 
-function Card({ children }: { children: React.ReactNode }) {
+function Step({
+  n,
+  icon: Icon,
+  title,
+  children,
+}: {
+  n: number;
+  icon: LucideIcon;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="rounded-[22px] border border-white/80 bg-white/75 shadow-mt-card backdrop-blur-xl p-4 shadow-mt-soft">
+    <li className="flex gap-3">
+      <span className="relative mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white text-magic-red shadow-mt-card ring-1 ring-black/[0.05]">
+        <Icon className="h-4 w-4" />
+        <span className="absolute -right-1.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-magic-charcoal px-1 text-[9px] font-bold text-white">
+          {n}
+        </span>
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-magic-charcoal">{title}</p>
+        <div className="mt-0.5 text-[13px] leading-relaxed text-magic-graphite">{children}</div>
+      </div>
+    </li>
+  );
+}
+
+function Chip({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center rounded-md bg-black/[0.045] px-1.5 py-0.5 text-[12px] font-medium leading-tight text-magic-charcoal">
       {children}
+    </span>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-2xl bg-white/75 px-3 py-2.5 ring-1 ring-black/[0.04]">
+      <p className="text-[18px] font-bold leading-none tabular-nums text-magic-charcoal">{value}</p>
+      <p className="mt-1.5 text-[11px] text-magic-graphite">{label}</p>
     </div>
   );
 }
@@ -411,10 +462,10 @@ function Btn({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors disabled:opacity-50 ${
+      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-60 ${
         primary
-          ? "bg-magic-red text-white hover:bg-magic-red/90"
-          : "border border-magic-border text-magic-ink/75 hover:bg-magic-soft"
+          ? "bg-gradient-to-br from-magic-red to-magic-crimson text-white shadow-mt-red hover:-translate-y-0.5"
+          : "bg-white text-magic-charcoal shadow-mt-card ring-1 ring-black/[0.08] hover:text-magic-red"
       }`}
     >
       {children}
